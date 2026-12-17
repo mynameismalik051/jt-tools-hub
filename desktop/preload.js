@@ -12,7 +12,9 @@ if (ipcRenderer.sendSync('jt:isDash')) {
   ipcRenderer.on('jt:state', (_e, v) => listeners.state.forEach(f => { try { f(v); } catch (e) {} }));
   contextBridge.exposeInMainWorld('jt', {
     isDesktop: true,
-    version: '2.0.0',
+    version: '2.2.0',
+    setChromeMode: on => ipcRenderer.invoke('jt:chromeMode', !!on),
+    setToken: v => ipcRenderer.invoke('jt:setToken', String(v)),
     getState: () => ipcRenderer.invoke('jt:getState'),
     openJms: () => ipcRenderer.invoke('jt:openJms'),
     refreshJms: () => ipcRenderer.invoke('jt:refreshJms'),

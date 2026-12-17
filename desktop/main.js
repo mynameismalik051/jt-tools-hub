@@ -7,7 +7,7 @@ const JMS_URL = process.env.JT_JMS_URL || 'https://jmssa.jtjms-sa.com/';
 const DASH_ORIGIN = new URL(DASH_URL).origin;
 process.env.JT_DASH_ORIGIN = DASH_ORIGIN;
 
-let dash, jms, token = null, tokenAt = 0, state = 'starting', autoShownForLogin = false, quitting = false;
+let dash, jms, externalMode = false, token = null, tokenAt = 0, state = 'starting', autoShownForLogin = false, quitting = false;
 
 const isDashSender = e => { try { return new URL(e.senderFrame.url).origin === DASH_ORIGIN; } catch (x) { return false; } };
 function setState(s) { state = s; if (dash && !dash.isDestroyed()) dash.webContents.send('jt:state', { state, hasToken: !!token, tokenAt }); }
@@ -45,7 +45,7 @@ function createJms() {
     for (const k of Object.keys(d.requestHeaders)) {
       if (k.toLowerCase() === 'authtoken') {
         const v = String(d.requestHeaders[k] || '').replace(/^"|"$/g, '').trim();
-        if (v.length >= 10 && v !== token) {
+        if (!externalMode && v.length >= 10 && v !== token) {
           const first = !token;
           token = v; tokenAt = Date.now();
           if (dash && !dash.isDestroyed()) dash.webContents.send('jt:token', v);
@@ -60,7 +60,7 @@ function createJms() {
   });
   // JMS API 401 => session expire: token hatao, login maango
   ses.webRequest.onCompleted({ urls: ['*://*.jtjms-sa.com/*'] }, d => {
-    if (d.statusCode === 401 && /gw\./.test(d.url) && token) {
+    if (d.statusCode === 401 && /gw\./.test(d.url) && token && !externalMode) {
       token = null; tokenAt = 0; setState('need-login'); autoShownForLogin = true; showJms();
     }
   });
@@ -78,7 +78,7 @@ function createJms() {
   // keep-alive: JMS "page long time no operation" idle timer ko reset karne ke liye har 4 min halka mouse move
   setInterval(() => { try { if (token && jms && !jms.isDestroyed()) { const wc = jms.webContents; wc.sendInputEvent({ type: 'mouseMove', x: 200 + Math.floor(Math.random() * 50), y: 200 + Math.floor(Math.random() * 50) }); } } catch (e) {} }, 4 * 60 * 1000);
   // 15 sec mein token na aaye => login chahiye => JMS window dikhao
-  setTimeout(() => { if (!token) { setState('need-login'); autoShownForLogin = true; showJms(); } }, 15000);
+  setTimeout(() => { if (!token && !externalMode) { setState('need-login'); autoShownForLogin = true; showJms(); } }, 15000);
 }
 
 // ---------- Dashboard ----------
@@ -98,6 +98,9 @@ function createDash() {
 }
 
 ipcMain.handle('jt:getState', e => isDashSender(e) ? { state, hasToken: !!token, token, tokenAt } : null);
+// "Chrome mode": token Chrome ke JMS session se aata hai, is app mein JMS login nahi hota (warna Chrome logout ho jata hai)
+ipcMain.handle('jt:chromeMode', (e, on) => { if (!isDashSender(e)) return; externalMode = !!on; if (externalMode && autoShownForLogin && jms && !jms.isDestroyed()) { jms.hide(); autoShownForLogin = false; } setState(externalMode ? (token ? 'ok' : 'chrome') : state); });
+ipcMain.handle('jt:setToken', (e, v) => { if (!isDashSender(e)) return; v = String(v || '').replace(/^"|"$/g, '').trim(); if (v.length < 10) return false; externalMode = true; token = v; tokenAt = Date.now(); if (autoShownForLogin && jms && !jms.isDestroyed()) { jms.hide(); autoShownForLogin = false; } setState('ok'); return true; });
 ipcMain.handle('jt:openJms', e => { if (isDashSender(e)) showJms(); });
 ipcMain.handle('jt:refreshJms', e => { if (isDashSender(e) && jms) jms.webContents.reload(); });
 ipcMain.handle('jt:runInJms', async (e, code) => {

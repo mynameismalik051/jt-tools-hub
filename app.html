@@ -66,6 +66,12 @@ h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.035em;background:lin
 .note.w{color:#ffe2b0;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.28)}
 .note.g{color:#b8f5dd;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.28)}
 pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:auto;font:12px/1.6 Consolas,'JetBrains Mono',monospace;color:#cfd0ea}
+/* chrome session modal */
+#cm{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:99998}
+#cm .box{width:600px;max-width:94vw;border-radius:22px;padding:26px;background:rgba(24,22,46,.94)}
+#cm h2{margin:0 0 4px;font-size:20px}#cm ol{padding-left:20px;color:var(--mut);margin:14px 0}#cm li{margin:8px 0}#cm li b{color:#fff}
+#cm input{width:100%;border-radius:14px;padding:12px 14px;color:var(--tx);font:12.5px Consolas,monospace;outline:0;margin:6px 0 12px}
+#cm .row{display:flex;gap:10px;flex-wrap:wrap}
 /* command palette */
 #pal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:99999}
 #pal .box{width:520px;max-width:92vw;border-radius:20px;overflow:hidden;background:rgba(24,22,46,.92)}
@@ -105,12 +111,21 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
  <main class="glass">
   <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
    <div class="pill inset" id="pill"><i></i><span id="pillt">Connecting…</span></div>
+   <button class="ib press" id="bChrome" title="Use Chrome's JMS session"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 8h9M8.5 14L4 21.5M15.5 14L11 21.5"/><circle cx="12" cy="12" r="9"/></svg></button>
    <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
    <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
   </div>
   <div id="scroll"><div class="wrap"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div></div>
  </main>
 </div>
+<div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
+ <div style="color:var(--mut);font-size:13px">JMS allows only one login at a time. Logging in here logs Chrome out (and the other way round). Instead, borrow the session you already have in Chrome — no second login.</div>
+ <ol><li>Click <b>Copy bookmark code</b>, then in Chrome create a bookmark named <b>JT token</b> and paste the code as its URL (one time only).</li>
+ <li>In Chrome's JMS tab click that bookmark, then press any <b>Search/Inquire</b> in JMS. The token is copied.</li>
+ <li>Come back here and click <b>Paste token</b>.</li></ol>
+ <input id="cmTok" class="inset" placeholder="…or paste the token here" autocomplete="off">
+ <div class="row"><button class="btn s press" id="cmCopy">Copy bookmark code</button><button class="btn press" id="cmUse">Paste token</button><button class="btn s press" id="cmClose">Close</button></div>
+ <div id="cmMsg" style="margin-top:12px;font-size:12.5px;color:var(--mut)"></div></div></div>
 <div id="pal"><div class="box glass"><input id="pq" placeholder="Search tools…" autocomplete="off"><div class="res" id="pres"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -142,6 +157,7 @@ function applyToken(v){if(!v)return;try{localStorage.setItem(LS,JSON.stringify({
 function setConn(s){const p=$('pill'),t=$('pillt');
  if(!JT){p.className='pill bad';t.textContent='Open in desktop app';return}
  if(s.hasToken){p.className='pill ok';t.textContent='JMS connected'}
+ else if(s.state==='chrome'){p.className='pill bad';t.textContent='Paste Chrome token'}
  else if(s.state==='need-login'){p.className='pill bad';t.textContent='Login required — open JMS'}
  else{p.className='pill';t.textContent='Connecting…'}}
 // ---- adopt tool panels into stage ----
@@ -181,6 +197,17 @@ async function openTool(t){stage.innerHTML='';
  }catch(e){stage.innerHTML='<div class="panel" data-own="1"><div class="note w">'+esc(e.message||e)+'</div></div>';fixOwn()}}
 // our own panels must not get the injected-tool skin
 function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssText='position:static!important'})}
+
+// ---- Chrome session bridge ----
+const BM="javascript:(()=>{if(window.__jtcap){alert('JT token: already armed. Click Search in JMS.');return}window.__jtcap=1;const nf=window.fetch,X=XMLHttpRequest.prototype.setRequestHeader;let got=0;const done=t=>{t=String(t||'').replace(/^\"|\"$/g,'');if(got||t.length<10)return;got=1;window.fetch=nf;XMLHttpRequest.prototype.setRequestHeader=X;window.__jtcap=0;const f=()=>prompt('JT token (Ctrl+C to copy, then paste in JT Tools app):',t);navigator.clipboard.writeText(t).then(()=>alert('JT token copied. Now open JT Tools app and click Paste token.')).catch(f)};window.fetch=function(u,o){try{const h=(o&&o.headers)||(u&&u.headers);if(h){const t=h.get?h.get('authtoken'):(h.authtoken||h.Authtoken||h.AuthToken);if(t)done(t)}}catch(e){}return nf.apply(this,arguments)};XMLHttpRequest.prototype.setRequestHeader=function(k,v){if(/^authtoken$/i.test(k))done(v);return X.apply(this,arguments)};alert('JT token: armed. Now click Search / Inquire in JMS.')})()";
+const cm=$('cm');
+function useTok(v){v=(v||'').trim().replace(/^"|"$/g,'');const m=$('cmMsg');if(v.length<10){m.textContent='That does not look like a token.';return}
+ applyToken(v);if(JT&&JT.setToken)JT.setToken(v);try{localStorage.setItem('jt_chrome_mode','1')}catch(e){}
+ m.textContent='Connected using your Chrome session ✓';$('pill').className='pill ok';$('pillt').textContent='Chrome session';$('cmTok').value='';setTimeout(()=>{cm.style.display='none'},900)}
+$('bChrome').onclick=()=>{cm.style.display='flex';$('cmMsg').textContent=''};
+$('cmClose').onclick=()=>cm.style.display='none';cm.onclick=e=>{if(e.target===cm)cm.style.display='none'};
+$('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmMsg').textContent='Bookmark code copied.'}catch(x){$('cmTok').value=BM;$('cmMsg').textContent='Copy the code from the box above.'}};
+$('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
 // ---- palette ----
 let pi=0,pl=[];function pal(open){const p=$('pal');p.style.display=open?'flex':'none';if(open){$('pq').value='';pr();$('pq').focus()}}
 function pr(){const q=$('pq').value.toLowerCase();pl=[{id:'home',name:'Home',t:null},...TOOLS.map(t=>({id:t.id,name:short(t.name),t}))].filter(x=>x.name.toLowerCase().includes(q));pi=Math.min(pi,Math.max(0,pl.length-1));
@@ -192,8 +219,9 @@ $('pal').onclick=e=>{if(e.target.id==='pal')pal(false)};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(true)}});
 $('bSearch').onclick=()=>pal(true);
 $('bJms').onclick=()=>JT?JT.openJms():0;$('bRef').onclick=()=>JT&&JT.refreshJms();
-$('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT)JT.openJms()};
+$('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){if(localStorage.getItem('jt_chrome_mode')==='1')cm.style.display='flex';else JT.openJms()}};
 (async()=>{
+ if(JT&&localStorage.getItem('jt_chrome_mode')==='1'&&JT.setChromeMode)JT.setChromeMode(true);
  if(JT){$('ver').textContent='Desktop v'+JT.version;JT.onToken(applyToken);JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
  try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
  go(null)})();
