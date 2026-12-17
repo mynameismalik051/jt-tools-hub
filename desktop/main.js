@@ -58,6 +58,12 @@ function createJms() {
     }
     cb({ requestHeaders: d.requestHeaders });
   });
+  // JMS API 401 => session expire: token hatao, login maango
+  ses.webRequest.onCompleted({ urls: ['*://*.jtjms-sa.com/*'] }, d => {
+    if (d.statusCode === 401 && /gw\./.test(d.url) && token) {
+      token = null; tokenAt = 0; setState('need-login'); autoShownForLogin = true; showJms();
+    }
+  });
   ses.webRequest.onHeadersReceived((d, cb) => {          // CSP hatao taake tools chalein
     const h = { ...d.responseHeaders };
     for (const k of Object.keys(h)) if (/^content-security-policy(-report-only)?$/i.test(k)) delete h[k];
@@ -69,6 +75,8 @@ function createJms() {
   jms.on('close', e => { if (!quitting) { e.preventDefault(); jms.hide(); } });
   jms.webContents.setWindowOpenHandler(({ url }) => /jtjms-sa\.com/.test(url) ? { action: 'allow' } : (shell.openExternal(url), { action: 'deny' }));
   jms.loadURL(JMS_URL);
+  // keep-alive: JMS "page long time no operation" idle timer ko reset karne ke liye har 4 min halka mouse move
+  setInterval(() => { try { if (token && jms && !jms.isDestroyed()) { const wc = jms.webContents; wc.sendInputEvent({ type: 'mouseMove', x: 200 + Math.floor(Math.random() * 50), y: 200 + Math.floor(Math.random() * 50) }); } } catch (e) {} }, 4 * 60 * 1000);
   // 15 sec mein token na aaye => login chahiye => JMS window dikhao
   setTimeout(() => { if (!token) { setState('need-login'); autoShownForLogin = true; showJms(); } }, 15000);
 }
