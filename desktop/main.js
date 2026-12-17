@@ -38,7 +38,7 @@ function createWindow() {
     for (const k of Object.keys(h)) if (/^content-security-policy(-report-only)?$/i.test(k)) delete h[k];
     cb({ responseHeaders: h });
   });
-  win = new BrowserWindow({ width: 1440, height: 900, title: 'JT Tools', autoHideMenuBar: false,
+  win = new BrowserWindow({ width: 1440, height: 900, title: 'JT Tools', icon: path.join(__dirname, 'icon.png'), autoHideMenuBar: false,
     webPreferences: { partition: 'persist:jms', contextIsolation: true, nodeIntegration: false } });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/jtjms-sa\.com/.test(url)) return { action: 'allow' };

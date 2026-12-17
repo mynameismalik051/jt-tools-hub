@@ -17,13 +17,16 @@
     "productName": "JT Tools",
     "files": [
       "main.js",
-      "package.json"
+      "package.json",
+      "icon.png"
     ],
     "win": {
-      "target": "portable"
+      "target": "portable",
+      "icon": "icon.png"
     },
     "portable": {
       "artifactName": "JT-Tools.exe"
-    }
+    },
+    "icon": "icon.png"
   }
 }
