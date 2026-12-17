@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J&T Tools Hub</title>
+<style>
+:root{--bg:#11111b;--card:#1e1e2e;--card2:#181825;--line:#45475a;--tx:#cdd6f4;--mut:#a6adc8;--blue:#89b4fa;--green:#a6e3a1;--yel:#f9e2af;--red:#f38ba8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 'Segoe UI',Tahoma,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{margin:0 0 4px;color:var(--blue);font-size:26px}.sub{color:var(--mut);margin-bottom:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.box h2{margin:0 0 8px;font-size:16px;color:var(--yel)}
+ol{margin:6px 0 0 18px;padding:0}li{margin:4px 0}
+code,.mono{font-family:Consolas,monospace;background:var(--card2);padding:1px 6px;border-radius:5px;font-size:12px}
+a.btn,button.btn{display:inline-block;background:var(--blue);color:#11111b;font-weight:bold;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;font-size:13px}
+.btn.alt{background:var(--card2);color:var(--tx);border:1px solid var(--line)}.btn.ok{background:var(--green)}
+input#q{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:15px}.card p{margin:0;color:var(--mut);font-size:13px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;border-radius:10px;padding:1px 8px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.warn{color:var(--red)}
+pre{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:340px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+</style></head><body><div class="wrap">
+<h1>🧰 <span id="title">J&T Tools Hub</span></h1>
+<div class="sub">Saare JMS tools ek jagah. Code GitHub mein update karein → sab browsers mein auto update. <span id="upd"></span></div>
+
+<div class="box" id="install">
+  <h2>⚙️ Ek baar setup (sirf pehli baar)</h2>
+  <ol>
+    <li>Chrome mein <b>Tampermonkey</b> extension install karein.</li>
+    <li><a class="btn" id="loaderLink" href="#">⬇ Loader install karein</a> &nbsp;— Tampermonkey "Install" dikhaye to dabayein.</li>
+    <li>JMS (<code>jmssa.jtjms-sa.com</code>) kholein — neeche-left mein <b>🧰 J&amp;T Tools</b> button aayega. Wahan se koi bhi tool chalayein.</li>
+  </ol>
+  <div class="sub" style="margin:8px 0 0">Loader har baar latest code GitHub se laata hai, isliye code update karne par kuch dobara install nahi karna.</div>
+</div>
+
+<input id="q" placeholder="Tool search karein...">
+<div class="grid" id="grid"></div>
+
+<div class="box" id="viewer" style="display:none;margin-top:18px"><h2 id="vt"></h2><pre id="vc"></pre></div>
+
+<div class="box" style="margin-top:22px">
+  <h2>➕ Naya tool / update kaise karein</h2>
+  <ol>
+    <li><b>Update:</b> GitHub par <code>tools/&lt;naam&gt;.js</code> kholein → ✏️ Edit → naya code paste → Commit. Registry mein <code>version</code> badha dein. Bas.</li>
+    <li><b>Naya tool:</b> <code>tools/</code> mein nayi file banayein + <code>registry.json</code> mein ek entry add karein (id, name, desc, file, type, run, version).</li>
+    <li><code>run</code>: <code>click</code> = menu se chalta hai, <code>auto</code> = page khulte hi chalta hai, <code>copy</code> = sirf copy (jaise Sheets formula).</li>
+  </ol>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let TOOLS=[];
+// Pages URL se repo pata karo (owner.github.io/repo) -> loader link
+(function(){const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
+ if(h.endsWith('github.io')&&p[0]){$('loaderLink').href=`https://raw.githubusercontent.com/${h.split('.')[0]}/${p[0]}/main/loader.user.js`}
+ else{$('loaderLink').href='loader.user.js'}})();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function code(t){const r=await fetch(t.file+'?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
+async function copy(t,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(await code(t));btn.textContent='✅ Copied';}catch(e){btn.textContent='❌ '+e.message}setTimeout(()=>btn.textContent=o,1800)}
+async function view(t){$('viewer').style.display='block';$('vt').textContent=t.name;$('vc').textContent='Loading...';try{$('vc').textContent=await code(t)}catch(e){$('vc').textContent=e.message}$('viewer').scrollIntoView({behavior:'smooth'})}
+function render(){const q=$('q').value.toLowerCase();$('grid').innerHTML='';
+ TOOLS.filter(t=>(t.name+t.desc+t.id).toLowerCase().includes(q)).forEach(t=>{
+  const d=document.createElement('div');d.className='card';
+  const kind=t.type==='formula'?'Google Sheets formula':t.run==='auto'?'Auto-run on JMS':'JMS tool';
+  d.innerHTML=`<h3>${t.icon||'🔧'} ${esc(t.name)}</h3><div class="tags"><span class="tag">v${esc(t.version)}</span><span class="tag">${kind}</span></div><p>${esc(t.desc)}</p><div class="row"></div>`;
+  const row=d.querySelector('.row');
+  const c=document.createElement('button');c.className='btn'+(t.type==='formula'?' ok':'');c.textContent=t.type==='formula'?'📋 Formula copy':'📋 Console ke liye copy';c.onclick=()=>copy(t,c);
+  const v=document.createElement('button');v.className='btn alt';v.textContent='👁 Code dekhein';v.onclick=()=>view(t);
+  row.append(c,v);$('grid').appendChild(d)})}
+fetch('registry.json?t='+Date.now()).then(r=>r.json()).then(r=>{TOOLS=r.tools;$('title').textContent=r.hubName||'J&T Tools Hub';$('upd').textContent='· Updated: '+(r.updated||'');render()})
+ .catch(e=>{$('grid').innerHTML='<div class="warn">registry.json load nahi hua: '+esc(e.message)+' (file:// se nahi, website URL se kholein)</div>'});
+$('q').oninput=render;
+</script></body></html>
