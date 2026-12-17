@@ -339,6 +339,18 @@
     blue: ['#dbeafe', '#1e40af'], purple: ['#ede9fe', '#5b21b6'], gray: ['#f3f4f6', '#374151']
   };
 
+  const classify = name => {
+    const t = String(name || '').toLowerCase();
+    if (t.includes('no answer') || t.includes('not answer') || t.includes('unanswered')) return 'noAnswer';
+    if (t.includes('reschedule') || t.includes('re-schedule')) return 'resch';
+    if (t.includes('cancel')) return 'cancel';
+    return 'other';
+  };
+  const reasonCounts = records => {
+    const c = { noAnswer: 0, resch: 0, cancel: 0, other: 0 };
+    records.forEach(r => { c[classify(r.abnormalPieceName || r.abnormalTypeName || r.abnormalName)]++; });
+    return c;
+  };
   const numOr0 = v => (typeof v === 'number' ? v : 0);
   const ui = JTUI({
     id: 'jt-ultra-panel', title: 'Al Baha Zero-Dispatch Report', subtitle: 'Abnormal scans · Delivery scans · Zero dispatch detection',
@@ -358,6 +370,10 @@
       { label: 'Zero Dispatch', get: r => r.zero, width: 80, align: 'c', pill: true, color: r => r.zero === 'YES' ? C.red : r.zero === 'NO' ? C.green : C.amber },
       { label: 'Al Baha Delivery Scans', get: r => r.bahaDel, width: 80, align: 'c', num: true },
       { label: 'Total Abnormal', get: r => r.total, width: 70, align: 'c', num: true },
+      { label: 'No Answer', get: r => r.noAnswer, width: 70, align: 'c', num: true, color: r => numOr0(r.noAnswer) > 0 ? C.amber : null },
+      { label: 'Reschedule', get: r => r.resch, width: 70, align: 'c', num: true, color: r => numOr0(r.resch) > 0 ? C.blue : null },
+      { label: 'Cancel', get: r => r.cancel, width: 70, align: 'c', num: true, color: r => numOr0(r.cancel) > 0 ? C.red : null },
+      { label: 'Other', get: r => r.other, width: 70, align: 'c', num: true, color: r => numOr0(r.other) > 0 ? C.purple : null },
       { label: 'Al Baha Abnormal', get: r => r.bahaAbn, width: 75, align: 'c', num: true, color: r => numOr0(r.bahaAbn) > 0 ? C.purple : null },
       { label: 'Abnormal Types at Al Baha', get: r => r.types, width: 220 },
       { label: 'All Delivery Outlets', get: r => r.deliveryOutlets, width: 220 },
@@ -592,17 +608,17 @@
 
         return {
           tn, zero: zeroDispatch ? 'YES' : 'NO', bahaDel: traceInfo.bahaDelivery, deliveryOutlets: traceInfo.deliveryOutletsStr,
-          total: records.length, bahaAbn: alBahaRecords.length, types: fmt(typeCounts) || 'None',
+          total: records.length, ...reasonCounts(records), bahaAbn: alBahaRecords.length, types: fmt(typeCounts) || 'None',
           typeList: Object.keys(typeCounts), outlets: fmt(outletCounts)
         };
       }
 
       ui.log(`-- ${tn} | No abnormal`);
-      return { tn, zero: 'NO', bahaDel: 0, deliveryOutlets: 'None', total: 0, bahaAbn: 0, types: 'No Abnormal Records', typeList: [], outlets: 'None' };
+      return { tn, zero: 'NO', bahaDel: 0, deliveryOutlets: 'None', total: 0, noAnswer: 0, resch: 0, cancel: 0, other: 0, bahaAbn: 0, types: 'No Abnormal Records', typeList: [], outlets: 'None' };
     } catch (err) {
       if (String(err.message || '').includes('UNAUTHORIZED')) throw err;
       ui.log('ERROR ' + tn + ': ' + (err.message || err), true);
-      return { tn, zero: 'ERROR', bahaDel: 'ERROR', deliveryOutlets: '', total: 'ERROR', bahaAbn: 'ERROR', types: String(err.message || err), typeList: [], outlets: '' };
+      return { tn, zero: 'ERROR', bahaDel: 'ERROR', deliveryOutlets: '', total: 'ERROR', noAnswer: 'ERROR', resch: 'ERROR', cancel: 'ERROR', other: 'ERROR', bahaAbn: 'ERROR', types: String(err.message || err), typeList: [], outlets: '' };
     }
   }
 
