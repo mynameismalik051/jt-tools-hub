@@ -66,6 +66,16 @@ h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.035em;background:lin
 .note.w{color:#ffe2b0;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.28)}
 .note.g{color:#b8f5dd;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.28)}
 pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:auto;font:12px/1.6 Consolas,'JetBrains Mono',monospace;color:#cfd0ea}
+/* lite mode: flat, no shadows/animations (auto-enabled on slow PCs; click the build label to toggle) */
+html.lite body{background:#0f0e1f!important}
+html.lite *,html.lite *::before,html.lite *::after{box-shadow:none!important;text-shadow:none!important;transition:none!important;animation:none!important;filter:none!important}
+html.lite .glass,html.lite #stage>div{background:#1a1832!important}
+html.lite .inset,html.lite #stage textarea,html.lite #stage input,html.lite #stage [id$="console-log"]{background:#0e0d1d!important}
+html.lite .btn,html.lite #stage button{background-image:none!important}
+html.lite .btn:not(.s){background:#6d5ef0!important}
+html.lite h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+html.lite .rp{display:none}
+html.lite .press:active{transform:scale(.97)!important}
 /* chrome session modal */
 #cm{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:99998}
 #cm .box{width:600px;max-width:94vw;border-radius:22px;padding:26px;background:rgba(24,22,46,.94)}
@@ -107,7 +117,7 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
   <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div>
   <button class="search inset press" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
-  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v3.1 (light)</span></div>
+  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v3.2</span></div>
  </aside>
  <main class="glass">
   <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
@@ -217,6 +227,13 @@ async function openTool(t){stage.innerHTML='';
 // our own panels must not get the injected-tool skin
 function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssText='position:static!important'})}
 
+
+// ---- performance: auto lite mode ----
+(function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v3.2'+(v?' · lite':'')};
+ if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
+ else if(pref==='auto')set(true);
+ window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
 // ---- Chrome session bridge ----
 const BM="javascript:(()=>{const LS='jt_live_token_v33';const wins=[window];try{for(const f of document.querySelectorAll('iframe')){try{if(f.contentWindow&&f.contentWindow.document)wins.push(f.contentWindow)}catch(e){}}}catch(e){}const clean=t=>String(t||'').replace(/^\"|\"$/g,'').trim();let got=0;const out=t=>{t=clean(t);if(got||t.length<10)return;got=1;const f=()=>prompt('JT token - Ctrl+C to copy, then paste in JT Tools app:',t);try{navigator.clipboard.writeText(t).then(()=>alert('JT token copied. Now open the JT Tools app and click Paste token.')).catch(f)}catch(e){f()}};try{const o=JSON.parse(localStorage.getItem(LS));if(o&&o.v&&Date.now()-o.at<10*60*1000){out(o.v);return}}catch(e){}for(const w of wins){try{if(!w.__jtcapOrig){w.__jtcapOrig={f:w.fetch,x:w.XMLHttpRequest.prototype.setRequestHeader}}const O=w.__jtcapOrig;w.fetch=function(u,o){try{const h=(o&&o.headers)||(u&&u.headers);if(h){const t=h.get?h.get('authtoken'):(h.authtoken||h.Authtoken||h.AuthToken);if(t)out(t)}}catch(e){}return O.f.apply(this,arguments)};w.XMLHttpRequest.prototype.setRequestHeader=function(k,v){try{if(/^authtoken$/i.test(k))out(v)}catch(e){}return O.x.apply(this,arguments)};}catch(e){}}alert('JT token: listening in '+wins.length+' frame(s). Now click Search / Inquire in JMS (wait for results).');})()";
 const cm=$('cm');
