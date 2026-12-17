@@ -1,0 +1,29 @@
+{
+  "name": "jt-tools-desktop",
+  "productName": "JT Tools",
+  "version": "1.0.0",
+  "description": "J&T JMS desktop app with auto-updating tools",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jttools.desktop",
+    "productName": "JT Tools",
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "JT-Tools.exe"
+    }
+  }
+}

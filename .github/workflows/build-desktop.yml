@@ -1,0 +1,23 @@
+name: Build desktop app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['desktop/**', '.github/workflows/build-desktop.yml']
+permissions:
+  contents: write
+jobs:
+  win:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npm run dist
+      - name: Publish release (JT-Tools.exe)
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release delete desktop-latest --yes --cleanup-tag || true
+          gh release create desktop-latest dist/JT-Tools.exe --title "JT Tools (Windows)" --notes "Download JT-Tools.exe aur double-click karein."

@@ -23,6 +23,16 @@ pre{background:var(--card2);border:1px solid var(--line);border-radius:8px;paddi
 <h1>🧰 <span id="title">J&T Tools Hub</span></h1>
 <div class="sub">Saare JMS tools ek jagah. Code GitHub mein update karein → sab browsers mein auto update. <span id="upd"></span></div>
 
+<div class="box" id="desktop">
+  <h2>🖥️ Desktop App (Windows) — extension/bookmark ki zaroorat nahi</h2>
+  <ol>
+    <li><a class="btn ok" id="dlLink" href="#">⬇ JT-Tools.exe download</a></li>
+    <li>Double-click karein (install nahi chahiye). JMS app ki apni window mein khulega, tools ka menu neeche-left mein hoga.</li>
+    <li>Login yaad rehta hai. Tools hamesha latest code se chalte hain, app dobara download nahi karni.</li>
+  </ol>
+  <div class="sub" style="margin:8px 0 0">Windows "unknown publisher" warning de to <b>More info → Run anyway</b>. Shortcut: F2 = tools menu dobara lagana, F12 = developer tools.</div>
+</div>
+
 <div class="box" id="install">
   <h2>⚙️ Option A: Tampermonkey (sabse aasan, auto-start)</h2>
   <ol>
@@ -61,7 +71,8 @@ const $=id=>document.getElementById(id);let TOOLS=[];
 // Pages URL se repo pata karo (owner.github.io/repo) -> loader link
 (function(){const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
  if(h.endsWith('github.io')&&p[0]){$('loaderLink').href=`https://raw.githubusercontent.com/${h.split('.')[0]}/${p[0]}/main/loader.user.js`}
- else{$('loaderLink').href='loader.user.js'}})();
+ else{$('loaderLink').href='loader.user.js'}
+ if(h.endsWith('github.io')&&p[0]){$('dlLink').href=`https://github.com/${h.split('.')[0]}/${p[0]}/releases/download/desktop-latest/JT-Tools.exe`}})();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function code(t){const r=await fetch(t.file+'?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
 async function copy(t,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(await code(t));btn.textContent='✅ Copied';}catch(e){btn.textContent='❌ '+e.message}setTimeout(()=>btn.textContent=o,1800)}
