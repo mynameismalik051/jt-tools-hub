@@ -204,10 +204,10 @@ h1{background:none!important;-webkit-text-fill-color:#fff;color:#fff;font-size:2
 #pal .box,#toast{background:rgba(40,28,26,.92);border:1px solid rgba(255,255,255,.16)}
 /* welcome */
 #wl{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;background:linear-gradient(135deg,#e4001b,#a8001a);overflow:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s}#wl.out{opacity:0;visibility:hidden}
-#wl:before{content:"";z-index:2;position:absolute;right:clamp(36px,8vw,150px);top:50%;width:min(40vw,calc(66vh*1.217),700px);aspect-ratio:1.217;transform:translateY(-50%);border-radius:34px;background:#fff url(assets/jt-van.svg) center/contain no-repeat;box-shadow:0 30px 80px rgba(60,0,8,.5);animation:wz 1.2s ease-out both}
+#wl:before{content:"";z-index:2;position:absolute;right:0;top:0;bottom:0;width:calc(100vh*1.78);max-width:100vw;background:url(assets/jt-bunny.webp) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);transform:translateX(18vw);animation:wz 1.2s ease-out both}
 #wl .bgw{z-index:0;position:absolute;inset:-40px;background:url(assets/jt-logo.jpg) center/min(110vw,130vh) no-repeat;filter:blur(2px);opacity:.3;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 98%);mask-image:radial-gradient(closest-side,#000 40%,transparent 98%)}
 #wl:after{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,0,8,.3),transparent 60%);pointer-events:none}
-@keyframes wz{from{opacity:0;transform:translateY(-47%)}}
+@keyframes wz{from{opacity:0}}
 .wi{position:relative;z-index:3;animation:wf .9s ease-out both;padding:0 0 0 clamp(28px,9vw,140px);text-align:left;max-width:640px}
 .wi img.lg{width:124px;height:124px;border-radius:30px;object-fit:cover;margin-bottom:30px;box-shadow:0 18px 44px rgba(60,0,8,.45)}
 .wi small{display:block;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.8);font-size:12px}
@@ -217,9 +217,9 @@ h1{background:none!important;-webkit-text-fill-color:#fff;color:#fff;font-size:2
 html.lite .ld i{width:100%}
 html.lite .g,html.lite .cat,html.lite #wl{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.lite .g,html.lite #wl,html.lite .cat:not(.on){background:rgba(52,36,33,.92)!important}
 html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
-@media(max-width:900px){#wl:before{opacity:.35}.shell{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);max-height:none}.hd{grid-column:1}.lf{flex-direction:row}.ses{display:none}.cats{flex-direction:row}.cat{padding:10px}.cat small,.cat em{display:none}.sr{flex:1}.cols{display:none}.it{grid-template-columns:44px 1fr 80px}.it .v{display:none}}
+@media(max-width:900px){#wl:before{opacity:.4;transform:none}.shell{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);max-height:none}.hd{grid-column:1}.lf{flex-direction:row}.ses{display:none}.cats{flex-direction:row}.cat{padding:10px}.cat small,.cat em{display:none}.sr{flex:1}.cols{display:none}.it{grid-template-columns:44px 1fr 80px}.it .v{display:none}}
 </style></head><body>
-<div id="wl"><div class="bgw"></div><div class="wi"><img class="lg" src="assets/jt-bunny-face.jpg" alt="J&amp;T"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
+<div id="wl"><div class="bgw"></div><div class="wi"><img class="lg" src="assets/jt-logo.jpg" alt="J&amp;T Express"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
 <div class="drag"></div><div class="bgl"></div><i class="bub" style="left:-40px;bottom:-40px"></i><i class="bub" style="right:-40px;top:-40px;animation-delay:-12s"></i><div class="nz"></div>
 <div class="wrap"><div class="shell">
  <div class="hd g"><img src="assets/jt-logo.jpg" alt="J&amp;T" style="border-radius:10px"><div><b>JT Portal</b><small id="ver">Shortcuts</small></div>
@@ -227,7 +227,7 @@ html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v8.6</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v8.7</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -342,7 +342,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v8.6'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v8.7'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
