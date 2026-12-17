@@ -1,7 +1,7 @@
 {
   "name": "jt-tools-desktop",
   "productName": "JT Tools",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "J&T JMS desktop app with auto-updating tools",
   "main": "main.js",
   "scripts": {

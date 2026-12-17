@@ -72,6 +72,7 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
 #cm h2{margin:0 0 4px;font-size:20px}#cm ol{padding-left:20px;color:var(--mut);margin:14px 0}#cm li{margin:8px 0}#cm li b{color:#fff}
 #cm input{width:100%;border-radius:14px;padding:12px 14px;color:var(--tx);font:12.5px Consolas,monospace;outline:0;margin:6px 0 12px}
 #cm .row{display:flex;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;right:24px;bottom:24px;z-index:99997;border-radius:16px;padding:12px 18px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}#toast.on{opacity:1;transform:none}
 /* command palette */
 #pal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:99999}
 #pal .box{width:520px;max-width:92vw;border-radius:20px;overflow:hidden;background:rgba(24,22,46,.92)}
@@ -106,7 +107,7 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
   <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div>
   <button class="search inset press" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
-  <div class="sfoot"><span></span><span id="upd">Auto-update on · build cd668f2</span></div>
+  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v2.3</span></div>
  </aside>
  <main class="glass">
   <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
@@ -126,6 +127,7 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
  <input id="cmTok" class="inset" placeholder="…or paste the token here" autocomplete="off">
  <div class="row"><button class="btn s press" id="cmCopy">Copy bookmark code</button><button class="btn press" id="cmUse">Paste token</button><button class="btn s press" id="cmClose">Close</button></div>
  <div id="cmMsg" style="margin-top:12px;font-size:12.5px;color:var(--mut)"></div></div></div>
+<div id="toast" class="glass"></div>
 <div id="pal"><div class="box glass"><input id="pq" placeholder="Search tools…" autocomplete="off"><div class="res" id="pres"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -228,7 +230,7 @@ $('bJms').onclick=()=>JT?JT.openJms():0;$('bRef').onclick=()=>JT&&JT.refreshJms(
 $('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){if(localStorage.getItem('jt_chrome_mode')==='1')cm.style.display='flex';else JT.openJms()}};
 (async()=>{
  if(JT&&localStorage.getItem('jt_chrome_mode')==='1'&&JT.setChromeMode)JT.setChromeMode(true);
- if(JT){$('ver').textContent='Desktop v'+JT.version;JT.onToken(applyToken);JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
+ if(JT){$('ver').textContent='Desktop v'+JT.version;JT.onToken(applyToken);if(JT.onDownload)JT.onDownload(n=>{const t=$('toast');t.textContent='✓ Saved to Downloads: '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)});JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
  try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
  go(null)})();
 </script></body></html>

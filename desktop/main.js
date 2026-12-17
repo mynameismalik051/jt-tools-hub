@@ -1,6 +1,7 @@
 // JT Tools Desktop v2: apna dashboard + JMS peeche (login/token). Tools GitHub se auto-update hote hain.
 const { app, BrowserWindow, Menu, session, shell, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 const DASH_URL = process.env.JT_DASH_URL || 'https://mynameismalik051.github.io/jt-tools-hub/app.html';
 const JMS_URL = process.env.JT_JMS_URL || 'https://jmssa.jtjms-sa.com/';
@@ -81,6 +82,42 @@ function createJms() {
   setTimeout(() => { if (!token && !externalMode) { setState('need-login'); autoShownForLogin = true; showJms(); } }, 15000);
 }
 
+
+// ---------- Dashboard session: JMS API ko wahi dikhao jo Chrome mein JMS page bhejta hai ----------
+const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/' + process.versions.chrome.split('.')[0] + '.0.0.0 Safari/537.36';
+function setupDashSession() {
+  const ses = session.fromPartition('persist:app');
+  ses.setUserAgent(CHROME_UA);
+  ses.webRequest.onBeforeSendHeaders({ urls: ['*://*.jtjms-sa.com/*'] }, (d, cb) => {
+    const h = d.requestHeaders;
+    for (const k of Object.keys(h)) if (/^(origin|referer|user-agent)$/i.test(k)) delete h[k];
+    h['Origin'] = 'https://jmssa.jtjms-sa.com';
+    h['Referer'] = 'https://jmssa.jtjms-sa.com/';
+    h['User-Agent'] = CHROME_UA;
+    cb({ requestHeaders: h });
+  });
+}
+// ---------- Downloads: bina puchhe Downloads folder mein save ----------
+function uniquePath(dir, name) {
+  name = (name || 'download').replace(/[\\/:*?"<>|]/g, '_');
+  const ext = path.extname(name), base = path.basename(name, ext);
+  let p = path.join(dir, name), i = 1;
+  while (fs.existsSync(p)) p = path.join(dir, `${base} (${i++})${ext}`);
+  return p;
+}
+function setupDownloads(ses) {
+  ses.on('will-download', (_e, item) => {
+    const p = uniquePath(app.getPath('downloads'), item.getFilename());
+    item.setSavePath(p);
+    item.once('done', (_ev, st) => {
+      if (st === 'completed') {
+        try { const { Notification } = require('electron'); const n = new Notification({ title: 'JT Tools', body: 'Saved to Downloads: ' + path.basename(p) }); n.on('click', () => shell.showItemInFolder(p)); n.show(); } catch (e) {}
+        if (dash && !dash.isDestroyed()) dash.webContents.send('jt:downloaded', path.basename(p));
+      }
+    });
+  });
+}
+
 // ---------- Dashboard ----------
 function createDash() {
   dash = new BrowserWindow({ width: 1280, height: 820, minWidth: 900, minHeight: 600, title: 'JT Tools', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#0a0a0d', autoHideMenuBar: true,
@@ -119,6 +156,7 @@ app.whenReady().then(() => {
       { type: 'separator' }, { role: 'quit' } ] },
     { role: 'editMenu' }, { role: 'viewMenu' }
   ]));
+  setupDashSession(); setupDownloads(session.fromPartition('persist:app')); setupDownloads(session.fromPartition('persist:jms'));
   createJms(); createDash();
 });
 app.on('before-quit', () => { quitting = true; });
