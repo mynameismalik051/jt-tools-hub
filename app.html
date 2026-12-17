@@ -107,7 +107,7 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
   <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div>
   <button class="search inset press" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
-  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v2.4</span></div>
+  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v3.0</span></div>
  </aside>
  <main class="glass">
   <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
@@ -130,7 +130,25 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
 <div id="pal"><div class="box glass"><input id="pq" placeholder="Search tools…" autocomplete="off"><div class="res" id="pres"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const JT=window.jt||null;let TOOLS=[],current=null;const LS='jt_live_token_v33';
+// Chrome extension bridge (when opened via the JT Tools extension). Desktop app exposes window.jt instead.
+function makeBridge(){
+ if(!document.documentElement.dataset.jtx)return null;
+ const pend={},L={token:[],state:[]};let n=0;
+ window.addEventListener('message',e=>{if(e.source!==window||e.origin!==location.origin)return;const d=e.data;if(!d)return;
+  if(d.jtx===2&&pend[d.id]){pend[d.id](d.reply);delete pend[d.id]}
+  else if(d.jtx===3){if(d.push==='token'&&d.token)L.token.forEach(f=>f(d.token));if(d.push==='state')L.state.forEach(f=>f(d.state))}});
+ const call=(op,o)=>new Promise(res=>{const id=++n;pend[id]=res;window.postMessage(Object.assign({jtx:1,id,op},o||{}),location.origin);setTimeout(()=>{if(pend[id]){delete pend[id];res({error:'extension did not answer'})}},120000)});
+ const nf=window.fetch.bind(window);
+ window.fetch=function(input,init){const url=typeof input==='string'?input:(input&&input.url)||String(input);
+  if(!/^https?:\/\/([a-z0-9-]+\.)*jtjms-sa\.com\//i.test(url))return nf(input,init);
+  const headers={};const h=(init&&init.headers)||(input&&typeof input==='object'&&input.headers);
+  if(h){if(Array.isArray(h))h.forEach(([k,v])=>headers[k]=v);else if(typeof h.forEach==='function')h.forEach((v,k)=>headers[k]=v);else Object.assign(headers,h)}
+  return call('fetch',{url,method:(init&&init.method)||(input&&input.method)||'GET',headers,body:init&&typeof init.body==='string'?init.body:undefined})
+   .then(r=>{if(r.error)throw new TypeError(r.error);return new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers})})};
+ window.__NATIVE_FETCH__=window.fetch;
+ return{isDesktop:false,isExt:true,version:'ext',getState:()=>call('state'),openJms:()=>call('openJms'),refreshJms:()=>call('refreshJms'),runInJms:code=>call('runInJms',{code:String(code)}),
+  onToken:cb=>L.token.push(cb),onState:cb=>L.state.push(cb),setChromeMode(){},setToken(){}}}
+const JT=window.jt||makeBridge();let TOOLS=[],current=null;const LS='jt_live_token_v33';
 const P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9z"/>',
 'audit-tracker':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
 'arrival-date-checker':'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -156,7 +174,7 @@ function applyToken(v){if(!v)return;try{localStorage.setItem(LS,JSON.stringify({
  const T=window.__JT_TOK__=window.__JT_TOK__||{value:null,at:0,listeners:[]};
  if(T.value!==v){T.value=v;T.at=Date.now();T.listeners.slice().forEach(f=>{try{f(v)}catch(e){}})}}
 function setConn(s){const p=$('pill'),t=$('pillt');
- if(!JT){p.className='pill bad';t.textContent='Open in desktop app';return}
+ if(!JT){p.className='pill bad';t.textContent='Open with the JT Tools extension';return}
  if(s.hasToken){p.className='pill ok';t.textContent='JMS connected'}
  else if(s.state==='chrome'){p.className='pill bad';t.textContent='Paste Chrome token'}
  else if(s.state==='need-login'){p.className='pill bad';t.textContent='Login required — open JMS'}
@@ -190,7 +208,7 @@ async function openTool(t){stage.innerHTML='';
  try{
   if(t.where==='web'||t.type==='formula'){const c=await code(t);stage.innerHTML=`<div class="panel" data-own="1"><div class="note g">Paste this formula into a cell of your Google Sheet.</div><pre class="inset">${esc(c)}</pre><button class="btn press" id="cp">Copy formula</button></div>`;fixOwn();
    $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(c);e.target.textContent='Copied ✓'}catch(x){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy formula',1800)};return}
-  if(!JT){stage.innerHTML='<div class="panel" data-own="1"><div class="note w">This tool runs inside the JT Tools desktop app.</div></div>';fixOwn();return}
+  if(!JT){stage.innerHTML='<div class="panel" data-own="1"><div class="note w">This tool runs inside the JT Tools app or Chrome extension.</div></div>';fixOwn();return}
   if(t.where==='jms'){stage.innerHTML=`<div class="panel" data-own="1"><div class="note">${esc(t.hint||'This tool runs on a JMS page.')}</div><button class="btn press" id="run">Run in JMS window</button> <span id="rs" style="margin-left:10px;color:var(--mut);font-size:13px"></span></div>`;fixOwn();
    $('run').onclick=async()=>{$('rs').textContent='Starting…';try{const r=await JT.runInJms(await code(t));$('rs').textContent=r&&r.ok?'Started — switch to the JMS window':'Failed: '+(r&&r.error)}catch(e){$('rs').textContent='Failed: '+e.message}};return}
   const s=await JT.getState();if(s&&s.token)applyToken(s.token);
@@ -230,7 +248,7 @@ $('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){JT.openJms()}
 (async()=>{
  try{localStorage.removeItem('jt_chrome_mode')}catch(e){}
  if(JT&&JT.setChromeMode)JT.setChromeMode(false);
- if(JT){$('ver').textContent='Desktop v'+JT.version;JT.onToken(applyToken);if(JT.onDownload)JT.onDownload(n=>{const t=$('toast');t.textContent='✓ Saved to Downloads: '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)});JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
+ if(JT){$('ver').textContent=JT.isExt?'Chrome extension':'Desktop v'+JT.version;JT.onToken(applyToken);if(JT.onDownload)JT.onDownload(n=>{const t=$('toast');t.textContent='✓ Saved to Downloads: '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)});JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
  try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
  go(null)})();
 </script></body></html>

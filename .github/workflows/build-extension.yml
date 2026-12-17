@@ -1,0 +1,20 @@
+name: Build Chrome extension
+on:
+  push:
+    paths: ['extension/**', '.github/workflows/build-extension.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip extension
+        run: cd extension && zip -r ../JT-Tools-Extension.zip . -x '*.DS_Store'
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete extension-latest --yes --cleanup-tag || true
+          gh release create extension-latest JT-Tools-Extension.zip --title "JT Tools Chrome extension" --notes "Unzip, then chrome://extensions > Developer mode > Load unpacked."
