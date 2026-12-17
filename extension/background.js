@@ -11,7 +11,11 @@ const clean = v => String(v || '').replace(/^"|"$/g, '').trim();
 const snap = () => ({ state, hasToken: !!tok, token: tok, tokenAt: tokAt });
 
 // Requests made by this extension must look like they come from the JMS page
-chrome.runtime.onInstalled.addListener(d => { if (d.reason === 'install') chrome.tabs.create({ url: DASH }); });
+chrome.runtime.onInstalled.addListener(async d => {
+  if (d.reason === 'install') chrome.tabs.create({ url: DASH });
+  // JMS tabs opened before install never showed us their requests: reload them once so the token is seen
+  try { for (const t of await chrome.tabs.query({ url: JMS + '*' })) chrome.tabs.reload(t.id); } catch (e) {}
+});
 async function setupRules() {
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: [1],
@@ -44,6 +48,49 @@ chrome.webRequest.onCompleted.addListener(d => {
   if (d.tabId >= 0 && d.statusCode === 401 && /\/\/gw\./.test(d.url) && d.timeStamp > tokAt + 1500) expire();
 }, { urls: ['https://gw.jtjms-sa.com/*'] });
 
+// ---- find the token when the JMS tab was already open (storage scan, then verify with JMS) ----
+const TRACE = 'https://gw.jtjms-sa.com/operatingplatform/read/waybill/trace';
+function scanStorage() {
+  const out = [];
+  const add = v => { v = String(v || '').replace(/^"|"$/g, '').trim(); if (v.length >= 16 && v.length <= 800 && !/\s/.test(v) && !out.includes(v)) out.push(v); };
+  const walk = (o, d) => { if (!o || d > 4 || typeof o !== 'object') return; for (const k in o) { const v = o[k]; if (typeof v === 'string' && /token/i.test(k)) add(v); else if (v && typeof v === 'object') walk(v, d + 1); } };
+  for (const st of [localStorage, sessionStorage]) {
+    for (const k of ['Authtoken', 'authtoken', 'token', 'authorization', 'Authorization', 'admin_token', 'user_token', 'jt_live_token_v33']) {
+      const raw = st.getItem(k); if (!raw) continue; try { const o = JSON.parse(raw); if (o && o.v) add(o.v); else if (typeof o === 'string') add(o); else walk(o, 0); } catch (e) { add(raw); }
+    }
+    for (let i = 0; i < st.length; i++) { try { walk(JSON.parse(st.getItem(st.key(i))), 0); } catch (e) {} }
+  }
+  const m = document.cookie.match(/(?:Authtoken|authtoken|token)=([^;]+)/i); if (m) add(decodeURIComponent(m[1]));
+  return out;
+}
+async function tokenWorks(v) {
+  try {
+    const r = await fetch(TRACE, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json;charset=UTF-8', Authtoken: v, lang: 'en_US', langtype: 'EN' }, body: JSON.stringify({ billCodeList: ['JTE000000000000'] }) });
+    const t = await r.text(); let d = null; try { d = JSON.parse(t); } catch (e) {}
+    return !(r.status === 401 || r.status === 403 || (d && (d.code === 401 || d.code === 403)));
+  } catch (e) { return false; }
+}
+let finding = null, reloaded = false;
+async function findToken() {
+  if (tok) return true;
+  if (finding) return finding;
+  finding = (async () => {
+    try {
+      const t = await jmsTab(); if (!t) return false;
+      let cands = [];
+      try { const r = await chrome.scripting.executeScript({ target: { tabId: t.id }, func: scanStorage }); cands = (r && r[0] && r[0].result) || []; } catch (e) {}
+      for (const c of cands.slice(0, 12)) {
+        if (await tokenWorks(c)) { tok = c; tokAt = Date.now(); state = 'ok'; save(); pushAll(); return true; }
+      }
+      if (!reloaded) { reloaded = true; chrome.tabs.reload(t.id); }   // last resort: the page will send API requests we can see
+      state = 'need-activity'; push({ push: 'state', state: snap() });
+      return false;
+    } finally { finding = null; }
+  })();
+  return finding;
+}
+chrome.tabs.onUpdated.addListener((id, info, tab) => { if (info.status === 'complete' && tab.url && tab.url.startsWith(JMS)) ready.then(() => { if (!tok) setTimeout(findToken, 2500); }); });
+
 async function jmsTab() { const t = await chrome.tabs.query({ url: JMS + '*' }); return t[0] || null; }
 async function focusJms(create = true) {
   let t = await jmsTab();
@@ -57,7 +104,7 @@ async function handle(m, sender) {
   if (m.op === 'dashOpen') return { open: (await dashTabs()).length > 0 };
   if (!fromDash) return { error: 'not allowed' };
   switch (m.op) {
-    case 'state': return snap();
+    case 'state': if (!tok) { const t = await jmsTab(); if (t) findToken(); } return snap();
     case 'openJms': await focusJms(); return { ok: true };
     case 'refreshJms': { const t = await jmsTab(); if (t) chrome.tabs.reload(t.id); else await focusJms(); return { ok: true }; }
     case 'runInJms': {
