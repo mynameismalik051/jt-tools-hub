@@ -2,13 +2,95 @@
   "hubName": "J&T Tools Hub",
   "updated": "2026-12-17",
   "tools": [
-    { "id": "audit-tracker", "icon": "🕵️", "name": "Fake Abnormal Detector (Audit Tracker)", "desc": "Abnormal pieces ki photos OCR se check karta hai: 100 = OK, 0 = FAKE, MANUAL = haath se dekhein.", "file": "tools/audit-tracker.js", "type": "script", "run": "click", "version": "13.9" },
-    { "id": "arrival-date-checker", "icon": "📍", "name": "Last Station Arrival Tracker", "desc": "Waybills ki Al Baha Station par aakhri arrival date + kitni baar arrive hua.", "file": "tools/arrival-date-checker.js", "type": "script", "run": "click", "version": "1.0" },
-    { "id": "30-days-checker", "icon": "⏱️", "name": "30-Day Pickup SLA Tracker", "desc": "Pickup scan se kitne din guzre, 30 din SLA mein kitne bache (Normal/Warning/Breached).", "file": "tools/30-days-checker.js", "type": "script", "run": "click", "version": "39" },
-    { "id": "last-status-checker", "icon": "📦", "name": "Last Status Tracker", "desc": "Har waybill ka aakhri status, location, scan time aur summary.", "file": "tools/last-status-checker.js", "type": "script", "run": "click", "version": "1.0" },
-    { "id": "ultra-inventory-cheat", "icon": "⚡", "name": "Ultra Inventory (Zero Dispatch Check)", "desc": "Al Baha par abnormal + zero delivery scan wale waybills, Excel export.", "file": "tools/ultra-inventory-cheat.js", "type": "script", "run": "click", "version": "1.0" },
-    { "id": "pickup-assigner", "icon": "🚚", "name": "Pickup Assigner V60", "desc": "CSV rules se orders ko couriers par auto-assign. Page khulte hi apna bar laga deta hai.", "file": "tools/pickup-assigner.js", "type": "script", "run": "auto", "version": "60" },
-    { "id": "pos-details-extraction", "icon": "🧾", "name": "POS Details Extraction", "desc": "Courier table se JMS ID, Name, POS ID, Resident ID ki CSV download (courier data sheet ke liye).", "file": "tools/pos-details-extraction.js", "type": "script", "run": "click", "version": "1.0" },
-    { "id": "pos-formula", "icon": "📊", "name": "POS Match Formula (Google Sheets)", "desc": "tracker sheet ko 'courier data' se compare karke mismatch rows dikhata hai. Sheet mein paste karein.", "file": "tools/pos-formula.txt", "type": "formula", "run": "copy", "version": "1.0" }
+    {
+      "id": "audit-tracker",
+      "icon": "🕵️",
+      "name": "Fake Abnormal Detector (Audit Tracker)",
+      "desc": "Abnormal pieces ki photos OCR se check karta hai: 100 = OK, 0 = FAKE, MANUAL = haath se dekhein.",
+      "file": "tools/audit-tracker.js",
+      "type": "script",
+      "run": "click",
+      "version": "13.9",
+      "where": "app"
+    },
+    {
+      "id": "arrival-date-checker",
+      "icon": "📍",
+      "name": "Last Station Arrival Tracker",
+      "desc": "Waybills ki Al Baha Station par aakhri arrival date + kitni baar arrive hua.",
+      "file": "tools/arrival-date-checker.js",
+      "type": "script",
+      "run": "click",
+      "version": "1.0",
+      "where": "app"
+    },
+    {
+      "id": "30-days-checker",
+      "icon": "⏱️",
+      "name": "30-Day Pickup SLA Tracker",
+      "desc": "Pickup scan se kitne din guzre, 30 din SLA mein kitne bache (Normal/Warning/Breached).",
+      "file": "tools/30-days-checker.js",
+      "type": "script",
+      "run": "click",
+      "version": "39",
+      "where": "app"
+    },
+    {
+      "id": "last-status-checker",
+      "icon": "📦",
+      "name": "Last Status Tracker",
+      "desc": "Har waybill ka aakhri status, location, scan time aur summary.",
+      "file": "tools/last-status-checker.js",
+      "type": "script",
+      "run": "click",
+      "version": "1.0",
+      "where": "app"
+    },
+    {
+      "id": "ultra-inventory-cheat",
+      "icon": "⚡",
+      "name": "Ultra Inventory (Zero Dispatch Check)",
+      "desc": "Al Baha par abnormal + zero delivery scan wale waybills, Excel export.",
+      "file": "tools/ultra-inventory-cheat.js",
+      "type": "script",
+      "run": "click",
+      "version": "1.0",
+      "where": "app"
+    },
+    {
+      "id": "pickup-assigner",
+      "icon": "🚚",
+      "name": "Pickup Assigner V60",
+      "desc": "CSV rules se orders ko couriers par auto-assign (JMS page par chalta hai).",
+      "file": "tools/pickup-assigner.js",
+      "type": "script",
+      "run": "auto",
+      "version": "60",
+      "where": "jms",
+      "hint": "JMS window mein Pickup/Dispatch ka orders wala page kholein, phir ye tool chalayein. CSV upload aur RUN button JMS window mein aayenge."
+    },
+    {
+      "id": "pos-details-extraction",
+      "icon": "🧾",
+      "name": "POS Details Extraction",
+      "desc": "Courier table se JMS ID, Name, POS ID, Resident ID ki CSV download (courier data sheet ke liye).",
+      "file": "tools/pos-details-extraction.js",
+      "type": "script",
+      "run": "click",
+      "version": "1.0",
+      "where": "jms",
+      "hint": "JMS window mein courier ki table wala page kholein (jahan courier list dikhti ho), phir tool chalayein. CSV khud download ho jayegi."
+    },
+    {
+      "id": "pos-formula",
+      "icon": "📊",
+      "name": "POS Match Formula (Google Sheets)",
+      "desc": "tracker sheet ko 'courier data' se compare karke mismatch rows dikhata hai. Sheet mein paste karein.",
+      "file": "tools/pos-formula.txt",
+      "type": "formula",
+      "run": "copy",
+      "version": "1.0",
+      "where": "web"
+    }
   ]
 }

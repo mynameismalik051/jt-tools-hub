@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JT Tools</title>
+<style>
+:root{--bg:#11111b;--side:#181825;--card:#1e1e2e;--line:#45475a;--tx:#cdd6f4;--mut:#a6adc8;--blue:#89b4fa;--green:#a6e3a1;--yel:#f9e2af;--red:#f38ba8}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 'Segoe UI',Tahoma,sans-serif;overflow:hidden}
+#app{display:flex;height:100%}
+aside{width:272px;flex:none;background:var(--side);border-right:1px solid #313244;display:flex;flex-direction:column;padding:14px;gap:10px;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:50%}
+.brand b{font-size:17px;color:var(--blue);display:block;line-height:1.1}.brand small{color:var(--mut);font-size:11px}
+.conn{border-radius:8px;padding:7px 9px;font-size:12px;background:#11111b;border:1px solid var(--line)}
+.conn.ok{color:var(--green);border-color:#2f5d3b}.conn.warn{color:var(--yel);border-color:#6b5a26}.conn.bad{color:var(--red);border-color:#6b2a3a}
+.row{display:flex;gap:6px}
+button{font:inherit;cursor:pointer}
+.sbtn{flex:1;background:#11111b;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px}
+.sbtn:hover{border-color:var(--blue)}
+nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin:2px -4px 0 0;padding-right:4px}
+.sec{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:8px 2px 2px}
+.nv{display:flex;align-items:center;gap:8px;text-align:left;background:transparent;color:var(--tx);border:1px solid transparent;border-radius:8px;padding:8px 9px}
+.nv:hover{background:#1e1e2e}.nv.sel{background:#1e1e2e;border-color:var(--blue)}
+.nv .i{font-size:17px}.nv .n{flex:1;font-size:13px;line-height:1.25}.nv small{color:var(--mut);font-size:10px}
+.foot{font-size:11px;color:var(--mut)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+#hd{padding:16px 24px 10px;border-bottom:1px solid #313244}
+#hd h1{margin:0;font-size:20px}#hd p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:9px;padding:0 7px;color:var(--mut);margin-left:6px;vertical-align:middle}
+#scroll{flex:1;overflow:auto;padding:20px 24px}
+#stage{max-width:1000px;margin:0 auto}
+#stage:empty::before{content:'⏳ Tool load ho raha hai...  (agar band kiya tha to sidebar se dobara chunein)';color:var(--mut)}
+.home{max-width:1000px;margin:0 auto}
+.home h2{margin:0 0 4px}.home .s{color:var(--mut);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--tx)}
+.card:hover{border-color:var(--blue)}.card h3{margin:0 0 4px;font-size:15px}.card p{margin:0;color:var(--mut);font-size:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.btn{background:var(--blue);color:#11111b;font-weight:700;border:0;border-radius:8px;padding:9px 16px}
+.btn.g{background:var(--green)}
+pre{background:#11111b;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;font-size:12px}
+.warnbox{background:#2a2113;border:1px solid #6b5a26;color:var(--yel);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+</style></head><body>
+<div id="app">
+ <aside>
+  <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">dashboard</small></div></div>
+  <div id="conn" class="conn warn">🔌 JMS se connect ho raha hai...</div>
+  <div class="row"><button class="sbtn" id="bJms">🌐 JMS kholein</button><button class="sbtn" id="bRef" title="Token refresh (JMS dobara load)" style="flex:none;width:44px">🔄</button></div>
+  <nav id="nav"></nav>
+  <div class="foot" id="foot"></div>
+ </aside>
+ <main><div id="hd"></div><div id="scroll"><div id="stage" style="display:none"></div><div class="home" id="home"></div></div></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const JT=window.jt||null;let TOOLS=[],current=null,lastToken=null;
+const LS='jt_live_token_v33';
+// ---- token ----
+function applyToken(v){if(!v)return;lastToken=v;try{localStorage.setItem(LS,JSON.stringify({v,at:Date.now()}))}catch(e){}
+ const T=window.__JT_TOK__=window.__JT_TOK__||{value:null,at:0,listeners:[]};
+ if(T.value!==v){T.value=v;T.at=Date.now();T.listeners.slice().forEach(f=>{try{f(v)}catch(e){}})}}
+function setConn(s){const c=$('conn');
+ if(!JT){c.className='conn bad';c.textContent='⚠️ Ye page desktop app ke andar chalta hai';return}
+ if(s.hasToken){c.className='conn ok';c.textContent='🟢 JMS connected'+(s.tokenAt?' · '+new Date(s.tokenAt).toLocaleTimeString():'')}
+ else if(s.state==='need-login'){c.className='conn bad';c.textContent='🔴 JMS login chahiye — khuli hui JMS window mein login karein'}
+ else{c.className='conn warn';c.textContent='🟡 JMS se connect ho raha hai...'}}
+// ---- panels ko stage mein lao ----
+const stage=$('stage');
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{
+ if(n.nodeType!==1||n.parentNode!==document.body||n.id==='app')return;
+ const cs=getComputedStyle(n);if(cs.position!=='fixed')return;
+ ['position:relative','top:auto','left:auto','right:auto','bottom:auto','width:100%','max-width:none','max-height:none','margin:0 0 12px 0','z-index:1'].forEach(r=>{const[k,v]=r.split(':');n.style.setProperty(k,v,'important')});
+ stage.appendChild(n)}))}).observe(document.body,{childList:true});
+// ---- UI ----
+function nav(){const n=$('nav');n.innerHTML='';
+ const groups=[['app','App mein chalne wale tools'],['jms','JMS page par chalne wale'],['web','Google Sheets']];
+ const home=document.createElement('button');home.className='nv'+(!current?' sel':'');home.innerHTML='<span class="i">🏠</span><span class="n">Home</span>';home.onclick=()=>{current=null;show();nav()};n.appendChild(home);
+ groups.forEach(([w,label])=>{const list=TOOLS.filter(t=>t.where===w);if(!list.length)return;
+  const s=document.createElement('div');s.className='sec';s.textContent=label;n.appendChild(s);
+  list.forEach(t=>{const b=document.createElement('button');b.className='nv'+(current&&current.id===t.id?' sel':'');
+   b.innerHTML=`<span class="i">${t.icon||'🔧'}</span><span class="n">${esc(t.name)}<br><small>v${esc(t.version)}</small></span>`;b.onclick=()=>openTool(t);n.appendChild(b)})})}
+function header(t){$('hd').innerHTML=t?`<h1>${t.icon||''} ${esc(t.name)}<span class="tag">v${esc(t.version)}</span></h1><p>${esc(t.desc)}</p>`:`<h1>🏠 JT Tools</h1><p>Saare JMS tools ek jagah — code GitHub se auto-update hota hai.</p>`}
+function show(){header(current);const home=!current;$('home').style.display=home?'block':'none';stage.style.display=home?'none':'block';
+ if(home){$('home').innerHTML=`<h2>Kaun sa tool chalayein?</h2><div class="s">Sidebar ya neeche se chunein.</div><div class="grid">${TOOLS.map(t=>`<button class="card" data-id="${t.id}"><h3>${t.icon||''} ${esc(t.name)}</h3><p>${esc(t.desc)}</p></button>`).join('')}</div>`;
+  $('home').querySelectorAll('.card').forEach(c=>c.onclick=()=>openTool(TOOLS.find(t=>t.id===c.dataset.id)))}}
+async function code(t){const r=await fetch(t.file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
+function box(html){stage.innerHTML='<div class="box">'+html+'</div>'}
+async function openTool(t){current=t;nav();show();stage.innerHTML='';
+ try{
+  if(t.where==='web'||t.type==='formula'){const c=await code(t);box(`<p>Ye Google Sheets formula hai. Copy karke apni sheet ke cell mein paste karein.</p><pre>${esc(c)}</pre><button class="btn g" id="cp">📋 Formula copy</button>`);
+   $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(c);e.target.textContent='✅ Copied'}catch(x){e.target.textContent='❌ '+x.message}};return}
+  if(!JT){box('<div class="warnbox">Ye tool sirf <b>JT Tools desktop app</b> ke andar chalta hai.</div>');return}
+  if(t.where==='jms'){box(`<div class="warnbox">ℹ️ ${esc(t.hint||'Ye tool JMS page par chalta hai.')}</div><button class="btn" id="run">▶ JMS window mein chalayein</button><span id="rs" style="margin-left:10px;color:var(--mut)"></span>`);
+   $('run').onclick=async()=>{$('rs').textContent='⏳...';try{const r=await JT.runInJms(await code(t));$('rs').textContent=r&&r.ok?'✅ Chal gaya (JMS window dekhein)':'❌ '+(r&&r.error)}catch(e){$('rs').textContent='❌ '+e.message}};return}
+  const s=await JT.getState();if(s&&s.token)applyToken(s.token);
+  const src=await code(t);
+  const el=document.createElement('script');el.textContent=src+'\n//# sourceURL=tool-'+t.id+'.js';document.body.appendChild(el);el.remove();
+ }catch(e){box('<div class="warnbox">❌ '+esc(e.message||e)+'</div>')}}
+$('bJms').onclick=()=>JT?JT.openJms():alert('Desktop app mein chalayein');
+$('bRef').onclick=()=>JT&&JT.refreshJms();
+(async()=>{
+ if(JT){$('ver').textContent='desktop v'+JT.version;JT.onToken(applyToken);JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
+ try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools;$('foot').textContent='Auto-update ✅ · registry '+(r.updated||'')}catch(e){$('foot').textContent='registry load nahi hua'}
+ nav();show()})();
+</script></body></html>

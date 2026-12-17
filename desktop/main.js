@@ -1,63 +1,113 @@
-// JT Tools desktop: JMS apni window mein kholta hai aur GitHub se latest hub.js inject karta hai.
-const { app, BrowserWindow, Menu, session, shell } = require('electron');
-const fs = require('fs'); const path = require('path');
+// JT Tools Desktop v2: apna dashboard + JMS peeche (login/token). Tools GitHub se auto-update hote hain.
+const { app, BrowserWindow, Menu, session, shell, ipcMain } = require('electron');
+const path = require('path');
 
-const REPO = 'mynameismalik051/jt-tools-hub';
-const HUB_URL = `https://raw.githubusercontent.com/${REPO}/main/hub.js`;
-const START_URL = 'https://jmssa.jtjms-sa.com/';
-let win;
+const DASH_URL = process.env.JT_DASH_URL || 'https://mynameismalik051.github.io/jt-tools-hub/app.html';
+const JMS_URL = process.env.JT_JMS_URL || 'https://jmssa.jtjms-sa.com/';
+const DASH_ORIGIN = new URL(DASH_URL).origin;
+process.env.JT_DASH_ORIGIN = DASH_ORIGIN;
 
-async function getHubCode() {
-  const cache = path.join(app.getPath('userData'), 'hub.cache.js');
-  try {
-    const r = await fetch(HUB_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const code = await r.text();
-    fs.writeFileSync(cache, code);
-    return code;
-  } catch (e) {
-    if (fs.existsSync(cache)) return fs.readFileSync(cache, 'utf8');   // offline: last good copy
-    throw e;
-  }
+let dash, jms, token = null, tokenAt = 0, state = 'starting', autoShownForLogin = false, quitting = false;
+
+const isDashSender = e => { try { return new URL(e.senderFrame.url).origin === DASH_ORIGIN; } catch (x) { return false; } };
+function setState(s) { state = s; if (dash && !dash.isDestroyed()) dash.webContents.send('jt:state', { state, hasToken: !!token, tokenAt }); }
+
+// ---------- prompt() ke liye modal ----------
+function askPrompt(parent, message, def) {
+  if (process.env.JT_TEST_PROMPT) return Promise.resolve(process.env.JT_TEST_PROMPT);
+  return new Promise(resolve => {
+    const w = new BrowserWindow({ parent, modal: !!parent, width: 560, height: 420, title: 'JT Tools', autoHideMenuBar: true, minimizable: false,
+      webPreferences: { preload: path.join(__dirname, 'prompt-preload.js') } });
+    const html = `<!doctype html><meta charset=utf-8><body style="margin:0;font:14px Segoe UI,sans-serif;background:#1e1e2e;color:#cdd6f4;display:flex;flex-direction:column;height:100vh;padding:14px;box-sizing:border-box;gap:10px">
+<div id=m style="white-space:pre-wrap"></div><textarea id=t style="flex:1;background:#181825;color:#cdd6f4;border:1px solid #45475a;border-radius:8px;padding:8px;font-family:Consolas,monospace"></textarea>
+<div style="text-align:right"><button id=c style="padding:8px 14px;border-radius:8px;border:1px solid #45475a;background:#181825;color:#cdd6f4">Cancel</button> <button id=ok style="padding:8px 18px;border-radius:8px;border:0;background:#a6e3a1;color:#11111b;font-weight:700">OK</button></div>
+<script>document.getElementById('m').textContent=${JSON.stringify(message)};const t=document.getElementById('t');t.value=${JSON.stringify(def)};t.focus();
+document.getElementById('ok').onclick=()=>promptApi.done(t.value);document.getElementById('c').onclick=()=>promptApi.done(null);</script>`;
+    let done = false;
+    const finish = v => { if (done) return; done = true; ipcMain.removeListener('jt:prompt-done', onDone); resolve(v); if (!w.isDestroyed()) w.destroy(); };
+    const onDone = (e, v) => { if (e.sender === w.webContents) finish(v); };
+    ipcMain.on('jt:prompt-done', onDone);
+    w.on('closed', () => finish(null));
+    w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
+  });
 }
+ipcMain.on('jt:prompt', async (e, { message, def }) => {
+  const w = BrowserWindow.fromWebContents(e.sender);
+  e.returnValue = await askPrompt(w, message, def);
+});
+ipcMain.on('jt:isDash', e => { e.returnValue = isDashSender(e); });
 
-async function inject() {
-  if (!win || win.isDestroyed()) return;
-  let host = '';
-  try { host = new URL(win.webContents.getURL()).hostname; } catch (e) {}
-  if (!host.endsWith('jtjms-sa.com')) return;
-  try { await win.webContents.executeJavaScript(await getHubCode()); }
-  catch (e) { console.error('[JT] inject failed', e); }
-}
-
-function createWindow() {
-  const ses = session.fromPartition('persist:jms');     // login yaad rehta hai
-  // Page ki CSP hata do taake tools ke fetch/script block na hon
-  ses.webRequest.onHeadersReceived((d, cb) => {
+// ---------- JMS (peeche) ----------
+function showJms() { if (jms && !jms.isDestroyed()) { jms.show(); jms.focus(); } }
+function createJms() {
+  const ses = session.fromPartition('persist:jms');
+  ses.webRequest.onBeforeSendHeaders((d, cb) => {
+    for (const k of Object.keys(d.requestHeaders)) {
+      if (k.toLowerCase() === 'authtoken') {
+        const v = String(d.requestHeaders[k] || '').replace(/^"|"$/g, '').trim();
+        if (v.length >= 10 && v !== token) {
+          const first = !token;
+          token = v; tokenAt = Date.now();
+          if (dash && !dash.isDestroyed()) dash.webContents.send('jt:token', v);
+          if (first || state !== 'ok') {
+            setState('ok');
+            if (autoShownForLogin && jms && !jms.isDestroyed()) { jms.hide(); autoShownForLogin = false; }
+          }
+        }
+      }
+    }
+    cb({ requestHeaders: d.requestHeaders });
+  });
+  ses.webRequest.onHeadersReceived((d, cb) => {          // CSP hatao taake tools chalein
     const h = { ...d.responseHeaders };
     for (const k of Object.keys(h)) if (/^content-security-policy(-report-only)?$/i.test(k)) delete h[k];
     cb({ responseHeaders: h });
   });
-  win = new BrowserWindow({ width: 1440, height: 900, title: 'JT Tools', icon: path.join(__dirname, 'icon.png'), autoHideMenuBar: false,
-    webPreferences: { partition: 'persist:jms', contextIsolation: true, nodeIntegration: false } });
-  win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/jtjms-sa\.com/.test(url)) return { action: 'allow' };
-    shell.openExternal(url); return { action: 'deny' };
-  });
-  win.webContents.on('did-finish-load', inject);
-  win.loadURL(START_URL);
+  jms = new BrowserWindow({ width: 1300, height: 850, show: false, title: 'JMS', icon: path.join(__dirname, 'icon.png'),
+    webPreferences: { partition: 'persist:jms', preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false, contextIsolation: true, nodeIntegration: false } });
+  jms.setMenuBarVisibility(false);
+  jms.on('close', e => { if (!quitting) { e.preventDefault(); jms.hide(); } });
+  jms.webContents.setWindowOpenHandler(({ url }) => /jtjms-sa\.com/.test(url) ? { action: 'allow' } : (shell.openExternal(url), { action: 'deny' }));
+  jms.loadURL(JMS_URL);
+  // 15 sec mein token na aaye => login chahiye => JMS window dikhao
+  setTimeout(() => { if (!token) { setState('need-login'); autoShownForLogin = true; showJms(); } }, 15000);
 }
+
+// ---------- Dashboard ----------
+function createDash() {
+  dash = new BrowserWindow({ width: 1280, height: 820, minWidth: 900, minHeight: 600, title: 'JT Tools', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#11111b',
+    webPreferences: { partition: 'persist:app', preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, webSecurity: false } });
+  dash.webContents.on('will-navigate', (e, url) => { if (new URL(url).origin !== DASH_ORIGIN) { e.preventDefault(); shell.openExternal(url); } });
+  dash.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  dash.webContents.on('did-fail-load', (_e, code, desc, url, isMain) => {
+    if (!isMain || code === -3) return;
+    dash.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(`<body style="background:#11111b;color:#cdd6f4;font:16px Segoe UI;padding:40px"><h2>🌐 Internet / GitHub se connect nahi hua</h2><p>${desc}</p><button onclick="location.href='${DASH_URL}'" style="padding:10px 18px;border-radius:8px;border:0;background:#89b4fa;font-weight:700">Dobara try karein</button>`));
+  });
+  dash.webContents.on('did-finish-load', () => setState(state));
+  dash.on('closed', () => { quitting = true; app.quit(); });
+  dash.loadURL(DASH_URL + '?t=' + Date.now());
+}
+
+ipcMain.handle('jt:getState', e => isDashSender(e) ? { state, hasToken: !!token, token, tokenAt } : null);
+ipcMain.handle('jt:openJms', e => { if (isDashSender(e)) showJms(); });
+ipcMain.handle('jt:refreshJms', e => { if (isDashSender(e) && jms) jms.webContents.reload(); });
+ipcMain.handle('jt:runInJms', async (e, code) => {
+  if (!isDashSender(e) || !jms) return { ok: false, error: 'not allowed' };
+  showJms();
+  try { await jms.webContents.executeJavaScript(code); return { ok: true }; }
+  catch (err) { return { ok: false, error: String(err && err.message || err) }; }
+});
 
 app.whenReady().then(() => {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'JT Tools', submenu: [
-      { label: 'Tools menu dobara lagayein', accelerator: 'F2', click: inject },
-      { label: 'Reload page', accelerator: 'F5', click: () => win && win.reload() },
-      { label: 'JMS home', click: () => win && win.loadURL(START_URL) },
-      { label: 'Developer tools', accelerator: 'F12', click: () => win && win.webContents.toggleDevTools() },
+      { label: 'Dashboard reload', accelerator: 'F5', click: () => dash && dash.loadURL(DASH_URL + '?t=' + Date.now()) },
+      { label: 'JMS window kholein', accelerator: 'F3', click: showJms },
+      { label: 'Developer tools', accelerator: 'F12', click: () => { const w = BrowserWindow.getFocusedWindow(); w && w.webContents.toggleDevTools(); } },
       { type: 'separator' }, { role: 'quit' } ] },
     { role: 'editMenu' }, { role: 'viewMenu' }
   ]));
-  createWindow();
+  createJms(); createDash();
 });
+app.on('before-quit', () => { quitting = true; });
 app.on('window-all-closed', () => app.quit());

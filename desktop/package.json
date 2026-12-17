@@ -1,7 +1,7 @@
 {
   "name": "jt-tools-desktop",
   "productName": "JT Tools",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "J&T JMS desktop app with auto-updating tools",
   "main": "main.js",
   "scripts": {
@@ -17,6 +17,8 @@
     "productName": "JT Tools",
     "files": [
       "main.js",
+      "preload.js",
+      "prompt-preload.js",
       "package.json",
       "icon.png"
     ],
