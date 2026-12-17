@@ -69,13 +69,14 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
 /* lite mode: flat, no shadows/animations (auto-enabled on slow PCs; click the build label to toggle) */
 html.lite body{background:#0f0e1f!important}
 html.lite *,html.lite *::before,html.lite *::after{box-shadow:none!important;text-shadow:none!important;transition:none!important;animation:none!important;filter:none!important}
-html.lite .glass,html.lite #stage>div{background:#1a1832!important}
-html.lite .inset,html.lite #stage textarea,html.lite #stage input,html.lite #stage [id$="console-log"]{background:#0e0d1d!important}
-html.lite .btn,html.lite #stage button{background-image:none!important}
+html.lite .glass,html.lite #stage>div:not(.raw){background:#1a1832!important}
+html.lite .inset,html.lite #stage>div:not(.raw) textarea,html.lite #stage>div:not(.raw) input,html.lite #stage>div:not(.raw) [id$="console-log"]{background:#0e0d1d!important}
+html.lite .btn,html.lite #stage>div:not(.raw) button{background-image:none!important}
 html.lite .btn:not(.s){background:#6d5ef0!important}
 html.lite h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
 html.lite .rp{display:none}
 html.lite .press:active{transform:scale(.97)!important}
+#stage>div.raw{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important}
 /* chrome session modal */
 #cm{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:99998}
 #cm .box{width:600px;max-width:94vw;border-radius:22px;padding:26px;background:rgba(24,22,46,.94)}
@@ -91,25 +92,25 @@ html.lite .press:active{transform:scale(.97)!important}
 #pal .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:12px;padding:10px 12px;color:var(--mut);margin-bottom:2px}
 #pal .it.on{background:rgba(0,0,0,.3);box-shadow:inset 3px 3px 7px rgba(0,0,0,.4);color:#fff}
 /* ====== skin for injected tool panels ====== */
-#stage>div{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;z-index:1!important;
+#stage>div:not(.raw){position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;z-index:1!important;
  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;box-shadow:10px 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16)!important;padding:24px!important;color:var(--tx)!important;font-family:var(--font)!important;font-size:13.5px!important}
-#stage>div[data-own]{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important}
-#stage>div>div:first-child[style*="space-between"]{display:none!important}
-#stage textarea,#stage input:not([type=checkbox]):not([type=radio]):not([type=file]),#stage select{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -3px -3px 8px rgba(255,255,255,.04)!important;color:var(--tx)!important;border-radius:14px!important;padding:12px 14px!important;outline:0!important;font-family:Consolas,'JetBrains Mono',monospace!important;font-size:12.5px!important}
-#stage textarea:focus,#stage input:focus{box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),0 0 0 2px rgba(139,92,246,.55)!important}
-#stage button:not(.btn){position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05))!important;color:var(--tx)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;font-weight:600!important;font-family:var(--font)!important;font-size:13px!important;padding:10px 16px!important;box-shadow:6px 6px 14px rgba(0,0,0,.35),-3px -3px 10px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.14)!important;transition:transform .14s cubic-bezier(.2,.9,.3,1.2),box-shadow .14s,filter .14s!important}
-#stage button:not(.btn):hover{transform:translateY(-1px)!important;filter:brightness(1.12)!important}
-#stage button:not(.btn):active{transform:translateY(2px) scale(.972)!important;box-shadow:inset 4px 4px 9px rgba(0,0,0,.5),inset -2px -2px 6px rgba(255,255,255,.05)!important}
-#stage button[id$="start-btn"],#stage #fad-start{background:linear-gradient(145deg,#9a86ff,#5b5df0)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 24px rgba(99,102,241,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2)!important}
-#stage button[id$="start-btn"]:active,#stage #fad-start:active{box-shadow:0 2px 6px rgba(99,102,241,.4),inset 0 4px 10px rgba(0,0,0,.4)!important}
-#stage button:disabled{opacity:.45!important;cursor:not-allowed!important;pointer-events:none!important}
-#stage [id$="console-log"],#stage #jt-summary,#stage #jt-result>div{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 3px 3px 8px rgba(0,0,0,.45)!important;border-radius:14px!important;color:var(--mut)!important;font-size:12px!important}
-#stage #jt-token-line,#stage #fad-call{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:12px!important;padding:8px 12px!important}
-#stage details{border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;padding:10px 12px!important;background:rgba(0,0,0,.2)!important}
-#stage summary{color:var(--tx)!important}
-#stage [id$="progress-bar"]{border-radius:8px!important}
-#stage table{color:var(--tx)!important}#stage th{color:var(--faint)!important;font-weight:600!important}
-#stage td,#stage th{border-color:rgba(255,255,255,.07)!important}
+#stage>div:not(.raw)[data-own]{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important}
+#stage>div:not(.raw)>div:first-child[style*="space-between"]{display:none!important}
+#stage>div:not(.raw) textarea,#stage>div:not(.raw) input:not([type=checkbox]):not([type=radio]):not([type=file]),#stage>div:not(.raw) select{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -3px -3px 8px rgba(255,255,255,.04)!important;color:var(--tx)!important;border-radius:14px!important;padding:12px 14px!important;outline:0!important;font-family:Consolas,'JetBrains Mono',monospace!important;font-size:12.5px!important}
+#stage>div:not(.raw) textarea:focus,#stage>div:not(.raw) input:focus{box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),0 0 0 2px rgba(139,92,246,.55)!important}
+#stage>div:not(.raw) button:not(.btn){position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05))!important;color:var(--tx)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;font-weight:600!important;font-family:var(--font)!important;font-size:13px!important;padding:10px 16px!important;box-shadow:6px 6px 14px rgba(0,0,0,.35),-3px -3px 10px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.14)!important;transition:transform .14s cubic-bezier(.2,.9,.3,1.2),box-shadow .14s,filter .14s!important}
+#stage>div:not(.raw) button:not(.btn):hover{transform:translateY(-1px)!important;filter:brightness(1.12)!important}
+#stage>div:not(.raw) button:not(.btn):active{transform:translateY(2px) scale(.972)!important;box-shadow:inset 4px 4px 9px rgba(0,0,0,.5),inset -2px -2px 6px rgba(255,255,255,.05)!important}
+#stage>div:not(.raw) button[id$="start-btn"],#stage>div:not(.raw) #fad-start{background:linear-gradient(145deg,#9a86ff,#5b5df0)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 24px rgba(99,102,241,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2)!important}
+#stage>div:not(.raw) button[id$="start-btn"]:active,#stage>div:not(.raw) #fad-start:active{box-shadow:0 2px 6px rgba(99,102,241,.4),inset 0 4px 10px rgba(0,0,0,.4)!important}
+#stage>div:not(.raw) button:disabled{opacity:.45!important;cursor:not-allowed!important;pointer-events:none!important}
+#stage>div:not(.raw) [id$="console-log"],#stage>div:not(.raw) #jt-summary,#stage>div:not(.raw) #jt-result>div{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 3px 3px 8px rgba(0,0,0,.45)!important;border-radius:14px!important;color:var(--mut)!important;font-size:12px!important}
+#stage>div:not(.raw) #jt-token-line,#stage>div:not(.raw) #fad-call{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:12px!important;padding:8px 12px!important}
+#stage>div:not(.raw) details{border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;padding:10px 12px!important;background:rgba(0,0,0,.2)!important}
+#stage>div:not(.raw) summary{color:var(--tx)!important}
+#stage>div:not(.raw) [id$="progress-bar"]{border-radius:8px!important}
+#stage>div:not(.raw) table{color:var(--tx)!important}#stage>div:not(.raw) th{color:var(--faint)!important;font-weight:600!important}
+#stage>div:not(.raw) td,#stage>div:not(.raw) th{border-color:rgba(255,255,255,.07)!important}
 </style></head><body>
 <div class="bg"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="drag"></div>
 <div class="app">
@@ -117,7 +118,7 @@ html.lite .press:active{transform:scale(.97)!important}
   <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div>
   <button class="search inset press" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
-  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v3.3</span></div>
+  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v3.4</span></div>
  </aside>
  <main class="glass">
   <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
@@ -163,6 +164,7 @@ const P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9
 'audit-tracker':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
 'arrival-date-checker':'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 '30-days-checker':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+'pickup-abnormal-counter':'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 'last-status-checker':'<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
 'ultra-inventory-cheat':'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
 'pickup-assigner':'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
@@ -178,9 +180,10 @@ const CAT={app:{n:'Runs in this app',s:'In app',d:'Opens right here and uses you
 const GROUPS=Object.keys(CAT).map(k=>[k,CAT[k].n]);
 const cat=t=>CAT[t.where]||CAT.app;
 const ARROW='<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('.press,#stage button:not(:disabled)');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,x=document.createElement('span');x.className='rp';x.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),650)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.press,#stage>div:not(.raw) button:not(:disabled)');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,x=document.createElement('span');x.className='rp';x.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),650)});
 // ---- token ----
-function applyToken(v){if(!v)return;try{localStorage.setItem(LS,JSON.stringify({v,at:Date.now()}))}catch(e){}
+{const _p=window.prompt;window.prompt=function(m,d){try{if(/authtoken/i.test(m)&&window.__JT_TOK__&&window.__JT_TOK__.value)return window.__JT_TOK__.value}catch(e){}return _p.call(window,m,d)}}
+function applyToken(v){if(!v)return;try{localStorage.setItem('Authtoken',v)}catch(e){}try{localStorage.setItem(LS,JSON.stringify({v,at:Date.now()}))}catch(e){}
  const T=window.__JT_TOK__=window.__JT_TOK__||{value:null,at:0,listeners:[]};
  if(T.value!==v){T.value=v;T.at=Date.now();T.listeners.slice().forEach(f=>{try{f(v)}catch(e){}})}}
 function setConn(s){const p=$('pill'),t=$('pillt');
@@ -195,7 +198,7 @@ const stage=$('stage');
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
  if(n.nodeType!==1||n.parentNode!==document.body)return;
  if(getComputedStyle(n).position!=='fixed'||n.id==='pal')return;
- stage.appendChild(n)}))).observe(document.body,{childList:true});
+ if(n.id==='jt-pickup-abn-panel')n.classList.add('raw');stage.appendChild(n)}))).observe(document.body,{childList:true});
 // ---- views ----
 function nav(){const n=$('nav');n.innerHTML='';
  const add=(id,label,fn,sel,g)=>{const b=document.createElement('button');b.className='nv press'+(sel?' sel':'');b.innerHTML=`<span class="ti" style="--g2:${g}">${ico(id)}</span><span>${esc(label)}</span>`;b.onclick=fn;n.appendChild(b)};
@@ -231,7 +234,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v3.3'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v3.4'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();

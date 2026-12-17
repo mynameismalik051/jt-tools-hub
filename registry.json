@@ -47,6 +47,17 @@
       "where": "app"
     },
     {
+      "id": "pickup-abnormal-counter",
+      "icon": "📊",
+      "name": "Pickup Abnormal Counter",
+      "desc": "Counts No Answer, Reschedule, Cancel and other abnormal reasons per pickup, with last status. Filters, Excel and copy.",
+      "file": "tools/pickup-abnormal-counter.js",
+      "type": "script",
+      "run": "click",
+      "version": "2.0",
+      "where": "app"
+    },
+    {
       "id": "ultra-inventory-cheat",
       "icon": "⚡",
       "name": "Ultra Inventory (Zero Dispatch Check)",
