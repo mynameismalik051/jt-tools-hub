@@ -150,7 +150,7 @@ html.light #stage>div[data-own] .btn{color:#fff!important}
 
 /* ===== Smoky glass portal ===== */
 body{background:#7a0010!important;font-feature-settings:'tnum','cv11'}html.lite:not(.light) body{background:#7a0010!important}
-.bgl{position:fixed;inset:-60px;background:#e4001b url(assets/jt-bg.png) center/min(100vw,120vh) no-repeat;filter:blur(7px) saturate(1.15) brightness(.9);transform:scale(1.05)}
+.bgl{position:fixed;inset:-60px;background:#e4001b url(assets/jt-bunny.jpg) center top/cover no-repeat;filter:blur(2px) saturate(1.1) brightness(.92);transform:scale(1.05)}
 .bgl:after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,0,4,.1),rgba(20,0,4,.45))}
 .nz{position:fixed;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .bub{position:fixed;width:150px;height:150px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.02) 60%,transparent 70%);border:1px solid rgba(255,255,255,.08);animation:fl 40s ease-in-out infinite alternate}
@@ -202,17 +202,22 @@ h1{background:none!important;-webkit-text-fill-color:#fff;color:#fff;font-size:2
 #stage>div:not(.raw) button[id$="start-btn"]:active,#stage>div:not(.raw) #fad-start:active{box-shadow:none!important}
 #pal .box,#toast{background:rgba(40,28,26,.92);border:1px solid rgba(255,255,255,.16)}
 /* welcome */
-#wl{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;text-align:center;background:rgba(30,0,6,.45);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);cursor:pointer;transition:opacity .7s ease,visibility .7s}#wl.out{opacity:0;visibility:hidden}
-.wi{animation:wf .9s ease-out both;padding:0 20px}.wi img{width:76px;height:76px;border-radius:50%;margin-bottom:26px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.wi small{display:block;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.65);font-size:12px}
-.wi h2{margin:12px 0 14px;font-size:clamp(34px,6vw,54px);letter-spacing:-.045em;line-height:1.05;font-weight:700;color:#fff}.wi p{color:rgba(255,255,255,.65);margin:0 0 28px}
-.ld{width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto;overflow:hidden}.ld i{display:block;height:100%;width:0;background:#fff;animation:ld 1.8s .6s ease-out forwards}
+#wl{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;background:#e4001b;overflow:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s}#wl.out{opacity:0;visibility:hidden}
+#wl:before{content:"";position:absolute;right:-22vw;top:0;bottom:0;width:calc(100vh*1.78);background:url(assets/jt-bunny.jpg) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%);animation:wz 1.4s ease-out both}
+#wl:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,0,8,.38),transparent 62%)}
+@keyframes wz{from{opacity:0;transform:scale(1.04)}}
+.wi{position:relative;z-index:1;animation:wf .9s ease-out both;padding:0 0 0 clamp(28px,9vw,140px);text-align:left;max-width:640px}
+.wi img.lg{width:116px;height:116px;border-radius:28px;margin-bottom:30px;box-shadow:0 18px 44px rgba(60,0,8,.45)}
+.wi small{display:block;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.8);font-size:12px}
+.wi h2{margin:12px 0 14px;font-size:clamp(34px,5vw,56px);letter-spacing:-.045em;line-height:1.05;font-weight:700;color:#fff}.wi p{color:rgba(255,255,255,.8);margin:0 0 30px}
+.ld{width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}.ld i{display:block;height:100%;width:0;background:#fff;animation:ld 1.8s .6s ease-out forwards}
 @keyframes wf{from{opacity:0;transform:translateY(12px)}}@keyframes ld{to{width:100%}}
 html.lite .ld i{width:100%}
 html.lite .g,html.lite .cat,html.lite #wl{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.lite .g,html.lite #wl,html.lite .cat:not(.on){background:rgba(52,36,33,.92)!important}
 html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
-@media(max-width:900px){.shell{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);max-height:none}.hd{grid-column:1}.lf{flex-direction:row}.ses{display:none}.cats{flex-direction:row}.cat{padding:10px}.cat small,.cat em{display:none}.sr{flex:1}.cols{display:none}.it{grid-template-columns:44px 1fr 80px}.it .v{display:none}}
+@media(max-width:900px){#wl:before{right:0;width:100vw;opacity:.5}.shell{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);max-height:none}.hd{grid-column:1}.lf{flex-direction:row}.ses{display:none}.cats{flex-direction:row}.cat{padding:10px}.cat small,.cat em{display:none}.sr{flex:1}.cols{display:none}.it{grid-template-columns:44px 1fr 80px}.it .v{display:none}}
 </style></head><body>
-<div id="wl"><div class="wi"><img src="desktop/icon.png" alt=""><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
+<div id="wl"><div class="wi"><img class="lg" src="assets/jt-logo.jpg" alt="J&amp;T Express"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
 <div class="drag"></div><div class="bgl"></div><i class="bub" style="left:-40px;bottom:-40px"></i><i class="bub" style="right:-40px;top:-40px;animation-delay:-12s"></i><div class="nz"></div>
 <div class="wrap"><div class="shell">
  <div class="hd g"><img src="desktop/icon.png" alt=""><div><b>JT Portal</b><small id="ver">Shortcuts</small></div>
@@ -220,7 +225,7 @@ html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v7.3</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v8.0</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -335,7 +340,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v7.3'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v8.0'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
