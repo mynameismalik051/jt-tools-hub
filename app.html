@@ -107,12 +107,11 @@ pre{margin:0 0 16px;border-radius:14px;padding:14px;white-space:pre-wrap;word-br
   <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div>
   <button class="search inset press" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
-  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v2.3</span></div>
+  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v2.4</span></div>
  </aside>
  <main class="glass">
   <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
    <div class="pill inset" id="pill"><i></i><span id="pillt">Connecting…</span></div>
-   <button class="ib press" id="bChrome" title="Use Chrome's JMS session"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 8h9M8.5 14L4 21.5M15.5 14L11 21.5"/><circle cx="12" cy="12" r="9"/></svg></button>
    <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
    <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
   </div>
@@ -212,7 +211,7 @@ async function useTok(v){v=(v||'').trim().replace(/^"|"$/g,'');const m=$('cmMsg'
  $('pill').className='pill ok';$('pillt').textContent='Chrome session';$('cmTok').value='';
  m.style.color='#9ff0cf';m.textContent=r.ok?'Token verified ✓ — reopening the tool with it.':'Token saved (could not verify: '+r.why+').';
  setTimeout(()=>{cm.style.display='none';if(current)go(current)},1100)}
-$('bChrome').onclick=()=>{cm.style.display='flex';$('cmMsg').textContent=''};
+
 $('cmClose').onclick=()=>cm.style.display='none';cm.onclick=e=>{if(e.target===cm)cm.style.display='none'};
 $('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmMsg').textContent='Bookmark code copied.'}catch(x){$('cmTok').value=BM;$('cmMsg').textContent='Copy the code from the box above.'}};
 $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
@@ -227,9 +226,10 @@ $('pal').onclick=e=>{if(e.target.id==='pal')pal(false)};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(true)}});
 $('bSearch').onclick=()=>pal(true);
 $('bJms').onclick=()=>JT?JT.openJms():0;$('bRef').onclick=()=>JT&&JT.refreshJms();
-$('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){if(localStorage.getItem('jt_chrome_mode')==='1')cm.style.display='flex';else JT.openJms()}};
+$('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){JT.openJms()}};
 (async()=>{
- if(JT&&localStorage.getItem('jt_chrome_mode')==='1'&&JT.setChromeMode)JT.setChromeMode(true);
+ try{localStorage.removeItem('jt_chrome_mode')}catch(e){}
+ if(JT&&JT.setChromeMode)JT.setChromeMode(false);
  if(JT){$('ver').textContent='Desktop v'+JT.version;JT.onToken(applyToken);if(JT.onDownload)JT.onDownload(n=>{const t=$('toast');t.textContent='✓ Saved to Downloads: '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)});JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
  try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
  go(null)})();
