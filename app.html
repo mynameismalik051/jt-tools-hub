@@ -1,103 +1,179 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JT Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#11111b;--side:#181825;--card:#1e1e2e;--line:#45475a;--tx:#cdd6f4;--mut:#a6adc8;--blue:#89b4fa;--green:#a6e3a1;--yel:#f9e2af;--red:#f38ba8}
+:root{--bg:#0a0a0d;--surface:#111116;--surface2:#17171e;--field:#0d0d11;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+--tx:#ececf1;--mut:#8e8ea0;--faint:#5b5b6a;--accent:#7c83ff;--accent2:#6b72f0;--ok:#3ecf8e;--bad:#f4617f;--warn:#f5b94e;--r:12px;
+--font:'Inter','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--tx);font:14px/1.5 'Segoe UI',Tahoma,sans-serif;overflow:hidden}
-#app{display:flex;height:100%}
-aside{width:272px;flex:none;background:var(--side);border-right:1px solid #313244;display:flex;flex-direction:column;padding:14px;gap:10px;overflow:hidden}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:50%}
-.brand b{font-size:17px;color:var(--blue);display:block;line-height:1.1}.brand small{color:var(--mut);font-size:11px}
-.conn{border-radius:8px;padding:7px 9px;font-size:12px;background:#11111b;border:1px solid var(--line)}
-.conn.ok{color:var(--green);border-color:#2f5d3b}.conn.warn{color:var(--yel);border-color:#6b5a26}.conn.bad{color:var(--red);border-color:#6b2a3a}
-.row{display:flex;gap:6px}
-button{font:inherit;cursor:pointer}
-.sbtn{flex:1;background:#11111b;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px}
-.sbtn:hover{border-color:var(--blue)}
-nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin:2px -4px 0 0;padding-right:4px}
-.sec{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:8px 2px 2px}
-.nv{display:flex;align-items:center;gap:8px;text-align:left;background:transparent;color:var(--tx);border:1px solid transparent;border-radius:8px;padding:8px 9px}
-.nv:hover{background:#1e1e2e}.nv.sel{background:#1e1e2e;border-color:var(--blue)}
-.nv .i{font-size:17px}.nv .n{flex:1;font-size:13px;line-height:1.25}.nv small{color:var(--mut);font-size:10px}
-.foot{font-size:11px;color:var(--mut)}
-main{flex:1;display:flex;flex-direction:column;min-width:0}
-#hd{padding:16px 24px 10px;border-bottom:1px solid #313244}
-#hd h1{margin:0;font-size:20px}#hd p{margin:2px 0 0;color:var(--mut);font-size:13px}
-.tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:9px;padding:0 7px;color:var(--mut);margin-left:6px;vertical-align:middle}
-#scroll{flex:1;overflow:auto;padding:20px 24px}
-#stage{max-width:1000px;margin:0 auto}
-#stage:empty::before{content:'⏳ Tool load ho raha hai...  (agar band kiya tha to sidebar se dobara chunein)';color:var(--mut)}
-.home{max-width:1000px;margin:0 auto}
-.home h2{margin:0 0 4px}.home .s{color:var(--mut);margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--tx)}
-.card:hover{border-color:var(--blue)}.card h3{margin:0 0 4px;font-size:15px}.card p{margin:0;color:var(--mut);font-size:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
-.btn{background:var(--blue);color:#11111b;font-weight:700;border:0;border-radius:8px;padding:9px 16px}
-.btn.g{background:var(--green)}
-pre{background:#11111b;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;font-size:12px}
-.warnbox{background:#2a2113;border:1px solid #6b5a26;color:var(--yel);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+body{background:var(--bg);color:var(--tx);font:14px/1.55 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#26262f;border-radius:8px;border:2px solid var(--bg)}::-webkit-scrollbar-thumb:hover{background:#34343f}
+.shell{display:flex;height:100%}
+/* sidebar */
+.side{width:248px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0 12px 12px}
+.brand{height:52px;display:flex;align-items:center;gap:10px;padding:0 6px;-webkit-app-region:drag}
+.brand img{width:26px;height:26px;border-radius:50%}.brand b{font-weight:600;font-size:14px;letter-spacing:-.01em}
+.search{display:flex;align-items:center;gap:8px;width:100%;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--mut);font-size:13px;margin-bottom:14px;transition:border-color .15s}
+.search:hover{border-color:var(--line2)}.search kbd{margin-left:auto;font:11px var(--font);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+nav{flex:1;overflow-y:auto;margin:0 -6px;padding:0 6px}
+.grp{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:14px 8px 6px}
+.nv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--mut);font-size:13.5px;font-weight:500;transition:background .12s,color .12s}
+.nv:hover{background:rgba(255,255,255,.04);color:var(--tx)}.nv.sel{background:rgba(124,131,255,.12);color:#fff}.nv.sel svg{color:var(--accent)}
+.sfoot{border-top:1px solid var(--line);padding:12px 6px 0;font-size:11.5px;color:var(--faint);display:flex;justify-content:space-between}
+/* main */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;padding-right:calc(100% - env(titlebar-area-width,100%) + 16px);-webkit-app-region:drag;border-bottom:1px solid var(--line)}
+.crumb{font-size:13px;color:var(--mut)}.crumb b{color:var(--tx);font-weight:500}.sp{flex:1}
+.top button,.top .pill{-webkit-app-region:no-drag}
+.pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px 5px 10px;font-size:12.5px;color:var(--mut);cursor:default}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(245,185,78,.15)}
+.pill.ok i{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.15)}.pill.ok{color:var(--tx)}
+.pill.bad i{background:var(--bad);box-shadow:0 0 0 3px rgba(244,97,127,.15)}.pill.bad{color:var(--tx);cursor:pointer}
+.ib{width:32px;height:32px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:8px;color:var(--mut)}
+.ib:hover{background:rgba(255,255,255,.05);color:var(--tx);border-color:var(--line)}
+#scroll{flex:1;overflow:auto}.wrap{max-width:1040px;margin:0 auto;padding:32px 28px 64px}
+.view{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{margin:0;font-size:24px;font-weight:650;letter-spacing:-.02em}.lead{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.thead{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px}
+.tile{width:44px;height:44px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}.tile svg{width:21px;height:21px}
+.ver{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:8px;font-weight:500;vertical-align:middle}
+.sec{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .15s,transform .15s,background .15s}
+.card:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-1px)}
+.card h3{margin:0;font-size:14.5px;font-weight:600;letter-spacing:-.01em}.card p{margin:3px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
+.card .ct{display:flex;gap:12px}.chips{display:flex;gap:6px;margin-top:auto}
+.chip{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.note{display:flex;gap:10px;background:rgba(124,131,255,.08);border:1px solid rgba(124,131,255,.22);color:#c9ccff;border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:16px}
+.note.w{background:rgba(245,185,78,.08);border-color:rgba(245,185,78,.25);color:#f3d28f}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:13.5px;transition:background .15s}
+.btn:hover{background:var(--accent2)}.btn.s{background:var(--surface2);border:1px solid var(--line2)}.btn.s:hover{background:#1f1f28}
+pre{margin:0 0 16px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:auto;font:12px/1.6 Consolas,'JetBrains Mono',monospace;color:#c8c8d4}
+.empty{color:var(--mut)}
+/* command palette */
+#pal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:99999}
+#pal .box{width:520px;max-width:92vw;background:var(--surface);border:1px solid var(--line2);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#pal input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 18px;color:var(--tx);font:15px var(--font);outline:0}
+#pal .res{max-height:320px;overflow:auto;padding:6px}
+#pal .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;color:var(--mut)}
+#pal .it.on{background:rgba(124,131,255,.14);color:#fff}
+/* ====== skin for injected tool panels ====== */
+#stage>div{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;z-index:1!important;
+ background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important;padding:22px!important;color:var(--tx)!important;font-family:var(--font)!important;font-size:13.5px!important}
+#stage>div>div:first-child[style*="space-between"]{display:none!important}
+#stage textarea,#stage input:not([type=checkbox]):not([type=radio]):not([type=file]),#stage select{background:var(--field)!important;border:1px solid var(--line)!important;color:var(--tx)!important;border-radius:10px!important;padding:10px 12px!important;outline:0!important;font-family:Consolas,'JetBrains Mono',monospace!important;font-size:12.5px!important}
+#stage textarea:focus,#stage input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(124,131,255,.18)!important}
+#stage button:not(.btn){background:var(--surface2)!important;color:var(--tx)!important;border:1px solid var(--line2)!important;border-radius:10px!important;font-weight:600!important;font-family:var(--font)!important;font-size:13px!important;padding:9px 14px!important;transition:background .15s!important}
+#stage button:not(.btn):hover{background:#1f1f28!important}
+#stage button[id$="start-btn"],#stage #fad-start{background:var(--accent)!important;color:#fff!important;border-color:transparent!important}
+#stage button[id$="start-btn"]:hover,#stage #fad-start:hover{background:var(--accent2)!important}
+#stage button:disabled{opacity:.5!important;cursor:not-allowed!important}
+#stage [id$="console-log"],#stage #jt-summary,#stage #jt-result>div{background:var(--field)!important;border:1px solid var(--line)!important;border-radius:10px!important;color:var(--mut)!important;font-size:12px!important}
+#stage #jt-token-line,#stage #fad-call{background:var(--field)!important;border:1px solid var(--line)!important;border-radius:10px!important;padding:8px 12px!important}
+#stage details{border:1px solid var(--line)!important;border-radius:10px!important;padding:10px 12px!important;background:var(--field)!important}
+#stage summary{color:var(--tx)!important}
+#stage [id$="progress-bar"]{border-radius:6px!important}
+#stage table{color:var(--tx)!important}#stage th{color:var(--mut)!important;font-weight:600!important}
+#stage td,#stage th{border-color:var(--line)!important}
 </style></head><body>
-<div id="app">
- <aside>
-  <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">dashboard</small></div></div>
-  <div id="conn" class="conn warn">🔌 JMS se connect ho raha hai...</div>
-  <div class="row"><button class="sbtn" id="bJms">🌐 JMS kholein</button><button class="sbtn" id="bRef" title="Token refresh (JMS dobara load)" style="flex:none;width:44px">🔄</button></div>
+<div class="shell">
+ <aside class="side">
+  <div class="brand"><img src="desktop/icon.png" alt=""><b>JT Tools</b></div>
+  <button class="search" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
-  <div class="foot" id="foot"></div>
+  <div class="sfoot"><span id="ver">Dashboard</span><span id="upd">Auto-update on</span></div>
  </aside>
- <main><div id="hd"></div><div id="scroll"><div id="stage" style="display:none"></div><div class="home" id="home"></div></div></main>
+ <main>
+  <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
+   <div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
+   <button class="ib" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+   <button class="ib" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+  </div>
+  <div id="scroll"><div class="wrap"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div></div>
+ </main>
 </div>
+<div id="pal"><div class="box"><input id="pq" placeholder="Search tools…" autocomplete="off"><div class="res" id="pres"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const JT=window.jt||null;let TOOLS=[],current=null,lastToken=null;
-const LS='jt_live_token_v33';
+const JT=window.jt||null;let TOOLS=[],current=null;const LS='jt_live_token_v33';
+const P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9z"/>',
+'audit-tracker':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+'arrival-date-checker':'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+'30-days-checker':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+'last-status-checker':'<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+'ultra-inventory-cheat':'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+'pickup-assigner':'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+'pos-details-extraction':'<path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+'pos-formula':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+def:'<circle cx="12" cy="12" r="9"/>'};
+const ico=id=>`<svg class="i" viewBox="0 0 24 24">${P[id]||P.def}</svg>`;
+const short=n=>n.replace(/\s*\(.*\)/,'');
+const GROUPS=[['app','Tracking & audit'],['jms','Runs on JMS page'],['web','Google Sheets']];
+const KIND={app:'Runs in app',jms:'JMS page',web:'Sheets'};
 // ---- token ----
-function applyToken(v){if(!v)return;lastToken=v;try{localStorage.setItem(LS,JSON.stringify({v,at:Date.now()}))}catch(e){}
+function applyToken(v){if(!v)return;try{localStorage.setItem(LS,JSON.stringify({v,at:Date.now()}))}catch(e){}
  const T=window.__JT_TOK__=window.__JT_TOK__||{value:null,at:0,listeners:[]};
  if(T.value!==v){T.value=v;T.at=Date.now();T.listeners.slice().forEach(f=>{try{f(v)}catch(e){}})}}
-function setConn(s){const c=$('conn');
- if(!JT){c.className='conn bad';c.textContent='⚠️ Ye page desktop app ke andar chalta hai';return}
- if(s.hasToken){c.className='conn ok';c.textContent='🟢 JMS connected'+(s.tokenAt?' · '+new Date(s.tokenAt).toLocaleTimeString():'')}
- else if(s.state==='need-login'){c.className='conn bad';c.textContent='🔴 JMS login chahiye — khuli hui JMS window mein login karein'}
- else{c.className='conn warn';c.textContent='🟡 JMS se connect ho raha hai...'}}
-// ---- panels ko stage mein lao ----
+function setConn(s){const p=$('pill'),t=$('pillt');
+ if(!JT){p.className='pill bad';t.textContent='Open in desktop app';return}
+ if(s.hasToken){p.className='pill ok';t.textContent='JMS connected'}
+ else if(s.state==='need-login'){p.className='pill bad';t.textContent='Login required — open JMS'}
+ else{p.className='pill';t.textContent='Connecting…'}}
+// ---- adopt tool panels into stage ----
 const stage=$('stage');
-new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{
- if(n.nodeType!==1||n.parentNode!==document.body||n.id==='app')return;
- const cs=getComputedStyle(n);if(cs.position!=='fixed')return;
- ['position:relative','top:auto','left:auto','right:auto','bottom:auto','width:100%','max-width:none','max-height:none','margin:0 0 12px 0','z-index:1'].forEach(r=>{const[k,v]=r.split(':');n.style.setProperty(k,v,'important')});
- stage.appendChild(n)}))}).observe(document.body,{childList:true});
-// ---- UI ----
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
+ if(n.nodeType!==1||n.parentNode!==document.body)return;
+ if(getComputedStyle(n).position!=='fixed'||n.id==='pal')return;
+ stage.appendChild(n)}))).observe(document.body,{childList:true});
+// ---- views ----
 function nav(){const n=$('nav');n.innerHTML='';
- const groups=[['app','App mein chalne wale tools'],['jms','JMS page par chalne wale'],['web','Google Sheets']];
- const home=document.createElement('button');home.className='nv'+(!current?' sel':'');home.innerHTML='<span class="i">🏠</span><span class="n">Home</span>';home.onclick=()=>{current=null;show();nav()};n.appendChild(home);
- groups.forEach(([w,label])=>{const list=TOOLS.filter(t=>t.where===w);if(!list.length)return;
-  const s=document.createElement('div');s.className='sec';s.textContent=label;n.appendChild(s);
-  list.forEach(t=>{const b=document.createElement('button');b.className='nv'+(current&&current.id===t.id?' sel':'');
-   b.innerHTML=`<span class="i">${t.icon||'🔧'}</span><span class="n">${esc(t.name)}<br><small>v${esc(t.version)}</small></span>`;b.onclick=()=>openTool(t);n.appendChild(b)})})}
-function header(t){$('hd').innerHTML=t?`<h1>${t.icon||''} ${esc(t.name)}<span class="tag">v${esc(t.version)}</span></h1><p>${esc(t.desc)}</p>`:`<h1>🏠 JT Tools</h1><p>Saare JMS tools ek jagah — code GitHub se auto-update hota hai.</p>`}
-function show(){header(current);const home=!current;$('home').style.display=home?'block':'none';stage.style.display=home?'none':'block';
- if(home){$('home').innerHTML=`<h2>Kaun sa tool chalayein?</h2><div class="s">Sidebar ya neeche se chunein.</div><div class="grid">${TOOLS.map(t=>`<button class="card" data-id="${t.id}"><h3>${t.icon||''} ${esc(t.name)}</h3><p>${esc(t.desc)}</p></button>`).join('')}</div>`;
-  $('home').querySelectorAll('.card').forEach(c=>c.onclick=()=>openTool(TOOLS.find(t=>t.id===c.dataset.id)))}}
+ const add=(id,label,fn,sel)=>{const b=document.createElement('button');b.className='nv'+(sel?' sel':'');b.innerHTML=ico(id)+'<span>'+esc(label)+'</span>';b.onclick=fn;n.appendChild(b)};
+ add('home','Home',()=>go(null),!current);
+ GROUPS.forEach(([w,label])=>{const l=TOOLS.filter(t=>t.where===w);if(!l.length)return;
+  const g=document.createElement('div');g.className='grp';g.textContent=label;n.appendChild(g);
+  l.forEach(t=>add(t.id,short(t.name),()=>go(t),current&&current.id===t.id))})}
+function head(t){$('crumb').innerHTML=t?`JT Tools &nbsp;/&nbsp; <b>${esc(short(t.name))}</b>`:'<b>Home</b>';
+ $('head').innerHTML=t?`<div class="thead view"><div class="tile">${ico(t.id)}</div><div><h1>${esc(short(t.name))}<span class="ver">v${esc(t.version)}</span></h1><p class="lead">${esc(t.desc)}</p></div></div>`
+  :`<div class="thead view"><div><h1>Tools</h1><p class="lead">Everything for your JMS operations in one place. Updates arrive automatically.</p></div></div>`}
+function renderHome(){const h=$('home');h.innerHTML='';
+ GROUPS.forEach(([w,label])=>{const l=TOOLS.filter(t=>t.where===w);if(!l.length)return;
+  h.insertAdjacentHTML('beforeend',`<div class="sec">${label}</div><div class="grid">${l.map(t=>`<button class="card" data-id="${t.id}"><div class="ct"><div class="tile">${ico(t.id)}</div><div><h3>${esc(short(t.name))}</h3><p>${esc(t.desc)}</p></div></div><div class="chips"><span class="chip">${KIND[t.where]}</span><span class="chip">v${esc(t.version)}</span></div></button>`).join('')}</div>`)});
+ h.querySelectorAll('.card').forEach(c=>c.onclick=()=>go(TOOLS.find(t=>t.id===c.dataset.id)))}
+function go(t){current=t;nav();head(t);const home=!t;$('home').style.display=home?'block':'none';stage.style.display=home?'none':'block';
+ $('scroll').scrollTo(0,0);if(home){renderHome();stage.innerHTML='';return}openTool(t)}
 async function code(t){const r=await fetch(t.file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
-function box(html){stage.innerHTML='<div class="box">'+html+'</div>'}
-async function openTool(t){current=t;nav();show();stage.innerHTML='';
+function box(html){stage.innerHTML='<div class="panel" style="all:unset"><div class="panel">'+html+'</div></div>'}
+async function openTool(t){stage.innerHTML='';
  try{
-  if(t.where==='web'||t.type==='formula'){const c=await code(t);box(`<p>Ye Google Sheets formula hai. Copy karke apni sheet ke cell mein paste karein.</p><pre>${esc(c)}</pre><button class="btn g" id="cp">📋 Formula copy</button>`);
-   $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(c);e.target.textContent='✅ Copied'}catch(x){e.target.textContent='❌ '+x.message}};return}
-  if(!JT){box('<div class="warnbox">Ye tool sirf <b>JT Tools desktop app</b> ke andar chalta hai.</div>');return}
-  if(t.where==='jms'){box(`<div class="warnbox">ℹ️ ${esc(t.hint||'Ye tool JMS page par chalta hai.')}</div><button class="btn" id="run">▶ JMS window mein chalayein</button><span id="rs" style="margin-left:10px;color:var(--mut)"></span>`);
-   $('run').onclick=async()=>{$('rs').textContent='⏳...';try{const r=await JT.runInJms(await code(t));$('rs').textContent=r&&r.ok?'✅ Chal gaya (JMS window dekhein)':'❌ '+(r&&r.error)}catch(e){$('rs').textContent='❌ '+e.message}};return}
+  if(t.where==='web'||t.type==='formula'){const c=await code(t);stage.innerHTML=`<div class="panel" data-own="1"><div class="note">Paste this formula into a cell of your Google Sheet.</div><pre>${esc(c)}</pre><button class="btn" id="cp">Copy formula</button></div>`;fixOwn();
+   $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(c);e.target.textContent='Copied ✓'}catch(x){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy formula',1800)};return}
+  if(!JT){stage.innerHTML='<div class="panel" data-own="1"><div class="note w">This tool runs inside the JT Tools desktop app.</div></div>';fixOwn();return}
+  if(t.where==='jms'){stage.innerHTML=`<div class="panel" data-own="1"><div class="note">${esc(t.hint||'This tool runs on a JMS page.')}</div><button class="btn" id="run">Run in JMS window</button> <span id="rs" style="margin-left:10px;color:var(--mut);font-size:13px"></span></div>`;fixOwn();
+   $('run').onclick=async()=>{$('rs').textContent='Starting…';try{const r=await JT.runInJms(await code(t));$('rs').textContent=r&&r.ok?'Started — switch to the JMS window':'Failed: '+(r&&r.error)}catch(e){$('rs').textContent='Failed: '+e.message}};return}
   const s=await JT.getState();if(s&&s.token)applyToken(s.token);
-  const src=await code(t);
-  const el=document.createElement('script');el.textContent=src+'\n//# sourceURL=tool-'+t.id+'.js';document.body.appendChild(el);el.remove();
- }catch(e){box('<div class="warnbox">❌ '+esc(e.message||e)+'</div>')}}
-$('bJms').onclick=()=>JT?JT.openJms():alert('Desktop app mein chalayein');
-$('bRef').onclick=()=>JT&&JT.refreshJms();
+  const src=await code(t);const el=document.createElement('script');el.textContent=src+'\n//# sourceURL=tool-'+t.id+'.js';document.body.appendChild(el);el.remove();
+ }catch(e){stage.innerHTML='<div class="panel" data-own="1"><div class="note w">'+esc(e.message||e)+'</div></div>';fixOwn()}}
+// our own panels must not get the injected-tool skin
+function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssText='position:static!important;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:22px!important'})}
+// ---- palette ----
+let pi=0,pl=[];function pal(open){const p=$('pal');p.style.display=open?'flex':'none';if(open){$('pq').value='';pr();$('pq').focus()}}
+function pr(){const q=$('pq').value.toLowerCase();pl=[{id:'home',name:'Home',t:null},...TOOLS.map(t=>({id:t.id,name:short(t.name),t}))].filter(x=>x.name.toLowerCase().includes(q));pi=Math.min(pi,Math.max(0,pl.length-1));
+ $('pres').innerHTML=pl.map((x,i)=>`<button class="it${i===pi?' on':''}" data-i="${i}">${ico(x.id)}<span>${esc(x.name)}</span></button>`).join('')||'<div style="padding:14px;color:var(--mut)">No results</div>';
+ $('pres').querySelectorAll('.it').forEach(b=>b.onclick=()=>{pal(false);go(pl[b.dataset.i].t)})}
+$('pq').oninput=()=>{pi=0;pr()};
+$('pq').onkeydown=e=>{if(e.key==='ArrowDown'){pi=Math.min(pl.length-1,pi+1);pr();e.preventDefault()}else if(e.key==='ArrowUp'){pi=Math.max(0,pi-1);pr();e.preventDefault()}else if(e.key==='Enter'&&pl[pi]){pal(false);go(pl[pi].t)}else if(e.key==='Escape')pal(false)};
+$('pal').onclick=e=>{if(e.target.id==='pal')pal(false)};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(true)}});
+$('bSearch').onclick=()=>pal(true);
+$('bJms').onclick=()=>JT?JT.openJms():0;$('bRef').onclick=()=>JT&&JT.refreshJms();
+$('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT)JT.openJms()};
 (async()=>{
- if(JT){$('ver').textContent='desktop v'+JT.version;JT.onToken(applyToken);JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
- try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools;$('foot').textContent='Auto-update ✅ · registry '+(r.updated||'')}catch(e){$('foot').textContent='registry load nahi hua'}
- nav();show()})();
+ if(JT){$('ver').textContent='Desktop v'+JT.version;JT.onToken(applyToken);JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
+ try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
+ go(null)})();
 </script></body></html>

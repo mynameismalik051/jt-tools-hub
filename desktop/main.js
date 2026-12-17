@@ -75,7 +75,8 @@ function createJms() {
 
 // ---------- Dashboard ----------
 function createDash() {
-  dash = new BrowserWindow({ width: 1280, height: 820, minWidth: 900, minHeight: 600, title: 'JT Tools', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#11111b',
+  dash = new BrowserWindow({ width: 1280, height: 820, minWidth: 900, minHeight: 600, title: 'JT Tools', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#0a0a0d', autoHideMenuBar: true,
+    titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0d', symbolColor: '#cfcfd8', height: 52 },
     webPreferences: { partition: 'persist:app', preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, webSecurity: false } });
   dash.webContents.on('will-navigate', (e, url) => { if (new URL(url).origin !== DASH_ORIGIN) { e.preventDefault(); shell.openExternal(url); } });
   dash.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
