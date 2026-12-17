@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><script>try{if(localStorage.getItem("jt_theme")!=="dark")document.documentElement.classList.add("light")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JT Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -147,25 +147,62 @@ html.light .rp{background:rgba(79,70,229,.16)}html.light .btn .rp{background:rgb
 html.light #stage>div:not(.raw){--tx:#ececf1;--mut:#a9a9cc;--faint:#6f6f95;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);background:#1b1a36!important;box-shadow:0 8px 24px rgba(16,24,40,.18)!important}
 html.light #stage>div[data-own]{background:#fff!important;color:#111827!important;border-color:#e8ebf2!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)!important}
 html.light #stage>div[data-own] .btn{color:#fff!important}
+
+/* ===== Node canvas ===== */
+body{background:#161616 radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.3px) 0 0/22px 22px!important}
+html.lite:not(.light) body{background:#161616 radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.3px) 0 0/22px 22px!important}
+.cv{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+.top{border-bottom:0!important;height:60px}
+.top .brand{padding:0}.top .brand img{width:32px;height:32px}.top .brand b{font-size:15px;display:inline}.top .brand small{display:none}
+.pill{background:#232324;border:1px solid rgba(255,255,255,.07);box-shadow:0 3px 0 #101011}
+#scroll{padding-right:64px}.wrap{padding-bottom:120px;max-width:1240px}
+.zc{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:18px;background:#232324;border:1px solid rgba(255,255,255,.07);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.zc .ib{background:#2c2c2d;border:1px solid rgba(255,255,255,.06);box-shadow:0 3px 0 #141415}
+.zc .ib:active{box-shadow:none}
+#dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:22px;background:#232324;border:1px solid rgba(255,255,255,.07);box-shadow:0 18px 40px rgba(0,0,0,.55);max-width:92vw;overflow-x:auto}
+#dock .dk{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:transparent}
+#dock .dk span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--g2);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35);opacity:.78;transition:.15s}
+#dock .dk:hover span,#dock .dk.sel span{opacity:1}#dock .dk.sel{background:rgba(255,255,255,.09)}
+#dock .sep{width:1px;height:26px;background:rgba(255,255,255,.12);margin:0 4px;flex:none}
+#upd{position:fixed;left:18px;bottom:18px;z-index:5;font-size:11.5px;color:#6b6b72}
+.board{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) 300px;gap:56px;align-items:start;padding:14px 0}
+#wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+#wires path{fill:none;stroke-width:1.6;opacity:.75}
+.board>.ng,.mid{position:relative;z-index:1}
+.mid{display:flex;flex-direction:column;gap:26px}
+.nl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#c9c9cf;margin:0 4px 8px}.nl i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85}
+.nd{position:relative;border-radius:24px;padding:16px;background:linear-gradient(#2c2c2d,#232324);border:1px solid rgba(255,255,255,.06);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.nd[style*="--gl"]{box-shadow:0 0 0 1px color-mix(in srgb,var(--gl) 45%,transparent),0 0 56px color-mix(in srgb,var(--gl) 22%,transparent),0 22px 44px rgba(0,0,0,.5)}
+.pt{position:absolute;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--c,#fff);border:2px solid #232324;box-shadow:0 0 8px var(--c,#fff)}
+.pt.l{left:-6px}.pt.r{right:-6px}
+.cat .pt{top:34px;margin-top:0}
+.cd{color:#9a9aa2;font-size:12px;margin:2px 4px 12px;line-height:1.45}
+.nr{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;margin-bottom:8px;border-radius:16px;background:#1b1b1c;border:1px solid rgba(255,255,255,.04);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);cursor:pointer}
+.nr:last-child{margin-bottom:0}.nr:hover{background:#202021}
+.ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--g2);color:#fff;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}.ico svg{width:16px;height:16px}
+.nm{flex:1;min-width:0}.nm b{display:block;font-size:13.5px;font-weight:600;color:#f1f1f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{color:#77777f;font-size:11px}
+.ob{border-radius:11px;padding:6px 14px;font-size:12px;font-weight:600;color:#fff;background:#3a3a3c;box-shadow:0 3px 0 #1a1a1b}.ob:active{box-shadow:none}
+.sr{display:flex;align-items:center;gap:10px;position:relative;padding:11px 12px;margin-bottom:8px;border-radius:14px;background:#1b1b1c;box-shadow:inset 0 2px 6px rgba(0,0,0,.45);font-size:13px;color:#c9c9cf}
+.sr b{flex:1;font-weight:600;color:#f1f1f3}.sr em{font-style:normal;font-size:11.5px;color:#9a9aa2}
+.dt{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 9px #fbbf24;flex:none}.dt.ok{background:#34d399;box-shadow:0 0 9px #34d399}.dt.bad{background:#f4617f;box-shadow:0 0 9px #f4617f}
+.sb{display:flex;gap:8px;margin-top:12px}.sb .ob{flex:1;padding:9px 10px}.sb .ob.y{background:#fbbf24;color:#1b1b1c;box-shadow:0 3px 0 #9a6f06}
+.dl{font-size:12px;color:#9a9aa2;margin:12px 4px 4px}.dli{font-size:12px;color:#c9c9cf;padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thead{margin-bottom:18px}.thead h1{font-size:24px}
+.bk{width:38px;height:38px;border-radius:12px;background:#2c2c2d;box-shadow:0 3px 0 #141415;display:grid;place-items:center;color:#fff;flex:none}.bk:active{box-shadow:none}
+@media(max-width:1000px){.board{grid-template-columns:1fr;gap:22px}#wires{display:none}.pt{display:none}#scroll{padding-right:0}}
 </style></head><body>
-<div class="bg"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="drag"></div>
-<div class="app">
- <aside class="glass side">
-  <div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div>
-  <button class="search inset press" id="bSearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
-  <nav id="nav"></nav>
-  <div class="sfoot"><span></span><span id="upd">Auto-update on · build v4.0</span></div>
- </aside>
- <main class="glass">
-  <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div>
-   <div class="pill inset" id="pill"><i></i><span id="pillt">Connecting…</span></div>
-   <button class="ib press" id="bTheme" title="Light / dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
-   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
-   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
-  </div>
-  <div id="scroll"><div class="wrap"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div></div>
- </main>
+<div class="drag"></div>
+<div class="cv">
+ <div class="top"><div class="brand"><img src="desktop/icon.png" alt=""><div><b>JT Tools</b><small id="ver">Dashboard</small></div></div><div class="crumb" id="crumb" style="margin-left:10px"></div><div class="sp"></div>
+  <div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div></div>
+ <div id="scroll"><div class="wrap"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div></div>
 </div>
+<div class="zc">
+ <button class="ib press" id="bSearch" title="Search (Ctrl+K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+ <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+ <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+</div>
+<div id="dock"></div><div id="upd">Auto-update on · build v5.0</div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
  <div style="color:var(--mut);font-size:13px">JMS allows only one login at a time. Logging in here logs Chrome out (and the other way round). Instead, borrow the session you already have in Chrome — no second login.</div>
  <ol><li>Click <b>Copy bookmark code</b>, then in Chrome create a bookmark named <b>JT token</b> and paste the code as its URL (one time only).</li>
@@ -223,7 +260,8 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.press,#st
 function applyToken(v){if(!v)return;try{localStorage.setItem('Authtoken',v)}catch(e){}try{localStorage.setItem(LS,JSON.stringify({v,at:Date.now()}))}catch(e){}
  const T=window.__JT_TOK__=window.__JT_TOK__||{value:null,at:0,listeners:[]};
  if(T.value!==v){T.value=v;T.at=Date.now();T.listeners.slice().forEach(f=>{try{f(v)}catch(e){}})}}
-function setConn(s){const p=$('pill'),t=$('pillt');
+function setConn(s){S=s||{};setConn0(S);paintSes()}
+function setConn0(s){const p=$('pill'),t=$('pillt');
  if(!JT){p.className='pill bad';t.textContent='Open with the JT Tools extension';return}
  if(s.hasToken){p.className='pill ok';t.textContent='JMS connected'}
  else if(s.state==='chrome'){p.className='pill bad';t.textContent='Paste Chrome token'}
@@ -237,20 +275,36 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
  if(getComputedStyle(n).position!=='fixed'||n.id==='pal')return;
  if(/^jt-(pickup-abn|sla-v2|last-status-v2|ultra)/.test(n.id))n.classList.add('raw');stage.appendChild(n)}))).observe(document.body,{childList:true});
 // ---- views ----
-function nav(){const n=$('nav');n.innerHTML='';
- const add=(id,label,fn,sel,g)=>{const b=document.createElement('button');b.className='nv press'+(sel?' sel':'');b.innerHTML=`<span class="ti" style="--g2:${g}">${ico(id)}</span><span>${esc(label)}</span>`;b.onclick=fn;n.appendChild(b)};
+let S={};
+const DLs=()=>{try{return JSON.parse(localStorage.getItem('jt_dl')||'[]')}catch(e){return[]}};
+function addDl(n){const l=DLs();l.unshift(n);try{localStorage.setItem('jt_dl',JSON.stringify(l.slice(0,5)))}catch(e){}if(document.getElementById('resNode'))paintRes()}
+function nav(){const d=$('dock');d.innerHTML='';
+ const add=(id,label,fn,sel,g)=>{const b=document.createElement('button');b.className='dk press'+(sel?' sel':'');b.title=label;b.innerHTML=`<span style="--g2:${g}">${ico(id)}</span>`;b.onclick=fn;d.appendChild(b)};
  add('home','Home',()=>go(null),!current,'linear-gradient(135deg,#475569,#334155)');
- GROUPS.forEach(([w,label])=>{const l=TOOLS.filter(t=>t.where===w);if(!l.length)return;
-  n.insertAdjacentHTML('beforeend',`<div class="grp" style="--g:${CAT[w].c}"><i></i>${label}</div>`);
-  l.forEach(t=>add(t.id,nshort(t.name),()=>go(t),current&&current.id===t.id,CAT[w].g))})}
-function head(t){$('crumb').innerHTML=t?`JT Tools &nbsp;/&nbsp; <b>${esc(short(t.name))}</b>`:'<b>Home</b>';
+ GROUPS.forEach(([w])=>{const l=TOOLS.filter(t=>t.where===w);if(!l.length)return;d.insertAdjacentHTML('beforeend','<i class="sep"></i>');l.forEach(t=>add(t.id,short(t.name),()=>go(t),current&&current.id===t.id,CAT[w].g))})}
+function head(t){$('crumb').innerHTML=t?`/ &nbsp;<b>${esc(short(t.name))}</b>`:'';
  const c=t&&cat(t);
- $('head').innerHTML=t?`<div class="thead view"><div class="ti2" style="--g2:${c.g}">${ico(t.id)}</div><div><h1>${esc(short(t.name))}<span class="ver">v${esc(t.version)}</span></h1><p class="lead">${esc(t.desc)} <span class="bd" style="--c:${c.c};margin-left:6px">${c.n}</span></p></div></div>`
-  :`<div class="thead view" style="display:block"><h1>Your tools</h1><p class="lead">Everything for JMS operations in one place. Each tool shows where it runs, so you always know what to open. Updates arrive automatically.</p></div>`}
-function renderHome(){const h=$('home');h.innerHTML=`<div class="legend">${Object.values(CAT).map(c=>`<div class="lg2 inset"><div class="ti2" style="--g2:${c.g}"><svg class="i" viewBox="0 0 24 24">${c.ic}</svg></div><div><b>${c.n}</b>${c.d}</div></div>`).join('')}</div>`;
- GROUPS.forEach(([w])=>{const l=TOOLS.filter(t=>t.where===w);if(!l.length)return;const c=CAT[w];
-  h.insertAdjacentHTML('beforeend',`<div class="sec"><div class="ti2" style="--g2:${c.g}"><svg class="i" viewBox="0 0 24 24">${c.ic}</svg></div><div><h3>${c.n}</h3><p>${c.d}</p></div><span class="n">${l.length} tool${l.length>1?'s':''}</span></div><div class="grid">${l.map(t=>`<button class="card glass press" data-id="${t.id}"><div class="r"><div class="ti2" style="--g2:${c.g}">${ico(t.id)}</div><div><h4>${esc(short(t.name))}</h4><p>${esc(t.desc)}</p></div></div><div class="foot"><span class="bd" style="--c:${c.c}">${c.s}</span><span class="vv">v${esc(t.version)}</span><span class="go">Open ${ARROW}</span></div></button>`).join('')}</div>`)});
- h.querySelectorAll('.card').forEach(c=>c.onclick=()=>go(TOOLS.find(t=>t.id===c.dataset.id)))}
+ $('head').innerHTML=t?`<div class="thead view" style="display:flex;gap:14px;align-items:center"><button class="bk press" id="bk" title="All tools">${ARROW.replace('M5 12h14M13 6l6 6-6 6','M19 12H5M11 6l-6 6 6 6')}</button><div class="ti2" style="--g2:${c.g}">${ico(t.id)}</div><div><h1>${esc(short(t.name))}<span class="ver">v${esc(t.version)}</span></h1><p class="lead" style="margin:2px 0 0">${esc(t.desc)} <span class="bd" style="--c:${c.c};margin-left:6px">${c.n}</span></p></div></div>`:'';
+ if(t)$('bk').onclick=()=>go(null)}
+function paintSes(){const n=$('sesNode');if(!n)return;
+ const ok=!!S.hasToken,st=S.state;
+ const row=(w,l,cls,txt)=>`<div class="sr"><span class="dt ${cls}"></span><b>${l}</b><em>${txt}</em><span class="pt r" data-w="${w}" style="--c:${CAT[w].c}"></span></div>`;
+ n.innerHTML=(JT?row('app','Token',ok?'ok':'',ok?'Captured':'Waiting')+row('jms','JMS login',ok?'ok':(st==='need-login'?'bad':''),ok?'Active':(st==='need-login'?'Login required':st==='need-activity'?'Finding login…':'Connecting…'))+row('web','Updates','ok','Auto-update on')
+  :'<div class="cd">Open this page with the JT Tools extension to connect to your JMS login.</div>')+
+  `<div class="sb"><button class="ob y press" data-act="jms">Open JMS</button><button class="ob press" data-act="ref">Refresh</button></div>`;requestAnimationFrame(wires)}
+function paintRes(){const n=$('resNode');if(!n)return;const dl=DLs();
+ n.innerHTML=GROUPS.map(([w])=>{const c=CAT[w],k=TOOLS.filter(t=>t.where===w).length;return k?`<div class="sr"><span class="ico" style="--g2:${c.g};width:26px;height:26px"><svg class="i" viewBox="0 0 24 24">${c.ic}</svg></span><b>${c.s}</b><em>${k} tool${k>1?'s':''}</em><span class="pt l" data-w="${w}" style="--c:${c.c}"></span></div>`:''}).join('')+
+  `<div class="dl">Recent downloads</div>`+(dl.length?dl.map(x=>`<div class="dli">↓ ${esc(x)}</div>`).join(''):'<div class="dli" style="color:#6b6b72">Nothing yet — CSV/Excel files save to Downloads</div>');requestAnimationFrame(wires)}
+function wires(){const b=$('board'),sv=$('wires');if(!b||!sv)return;const br=b.getBoundingClientRect();sv.setAttribute('width',b.offsetWidth);sv.setAttribute('height',b.offsetHeight);
+ const pos=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2-br.left,r.top+r.height/2-br.top]};let d='';
+ GROUPS.forEach(([w])=>{const c=CAT[w].c;[['#sesNode .pt.r[data-w="'+w+'"]','.cat[data-w="'+w+'"] .pt.l'],['.cat[data-w="'+w+'"] .pt.r','#resNode .pt.l[data-w="'+w+'"]']].forEach(([a,z])=>{const A=b.querySelector(a),Z=b.querySelector(z);if(!A||!Z)return;const[x1,y1]=pos(A),[x2,y2]=pos(Z),k=Math.max(40,(x2-x1)/2);d+=`<path d="M${x1} ${y1}C${x1+k} ${y1} ${x2-k} ${y2} ${x2} ${y2}" stroke="${c}"/>`})});sv.innerHTML=d}
+window.addEventListener('resize',()=>wires());
+function renderHome(){const h=$('home');
+ const cols=GROUPS.map(([w])=>{const l=TOOLS.filter(t=>t.where===w);if(!l.length)return'';const c=CAT[w];
+  return `<div><div class="nl"><i></i>${c.n}</div><div class="nd cat" data-w="${w}" style="--c:${c.c}${w==='jms'?';--gl:'+c.c:''}"><span class="pt l" style="--c:${c.c}"></span><span class="pt r" style="--c:${c.c}"></span><div class="cd">${c.d}</div>${l.map(t=>`<div class="nr" data-id="${t.id}"><span class="ico" style="--g2:${c.g}">${ico(t.id)}</span><div class="nm"><b>${esc(short(t.name))}</b><small>v${esc(t.version)}</small></div><button class="ob press">Open</button></div>`).join('')}</div></div>`}).join('');
+ h.innerHTML=`<div class="board" id="board"><svg id="wires"></svg><div><div class="nl"><i></i>Chrome session</div><div class="nd" style="--gl:#fbbf24" id="sesNode"></div></div><div class="mid">${cols}</div><div><div class="nl"><i></i>Overview</div><div class="nd" id="resNode"></div></div></div>`;
+ h.onclick=e=>{const a=e.target.closest('[data-act]');if(a){if(JT)a.dataset.act==='jms'?JT.openJms():JT.refreshJms();return}const r=e.target.closest('.nr');if(r)go(TOOLS.find(t=>t.id===r.dataset.id))};
+ paintSes();paintRes();if(window.ResizeObserver)new ResizeObserver(()=>wires()).observe($('board'));requestAnimationFrame(wires);setTimeout(wires,300)}
 function go(t){current=t;nav();head(t);const home=!t;$('home').style.display=home?'block':'none';stage.style.display=home?'none':'block';
  $('scroll').scrollTo(0,0);if(home){renderHome();stage.innerHTML='';return}openTool(t)}
 async function code(t){const r=await fetch(t.file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
@@ -271,7 +325,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v4.0'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v5.0'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -301,13 +355,12 @@ $('pq').onkeydown=e=>{if(e.key==='ArrowDown'){pi=Math.min(pl.length-1,pi+1);pr()
 $('pal').onclick=e=>{if(e.target.id==='pal')pal(false)};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(true)}});
 $('bSearch').onclick=()=>pal(true);
-$('bTheme').onclick=()=>{const on=!document.documentElement.classList.contains('light');document.documentElement.classList.toggle('light',on);try{localStorage.setItem('jt_theme',on?'light':'dark')}catch(e){}};
 $('bJms').onclick=()=>JT?JT.openJms():0;$('bRef').onclick=()=>JT&&JT.refreshJms();
 $('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){JT.openJms()}};
 (async()=>{
  try{localStorage.removeItem('jt_chrome_mode')}catch(e){}
  if(JT&&JT.setChromeMode)JT.setChromeMode(false);
- if(JT){$('ver').textContent=JT.isExt?'Chrome extension':'Desktop v'+JT.version;JT.onToken(applyToken);if(JT.onDownload)JT.onDownload(n=>{const t=$('toast');t.textContent='✓ Saved to Downloads: '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)});JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
+ if(JT){$('ver').textContent=JT.isExt?'Chrome extension':'Desktop v'+JT.version;JT.onToken(applyToken);if(JT.onDownload)JT.onDownload(n=>{addDl(n);const t=$('toast');t.textContent='✓ Saved to Downloads: '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)});JT.onState(setConn);const s=await JT.getState();if(s){setConn(s);if(s.token)applyToken(s.token)}}else setConn({});
  try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
  go(null)})();
 </script></body></html>
