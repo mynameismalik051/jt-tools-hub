@@ -150,15 +150,15 @@ html.light #stage>div[data-own] .btn{color:#fff!important}
 
 /* ===== Smoky glass portal ===== */
 body{background:#7a0010!important;font-feature-settings:'tnum','cv11'}html.lite:not(.light) body{background:#7a0010!important}
-.bgl{position:fixed;inset:-60px;background:url(assets/jt-bg.png) center/cover;filter:blur(7px) saturate(1.15) brightness(.9);transform:scale(1.05)}
+.bgl{position:fixed;inset:-60px;background:#e4001b url(assets/jt-bg.png) center/min(80vw,96vh) no-repeat;filter:blur(7px) saturate(1.15) brightness(.9);transform:scale(1.05)}
 .bgl:after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,0,4,.1),rgba(20,0,4,.45))}
 .nz{position:fixed;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.bub{position:fixed;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.02) 60%,transparent 70%);border:1px solid rgba(255,255,255,.08);animation:fl 40s ease-in-out infinite alternate}
+.bub{position:fixed;width:150px;height:150px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.02) 60%,transparent 70%);border:1px solid rgba(255,255,255,.08);animation:fl 40s ease-in-out infinite alternate}
 @keyframes fl{to{transform:translate(24px,-30px)}}
 .press{transition:transform .15s ease,background-color .15s ease,opacity .15s ease!important}.press:hover{transform:none}.press:active{transform:scale(.97)!important}.rp{display:none}
 @keyframes in{from{opacity:0}to{opacity:1}}.view{animation:in .22s ease}
-.wrap{position:fixed;inset:0;display:grid;place-items:center;padding:24px;max-width:none;margin:0}
-.shell{width:min(1240px,100%);height:100%;max-height:820px;display:grid;grid-template-columns:316px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px}
+.wrap{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;padding:24px;max-width:none;margin:0;box-sizing:border-box}
+.shell{width:min(1240px,100%);height:100%;max-height:800px;min-height:0;display:grid;grid-template-columns:316px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px}
 .g{background:linear-gradient(180deg,rgba(62,44,40,.62),rgba(40,28,26,.58));backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 24px 60px rgba(20,0,4,.4),inset 0 1px 0 rgba(255,255,255,.14)}
 .hd{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:18px}
 .hd img{width:34px;height:34px;border-radius:50%}.hd b{font-size:15px;font-weight:600;letter-spacing:-.01em;display:block;line-height:1.2}.hd small{display:block;color:rgba(255,255,255,.55);font-size:11.5px}
@@ -213,14 +213,14 @@ html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
 @media(max-width:900px){.shell{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);max-height:none}.hd{grid-column:1}.lf{flex-direction:row}.ses{display:none}.cats{flex-direction:row}.cat{padding:10px}.cat small,.cat em{display:none}.sr{flex:1}.cols{display:none}.it{grid-template-columns:44px 1fr 80px}.it .v{display:none}}
 </style></head><body>
 <div id="wl"><div class="wi"><img src="desktop/icon.png" alt=""><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
-<div class="drag"></div><div class="bgl"></div><i class="bub" style="left:-70px;bottom:-70px"></i><i class="bub" style="right:-70px;top:-70px;animation-delay:-12s"></i><div class="nz"></div>
+<div class="drag"></div><div class="bgl"></div><i class="bub" style="left:-40px;bottom:-40px"></i><i class="bub" style="right:-40px;top:-40px;animation-delay:-12s"></i><div class="nz"></div>
 <div class="wrap"><div class="shell">
  <div class="hd g"><img src="desktop/icon.png" alt=""><div><b>JT Portal</b><small id="ver">Shortcuts</small></div>
   <button class="sr press" id="bSearch"><svg class="i" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tools<kbd>Ctrl K</kbd></button>
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v7.1</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v7.2</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -335,7 +335,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v7.1'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v7.2'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
