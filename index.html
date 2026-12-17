@@ -24,13 +24,22 @@ pre{background:var(--card2);border:1px solid var(--line);border-radius:8px;paddi
 <div class="sub">Saare JMS tools ek jagah. Code GitHub mein update karein → sab browsers mein auto update. <span id="upd"></span></div>
 
 <div class="box" id="install">
-  <h2>⚙️ Ek baar setup (sirf pehli baar)</h2>
+  <h2>⚙️ Option A: Tampermonkey (sabse aasan, auto-start)</h2>
   <ol>
     <li>Chrome mein <b>Tampermonkey</b> extension install karein.</li>
     <li><a class="btn" id="loaderLink" href="#">⬇ Loader install karein</a> &nbsp;— Tampermonkey "Install" dikhaye to dabayein.</li>
     <li>JMS (<code>jmssa.jtjms-sa.com</code>) kholein — neeche-left mein <b>🧰 J&amp;T Tools</b> button aayega. Wahan se koi bhi tool chalayein.</li>
   </ol>
   <div class="sub" style="margin:8px 0 0">Loader har baar latest code GitHub se laata hai, isliye code update karne par kuch dobara install nahi karna.</div>
+</div>
+
+<div class="box" id="bookmark">
+  <h2>🔖 Option B: Bina extension (Bookmark)</h2>
+  <ol>
+    <li>Ye button <b>bookmarks bar</b> par drag karke chhod dein: <a class="btn ok" id="bmLink" href="javascript:(function(){fetch('https://raw.githubusercontent.com/mynameismalik051/jt-tools-hub/main/hub.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(c){var s=document.createElement('script');s.textContent=c;document.documentElement.appendChild(s);s.remove()}).catch(function(e){alert('J&amp;T Hub load nahi hua: '+e.message)})})();">🧰 J&amp;T Tools</a></li>
+    <li>Drag na ho to <button class="btn alt" id="bmCopy">📋 Bookmark code copy</button> karein, naya bookmark banayein, URL mein paste karein.</li>
+    <li>JMS kholein → us bookmark par click → tools ka menu khul jayega. Har click par latest code aata hai.</li>
+  </ol>
 </div>
 
 <input id="q" placeholder="Tool search karein...">
@@ -69,4 +78,5 @@ function render(){const q=$('q').value.toLowerCase();$('grid').innerHTML='';
 fetch('registry.json?t='+Date.now()).then(r=>r.json()).then(r=>{TOOLS=r.tools;$('title').textContent=r.hubName||'J&T Tools Hub';$('upd').textContent='· Updated: '+(r.updated||'');render()})
  .catch(e=>{$('grid').innerHTML='<div class="warn">registry.json load nahi hua: '+esc(e.message)+' (file:// se nahi, website URL se kholein)</div>'});
 $('q').oninput=render;
+$('bmCopy').onclick=async e=>{const b=e.target,o=b.textContent;await navigator.clipboard.writeText($('bmLink').getAttribute('href'));b.textContent='✅ Copied';setTimeout(()=>b.textContent=o,1800)};
 </script></body></html>
