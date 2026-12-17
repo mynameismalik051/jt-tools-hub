@@ -32,7 +32,7 @@
       "file": "tools/30-days-checker.js",
       "type": "script",
       "run": "click",
-      "version": "39",
+      "version": "40",
       "where": "app"
     },
     {
@@ -43,7 +43,7 @@
       "file": "tools/last-status-checker.js",
       "type": "script",
       "run": "click",
-      "version": "1.0",
+      "version": "2.0",
       "where": "app"
     },
     {
@@ -54,7 +54,7 @@
       "file": "tools/pickup-abnormal-counter.js",
       "type": "script",
       "run": "click",
-      "version": "2.0",
+      "version": "2.1",
       "where": "app"
     },
     {
@@ -65,7 +65,7 @@
       "file": "tools/ultra-inventory-cheat.js",
       "type": "script",
       "run": "click",
-      "version": "1.0",
+      "version": "2.0",
       "where": "app"
     },
     {

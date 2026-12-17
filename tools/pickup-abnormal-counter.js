@@ -468,7 +468,7 @@
       xml += cell(r.lastTime, C) + cell(r.lastOutlet, T) + cell(r.lastOperator, T) + cell(r.fetchedAt, C);
       xml += '</Row>';
     });
-    xml += '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>8</SplitHorizontal><TopRowBottomPane>8</TopRowBottomPane><ProtectObjects>False</ProtectObjects></WorksheetOptions></Worksheet></Workbook>';
+    xml += '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>7</SplitHorizontal><TopRowBottomPane>7</TopRowBottomPane><ProtectObjects>False</ProtectObjects></WorksheetOptions></Worksheet></Workbook>';
 
     const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
     const a = document.createElement('a');

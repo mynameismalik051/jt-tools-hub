@@ -1,12 +1,346 @@
 (function () {
-    'use strict';
+  'use strict';
 
-    // ============================================================
-    // J&T LAST STATUS TRACKER (v1)
-    // Har waybill ka aakhri (last) status, location aur scan time batata hai.
-    // ============================================================
+  // ============================================================
+  // J&T LAST STATUS TRACKER (v2 interface)
+  // Har waybill ka aakhri (last) status, location aur scan time.
+  // ============================================================
 
-    // ---- 0. Native fetch ----
+  // ============================================================
+  // SHARED UI (professional panel: progress, cards, filters, table, Excel)
+  // ============================================================
+  function JTUI(cfg) {
+    const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const pad = n => String(n).padStart(2, '0');
+    const nowStr = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    };
+
+    const old = document.getElementById(cfg.id);
+    if (old) old.remove();
+
+    const panel = document.createElement('div');
+    panel.id = cfg.id;
+    panel.style.cssText = 'position:fixed; top:16px; right:16px; z-index:999999; width:900px; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px); overflow:auto; background:#ffffff; color:#1f2937; border-radius:14px; box-shadow:0 20px 50px rgba(15,23,42,.35); border:1px solid #e5e7eb; font-family:"Segoe UI",Tahoma,Arial,sans-serif; font-size:13px; text-align:left; line-height:1.35;';
+    const btn = 'border:none; border-radius:8px; font-weight:600; cursor:pointer; color:#fff;';
+    panel.innerHTML = `
+      <div style="background:linear-gradient(135deg,${cfg.c1},${cfg.c2}); color:#fff; padding:14px 18px; border-radius:14px 14px 0 0; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:16px; font-weight:700;">${esc(cfg.title)}</div>
+          <div style="font-size:11px; opacity:.85; margin-top:2px;">${esc(cfg.subtitle)}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div id="u-updated" style="font-size:11px; opacity:.9; text-align:right;">Last updated: --</div>
+          <button id="u-close" style="background:rgba(255,255,255,.18); border:none; color:#fff; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:14px;">✕</button>
+        </div>
+      </div>
+      <div style="padding:16px 18px;">
+        <div id="u-token" style="display:inline-block; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:600; background:#f3f4f6; color:#6b7280;">Token: checking...</div>
+        <div style="display:flex; gap:14px; align-items:stretch; margin-top:10px;">
+          <div style="flex:1;">
+            <label style="font-weight:600; color:#374151; display:block; margin-bottom:6px;">${esc(cfg.inputLabel || 'Tracking Numbers')} <span style="font-weight:400; color:#6b7280;">(ek line mein ek)</span></label>
+            <textarea id="u-input" style="width:100%; height:96px; box-sizing:border-box; border:1px solid #d1d5db; border-radius:8px; padding:8px; font-family:Consolas,monospace; font-size:12px; resize:vertical; color:#111827; background:#f9fafb;"></textarea>
+          </div>
+          <div style="width:200px; display:flex; flex-direction:column; gap:8px; justify-content:flex-end;">
+            <button id="u-start" style="${btn} background:${cfg.c2}; padding:11px; font-weight:700;">${esc(cfg.startLabel || '▶ Generate Report')}</button>
+            <div style="display:flex; gap:6px;">
+              <button id="u-excel" disabled style="${btn} flex:1; background:#16a34a; padding:9px 4px; opacity:.4;">Excel</button>
+              <button id="u-copy" disabled style="${btn} flex:1; background:#0f766e; padding:9px 4px; opacity:.4;">Copy</button>
+              <button id="u-csv" disabled style="${btn} flex:1; background:#7c3aed; padding:9px 4px; opacity:.4;">CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="u-progress" style="margin-top:14px; display:none;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-weight:600; color:#374151;">
+            <span id="u-status">Starting...</span><span id="u-pct">0%</span>
+          </div>
+          <div style="height:10px; background:#e5e7eb; border-radius:6px; overflow:hidden;">
+            <div id="u-bar" style="height:100%; width:0%; background:linear-gradient(90deg,#3b82f6,#22c55e); transition:width .25s;"></div>
+          </div>
+          <div id="u-current" style="margin-top:5px; font-size:11px; color:#6b7280; font-family:Consolas,monospace;"></div>
+        </div>
+
+        <div id="u-cards" style="display:none; margin-top:14px; gap:10px; grid-template-columns:repeat(5,1fr);"></div>
+        <div id="u-filters" style="display:none; margin-top:14px; padding:12px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:10px;"></div>
+        <div id="u-tablewrap" style="display:none; margin-top:14px; border:1px solid #e5e7eb; border-radius:10px; overflow:auto; max-height:340px;"></div>
+        <div id="u-msg" style="margin-top:10px; font-size:12px; color:#b91c1c;"></div>
+
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer; color:#6b7280; font-size:12px;">Activity log</summary>
+          <div id="u-log" style="margin-top:6px; max-height:140px; overflow-y:auto; background:#111827; color:#9ca3af; padding:8px; border-radius:6px; font-family:Consolas,monospace; font-size:11px; user-select:text;"></div>
+        </details>
+      </div>`;
+    document.body.appendChild(panel);
+    const $ = id => panel.querySelector('#' + id);
+
+    try {
+      const saved = localStorage.getItem(cfg.storeKey);
+      if (saved) $('u-input').value = saved;
+      $('u-input').addEventListener('input', () => localStorage.setItem(cfg.storeKey, $('u-input').value));
+    } catch (e) {}
+
+    let results = [];
+    let reportTime = '';
+    const filter = { chips: new Set(), drop: '', q: '' };
+    const closeHandlers = [];
+    const chips = cfg.chips || [];
+
+    $('u-close').onclick = () => { closeHandlers.forEach(fn => { try { fn(); } catch (e) {} }); panel.remove(); };
+
+    // ---------- filtering ----------
+    function getView() {
+      const q = filter.q.trim().toLowerCase();
+      return results.filter(r => {
+        if (q && cfg.search && !String(cfg.search(r)).toLowerCase().includes(q)) return false;
+        if (filter.chips.size && !chips.some(c => filter.chips.has(c.label) && c.test(r))) return false;
+        if (filter.drop && cfg.dropdown) {
+          const v = cfg.dropdown.get(r);
+          if (!(Array.isArray(v) ? v : [v]).includes(filter.drop)) return false;
+        }
+        return true;
+      });
+    }
+
+    function filterNote() {
+      const p = [];
+      if (filter.chips.size) p.push(Array.from(filter.chips).join(' / '));
+      if (filter.drop) p.push(filter.drop);
+      if (filter.q) p.push('search: ' + filter.q);
+      return p.length ? '   |   Filter: ' + p.join(', ') : '';
+    }
+
+    // ---------- rendering ----------
+    function renderCards() {
+      const items = cfg.cards(getView());
+      const box = $('u-cards');
+      box.style.display = 'grid';
+      box.innerHTML = items.map(([l, v, fg, bg]) =>
+        `<div style="background:${bg}; border-radius:10px; padding:10px 12px;"><div style="font-size:11px; color:${fg}; opacity:.8;">${esc(l)}</div><div style="font-size:22px; font-weight:700; color:${fg};">${esc(v)}</div></div>`).join('');
+    }
+
+    function renderTable() {
+      const rows = getView();
+      const cols = cfg.columns.filter(c => !c.excelOnly);
+      const th = 'padding:8px 10px; background:#f3f4f6; color:#374151; font-size:11px; text-transform:uppercase; letter-spacing:.3px; position:sticky; top:0; white-space:nowrap; border-bottom:1px solid #e5e7eb;';
+      const td = 'padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top;';
+      const al = c => c.align === 'c' ? 'center' : 'left';
+      const head = `<th style="${th} text-align:center;">#</th>` + cols.map(c => `<th style="${th} text-align:${al(c)};">${esc(c.label)}</th>`).join('');
+      const body = rows.map((r, i) => {
+        const tint = cfg.rowTint ? cfg.rowTint(r) : null;
+        const bg = tint || (i % 2 ? '#fafafa' : '#ffffff');
+        const cells = cols.map(c => {
+          const v = c.get(r);
+          const col = c.color ? c.color(r) : null;
+          let inner;
+          if (col && c.pill) inner = `<span style="background:${col[0]}; color:${col[1]}; padding:2px 9px; border-radius:10px; font-weight:600; font-size:11px; white-space:nowrap;">${esc(v)}</span>`;
+          else if (col) inner = `<span style="display:inline-block; min-width:22px; text-align:center; background:${col[0]}; color:${col[1]}; border-radius:6px; font-weight:700; padding:1px 6px;">${esc(v)}</span>`;
+          else inner = `<span style="${c.mono ? 'font-family:Consolas,monospace; font-weight:600;' : ''}${c.muted ? 'color:#6b7280;' : ''}">${esc(v)}</span>`;
+          return `<td style="${td} text-align:${al(c)};">${inner}</td>`;
+        }).join('');
+        return `<tr style="background:${bg};"><td style="${td} text-align:center; color:#6b7280;">${i + 1}</td>${cells}</tr>`;
+      }).join('');
+      const wrap = $('u-tablewrap');
+      wrap.style.display = 'block';
+      wrap.innerHTML = `<table style="border-collapse:collapse; width:100%;"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+    }
+
+    function refresh() {
+      renderCards();
+      renderTable();
+      const el = $('u-fcount');
+      if (el) el.textContent = `Showing ${getView().length} of ${results.length}`;
+      panel.querySelectorAll('[data-chip]').forEach(b => {
+        const c = chips.find(x => x.label === b.dataset.chip);
+        const on = filter.chips.has(c.label);
+        b.style.background = on ? c.fg : c.bg;
+        b.style.color = on ? '#ffffff' : c.fg;
+      });
+    }
+
+    function renderFilters() {
+      filter.chips = new Set(); filter.drop = ''; filter.q = '';
+      const sel = 'border:1px solid #d1d5db; border-radius:6px; padding:5px 8px; font-size:12px; background:#fff; color:#111827;';
+      let dropHtml = '';
+      if (cfg.dropdown) {
+        const cnt = new Map();
+        results.forEach(r => {
+          const v = cfg.dropdown.get(r);
+          (Array.isArray(v) ? v : [v]).forEach(x => { if (x !== undefined && x !== null && x !== '') cnt.set(x, (cnt.get(x) || 0) + 1); });
+        });
+        dropHtml = `<select id="u-fdrop" style="${sel} max-width:240px;"><option value="">${esc(cfg.dropdown.label)}: All</option>` +
+          Array.from(cnt.entries()).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join('') + '</select>';
+      }
+      const box = $('u-filters');
+      box.style.display = 'block';
+      box.innerHTML = `<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span style="font-weight:700; color:#374151;">Filters:</span>
+        ${chips.map(c => `<button data-chip="${esc(c.label)}" style="background:${c.bg}; color:${c.fg}; border:none; border-radius:16px; padding:5px 12px; font-weight:600; font-size:12px; cursor:pointer;">${esc(c.label)} <span style="opacity:.75;">(${results.filter(c.test).length})</span></button>`).join('')}
+        ${dropHtml}
+        <input id="u-fq" placeholder="Search..." style="${sel} width:150px;">
+        <button id="u-freset" style="background:#e5e7eb; color:#374151; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer;">Reset</button>
+        <span id="u-fcount" style="margin-left:auto; color:#6b7280; font-size:12px;"></span>
+      </div>`;
+      panel.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => {
+        const k = b.dataset.chip;
+        filter.chips.has(k) ? filter.chips.delete(k) : filter.chips.add(k);
+        refresh();
+      });
+      if ($('u-fdrop')) $('u-fdrop').onchange = e => { filter.drop = e.target.value; refresh(); };
+      $('u-fq').oninput = e => { filter.q = e.target.value; refresh(); };
+      $('u-freset').onclick = () => {
+        filter.chips = new Set(); filter.drop = ''; filter.q = '';
+        if ($('u-fdrop')) $('u-fdrop').value = '';
+        $('u-fq').value = '';
+        refresh();
+      };
+    }
+
+    // ---------- exports ----------
+    const flat = r => cfg.columns.map(c => c.get(r));
+    const HEAD = () => ['No.'].concat(cfg.columns.map(c => c.label));
+
+    function copyTable() {
+      const rows = getView();
+      const text = HEAD().join('\t') + '\n' + rows.map((r, i) => [i + 1].concat(flat(r)).join('\t')).join('\n');
+      navigator.clipboard.writeText(text).then(() => { $('u-msg').style.color = '#15803d'; $('u-msg').textContent = 'Table copy ho gaya.'; });
+    }
+
+    function download(name, blob) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    const stamp = () => reportTime.replace(/[: ]/g, '-');
+
+    function exportCsv() {
+      const rows = getView();
+      let csv = '\uFEFF' + HEAD().map(h => '"' + h + '"').join(',') + '\n';
+      rows.forEach((r, i) => { csv += [i + 1].concat(flat(r)).map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',') + '\n'; });
+      download(cfg.fileName + '_' + stamp() + '.csv', new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    }
+
+    function exportExcel() {
+      const rows = getView();
+      const cols = cfg.columns;
+      const head = HEAD();
+      const widths = [34].concat(cols.map(c => c.width || 110));
+      const nc = head.length;
+      const border = '<Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/></Borders>';
+      const styles = new Map();
+      const sid = (bg, fg, align, bold) => {
+        const k = [bg, fg, align, bold].join('|');
+        if (!styles.has(k)) styles.set(k, 's' + styles.size);
+        return styles.get(k);
+      };
+      const cell = (v, st, num) => `<Cell ss:StyleID="${st}"><Data ss:Type="${num ? 'Number' : 'String'}">${esc(v)}</Data></Cell>`;
+
+      let body = '';
+      body += `<Row ss:Height="30"><Cell ss:MergeAcross="${nc - 1}" ss:StyleID="title"><Data ss:Type="String">  ${esc(cfg.title)}</Data></Cell></Row>`;
+      body += `<Row ss:Height="20"><Cell ss:MergeAcross="${nc - 1}" ss:StyleID="sub"><Data ss:Type="String">  Last Updated: ${esc(reportTime)}   |   Total Rows: ${rows.length}${esc(filterNote())}</Data></Cell></Row>`;
+      body += '<Row ss:Height="8"/>';
+      const items = cfg.cards(rows);
+      body += '<Row ss:Height="18"><Cell ss:Index="2" ss:StyleID="sumL"><Data ss:Type="String">SUMMARY</Data></Cell>';
+      items.forEach(([l]) => { body += `<Cell ss:StyleID="sumL"><Data ss:Type="String">${esc(l)}</Data></Cell>`; });
+      body += '</Row><Row ss:Height="26"><Cell ss:Index="2" ss:StyleID="sumL"><Data ss:Type="String">Total</Data></Cell>';
+      items.forEach(([, v]) => { body += `<Cell ss:StyleID="sumV"><Data ss:Type="Number">${esc(v)}</Data></Cell>`; });
+      body += '</Row><Row ss:Height="10"/>';
+      body += '<Row ss:Height="30">' + head.map(h => `<Cell ss:StyleID="hdr"><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('') + '</Row>';
+
+      rows.forEach((r, i) => {
+        const alt = i % 2 === 1;
+        const tint = cfg.rowTint ? cfg.rowTint(r) : null;
+        const baseBg = tint || (alt ? '#F9FAFB' : '');
+        body += '<Row ss:Height="22">' + cell(i + 1, sid(baseBg, '#6B7280', 'Center', 0), true);
+        cols.forEach(c => {
+          const v = c.get(r);
+          const col = c.color ? c.color(r) : null;
+          const num = c.num && typeof v === 'number';
+          body += cell(v, sid(col ? col[0] : baseBg, col ? col[1] : '#111827', c.align === 'c' ? 'Center' : 'Left', col ? 1 : 0), num);
+        });
+        body += '</Row>';
+      });
+
+      let xml = '<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles>';
+      const F = (sz, bold, color) => `<Font ss:FontName="Calibri" ss:Size="${sz}"${bold ? ' ss:Bold="1"' : ''} ss:Color="${color}"/>`;
+      xml += `<Style ss:ID="title">${F(18, 1, '#FFFFFF')}<Interior ss:Color="${cfg.c1}" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>`;
+      xml += `<Style ss:ID="sub">${F(10, 0, '#E0E7FF')}<Interior ss:Color="${cfg.c1}" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>`;
+      xml += `<Style ss:ID="sumL">${F(10, 1, '#374151')}<Interior ss:Color="#F3F4F6" ss:Pattern="Solid"/>${border}<Alignment ss:Horizontal="Center"/></Style>`;
+      xml += `<Style ss:ID="sumV">${F(14, 1, '#111827')}${border}<Alignment ss:Horizontal="Center"/></Style>`;
+      xml += `<Style ss:ID="hdr">${F(11, 1, '#FFFFFF')}<Interior ss:Color="${cfg.c2}" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>${border}</Style>`;
+      styles.forEach((id, k) => {
+        const [bg, fg, align, bold] = k.split('|');
+        xml += `<Style ss:ID="${id}">${F(11, bold === '1', fg)}${bg ? `<Interior ss:Color="${bg}" ss:Pattern="Solid"/>` : ''}${border}<Alignment ss:Horizontal="${align}" ss:Vertical="Center" ss:WrapText="1"/></Style>`;
+      });
+      xml += `</Styles><Worksheet ss:Name="${esc((cfg.sheet || 'Report').slice(0, 31))}"><Table>`;
+      widths.forEach(w => { xml += `<Column ss:Width="${w}"/>`; });
+      xml += body + '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>7</SplitHorizontal><TopRowBottomPane>7</TopRowBottomPane></WorksheetOptions></Worksheet></Workbook>';
+      download(cfg.fileName + '_' + stamp() + '.xls', new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+    }
+
+    $('u-excel').onclick = exportExcel;
+    $('u-copy').onclick = copyTable;
+    $('u-csv').onclick = exportCsv;
+
+    // ---------- public API ----------
+    const api = {
+      getInput: () => $('u-input').value,
+      onStart: fn => { $('u-start').onclick = () => Promise.resolve().then(fn).catch(e => { api.setMsg('ERROR: ' + ((e && e.message) || e)); api.busy(false); }); },
+      onClose: fn => closeHandlers.push(fn),
+      log: (msg, isErr) => {
+        const d = document.createElement('div');
+        d.style.color = isErr ? '#fca5a5' : '#9ca3af';
+        d.textContent = '> ' + msg;
+        $('u-log').appendChild(d);
+        $('u-log').scrollTop = $('u-log').scrollHeight;
+      },
+      setToken: (state, msg) => {
+        const m = { ok: ['#dcfce7', '#166534'], warn: ['#fef3c7', '#92400e'], bad: ['#fee2e2', '#991b1b'] }[state] || ['#f3f4f6', '#6b7280'];
+        const t = $('u-token');
+        if (!t) return;
+        t.style.background = m[0]; t.style.color = m[1]; t.textContent = msg;
+        panel.style.borderColor = state === 'bad' ? '#f87171' : '#e5e7eb';
+      },
+      setMsg: (text, color) => { $('u-msg').style.color = color || '#b91c1c'; $('u-msg').textContent = text || ''; },
+      busy: b => {
+        const s = $('u-start');
+        if (!s) return;
+        s.disabled = b; s.style.opacity = b ? '.6' : '1';
+        s.textContent = b ? 'Processing...' : (cfg.startLabel || '▶ Generate Report');
+        if (b) {
+          ['u-excel', 'u-copy', 'u-csv'].forEach(id => { $(id).disabled = true; $(id).style.opacity = '.4'; });
+          $('u-cards').style.display = 'none'; $('u-filters').style.display = 'none'; $('u-tablewrap').style.display = 'none';
+          $('u-progress').style.display = 'block';
+          $('u-bar').style.width = '0%'; $('u-pct').textContent = '0%'; $('u-status').textContent = 'Starting...';
+        }
+      },
+      progress: (done, total, text, current) => {
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        $('u-bar').style.width = pct + '%';
+        $('u-pct').textContent = pct + '%';
+        $('u-status').textContent = text;
+        $('u-current').textContent = current || '';
+      },
+      show: res => {
+        results = res;
+        reportTime = nowStr();
+        $('u-updated').textContent = 'Last updated: ' + reportTime;
+        $('u-current').textContent = '';
+        ['u-excel', 'u-copy', 'u-csv'].forEach(id => { $(id).disabled = false; $(id).style.opacity = '1'; });
+        renderFilters();
+        refresh();
+      }
+    };
+    return api;
+  }
+
+  const C = {
+    green: ['#dcfce7', '#166534'], red: ['#fee2e2', '#991b1b'], amber: ['#fef3c7', '#92400e'],
+    blue: ['#dbeafe', '#1e40af'], purple: ['#ede9fe', '#5b21b6'], gray: ['#f3f4f6', '#374151']
+  };
+
     if (!window.__NATIVE_FETCH__) window.__NATIVE_FETCH__ = window.fetch.bind(window);
     const NATIVE_FETCH = window.__NATIVE_FETCH__;
     const TRACE_URL = 'https://gw.jtjms-sa.com/operatingplatform/read/waybill/trace';
@@ -14,7 +348,6 @@
     const LS_BILLS = 'JT_LAST_STATUS_SAVED_WAYBILLS';
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-    // ---- 1. Live token sniffer ----
     window.__JT_TOK__ = window.__JT_TOK__ || { value: null, at: 0, listeners: [] };
 
     function setLiveToken(v) {
@@ -145,92 +478,57 @@
         return t;
     }
 
-    // ---- 4. UI ----
-    // Purana panel (agar khula ho) hata do
-    ['jt-last-status-v1-panel'].forEach(id => { const o = document.getElementById(id); if (o) o.remove(); });
+  const statusCat = s => {
+    const t = String(s || '');
+    if (/^ERROR|No Trace/i.test(t)) return 'err';
+    if (/signed|delivered/i.test(t)) return 'ok';
+    if (/return|reject|abnormal|intercept/i.test(t)) return 'hot';
+    return 'norm';
+  };
+  const numDays = r => (typeof r.daysSince === 'number' ? r.daysSince : -1);
+  const ui = JTUI({
+    id: 'jt-last-status-v2-panel', title: 'Last Status Report', subtitle: 'Har waybill ka aakhri status · location · scan time',
+    c1: '#78350f', c2: '#d97706', storeKey: 'JT_LAST_STATUS_SAVED_WAYBILLS', startLabel: '▶ Generate Report',
+    fileName: 'JT_Last_Status_Report', sheet: 'Last Status', inputLabel: 'Waybills',
+    search: r => r.waybill,
+    chips: [
+      { label: 'Delivered', bg: '#dcfce7', fg: '#166534', test: r => statusCat(r.status) === 'ok' },
+      { label: 'Returned / Abnormal', bg: '#fee2e2', fg: '#991b1b', test: r => statusCat(r.status) === 'hot' },
+      { label: 'Stale 3+ days', bg: '#fef3c7', fg: '#92400e', test: r => numDays(r) >= 3 },
+      { label: 'No Trace / Error', bg: '#f3f4f6', fg: '#374151', test: r => statusCat(r.status) === 'err' }
+    ],
+    dropdown: { label: 'Last status', get: r => r.status },
+    columns: [
+      { label: 'Waybill', get: r => r.waybill, width: 120, mono: true },
+      { label: 'Last Status', get: r => r.status, width: 170, pill: true, color: r => ({ ok: C.green, hot: C.red, err: C.amber, norm: C.blue })[statusCat(r.status)] },
+      { label: 'Last Location', get: r => r.location, width: 170 },
+      { label: 'Last Scan Time', get: r => r.timestamp, width: 130, muted: true },
+      { label: 'Days Since Last Scan', get: r => r.daysSince, width: 80, align: 'c', num: true, color: r => numDays(r) >= 7 ? C.red : numDays(r) >= 3 ? C.amber : null },
+      { label: 'Total Scans', get: r => r.scans, width: 70, align: 'c', num: true }
+    ],
+    cards: rows => [
+      ['Waybills', rows.length, '#78350f', '#fffbeb'],
+      ['Delivered', rows.filter(r => statusCat(r.status) === 'ok').length, '#166534', '#dcfce7'],
+      ['Returned / Abnormal', rows.filter(r => statusCat(r.status) === 'hot').length, '#991b1b', '#fee2e2'],
+      ['Stale 3+ days', rows.filter(r => numDays(r) >= 3).length, '#92400e', '#fef3c7'],
+      ['No Trace / Error', rows.filter(r => statusCat(r.status) === 'err').length, '#374151', '#f3f4f6']
+    ]
+  });
 
-    const panel = document.createElement('div');
-    panel.id = 'jt-last-status-v1-panel';
-    panel.style.cssText = `
-        position: fixed; top: 20px; left: 20px; z-index: 999998;
-        width: 460px; background: #1e1e2e; color: #cdd6f4;
-        border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        padding: 20px; border: 1px solid #45475a; font-size: 13px;
-    `;
-    panel.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h3 style="margin:0; color:#f9e2af; font-size:16px;">📦 J&T Last Status Tracker (v1)</h3>
-            <button id="jt-close-btn" style="background:none; border:none; color:#f38ba8; font-size:18px; cursor:pointer;">✖</button>
-        </div>
-        <div id="jt-token-line" style="margin-bottom:10px; padding:6px 8px; border-radius:6px; background:#181825; font-size:12px; color:#a6adc8;">🔑 Token: checking...</div>
-        <textarea id="jt-input-bill" placeholder="Paste Waybill Tracking Numbers here (har line mein ek)"
-            style="width:100%; height:110px; background:#181825; color:#a6adc8; border:1px solid #45475a; border-radius:6px; padding:8px; box-sizing:border-box; font-family:monospace; resize:vertical;"></textarea>
-
-        <div style="margin-top:12px; display:flex; gap:8px;">
-            <button id="jt-start-btn" style="flex:2; background:#f9e2af; color:#11111b; font-weight:bold; border:none; padding:10px; border-radius:6px; cursor:pointer;">▶ GET LAST STATUS</button>
-            <button id="jt-copy-btn" style="flex:1; background:#89b4fa; color:#11111b; font-weight:bold; border:none; padding:10px; border-radius:6px; cursor:pointer; display:none;">📋 COPY</button>
-            <button id="jt-csv-btn" style="flex:1; background:#fab387; color:#11111b; font-weight:bold; border:none; padding:10px; border-radius:6px; cursor:pointer; display:none;">💾 CSV</button>
-        </div>
-
-        <div id="jt-progress-container" style="margin-top:12px; display:none;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-weight:bold; color:#b4befe;">
-                <span id="jt-status-text">Processing...</span>
-                <span id="jt-percent-text">0%</span>
-            </div>
-            <div style="width:100%; background:#313244; height:8px; border-radius:4px; overflow:hidden;">
-                <div id="jt-progress-bar" style="width:0%; background:#a6e3a1; height:100%; transition:width 0.2s;"></div>
-            </div>
-        </div>
-
-        <div id="jt-summary" style="margin-top:10px; display:none; background:#181825; border-radius:6px; padding:8px; font-size:12px; max-height:140px; overflow-y:auto; user-select:text;"></div>
-
-        <div id="jt-console-log" style="margin-top:10px; max-height:150px; user-select:text; overflow-y:auto; background:#11111b; padding:8px; border-radius:6px; font-family:monospace; font-size:11px; color:#a6adc8;">
-            Ready. Waybills paste karke GET LAST STATUS dabayein.
-        </div>
-    `;
-    document.body.appendChild(panel);
-    const $ = id => panel.querySelector('#' + id);
-
-    try {
-        const inputEl = $('jt-input-bill');
-        const saved = localStorage.getItem(LS_BILLS);
-        if (saved) inputEl.value = saved;
-        inputEl.addEventListener('input', () => localStorage.setItem(LS_BILLS, inputEl.value));
-    } catch (e) {}
-
-    let cancelled = false;
-    const baseTitle = document.title.replace(/^⚠️ TOKEN NEEDED — /, '');
-    $('jt-close-btn').onclick = () => { cancelled = true; document.title = baseTitle; panel.remove(); };
-
-    const logBox = $('jt-console-log');
-    function log(msg, isError = false) {
-        const div = document.createElement('div');
-        div.style.color = isError ? '#f38ba8' : '#a6adc8';
-        div.textContent = `> ${msg}`;
-        logBox.appendChild(div);
-        logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    const tokenLine = $('jt-token-line');
-    function setTokenUI(state, msg) {
-        const colors = { ok: '#a6e3a1', warn: '#f9e2af', bad: '#f38ba8' };
-        tokenLine.style.color = colors[state] || '#a6adc8';
-        tokenLine.textContent = msg;
-        panel.style.borderColor = state === 'bad' ? '#f38ba8' : '#45475a';
-        document.title = state === 'bad' ? '⚠️ TOKEN NEEDED — ' + baseTitle : baseTitle;
-    }
-    const clock = () => new Date().toLocaleTimeString();
-
-    window.__JT_TOK__.listeners.push(() => {
-        if ($('jt-token-line')) setTokenUI('ok', `🟢 Live token updated ${clock()}`);
-    });
-
-    (function initTokenUI() {
-        if (window.__JT_TOK__.value) setTokenUI('ok', `🟢 Live token ready (${clock()})`);
-        else if (savedLiveToken()) setTokenUI('warn', '🟡 Stored token mil gaya (page activity par live token pakad liya jayega)');
-        else setTokenUI('warn', '🟡 Abhi token nahi mila — page par koi bhi Inquire/Search karein');
-    })();
+  // ---- glue: UI <-> token engine ----
+  let cancelled = false;
+  const baseTitle = document.title.replace(/^⚠️ TOKEN NEEDED — /, '');
+  ui.onClose(() => { cancelled = true; document.title = baseTitle; });
+  const log = (msg, isErr) => ui.log(msg, isErr);
+  const clock = () => new Date().toLocaleTimeString();
+  function setTokenUI(state, msg) {
+    ui.setToken(state, msg);
+    document.title = state === 'bad' ? '⚠️ TOKEN NEEDED — ' + baseTitle : baseTitle;
+  }
+  window.__JT_TOK__.listeners.push(() => setTokenUI('ok', 'Live token updated ' + clock()));
+  if (window.__JT_TOK__.value) setTokenUI('ok', 'Live token ready (' + clock() + ')');
+  else if (savedLiveToken()) setTokenUI('warn', 'Stored token mil gaya (page activity par live token pakad liya jayega)');
+  else setTokenUI('warn', 'Abhi token nahi mila — page par koi bhi Inquire/Search karein');
 
     // ---- 5. Auth helpers + auto token recovery ----
     let PROBE_BILL = null;
@@ -422,152 +720,90 @@
         }
     }
 
-    // ---- 7. Main run ----
-    let finalResults = [];
+  // ============================================================
+  // MAIN RUN
+  // ============================================================
+  let finalResults = [];
 
-    $('jt-start-btn').onclick = () => runTracker().catch(e => {
-        log('ERROR: ' + ((e && e.message) || e), true);
-        try { $('jt-start-btn').disabled = false; } catch (x) {}
-    });
+  ui.onStart(async function () {
+    const bills = Array.from(new Set(ui.getInput().split(/[\n,\s]+/).map(s => s.trim()).filter(Boolean)));
+    if (!bills.length) { ui.setMsg('Kam az kam ek waybill paste karein.'); return; }
+    PROBE_BILL = bills[0];
+    ui.setMsg('');
+    log('START: ' + bills.length + ' waybills');
 
-    function showSummary() {
-        const counts = new Map();
-        finalResults.forEach(r => counts.set(r.status, (counts.get(r.status) || 0) + 1));
-        const rows = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
-        const box = $('jt-summary');
-        box.style.display = 'block';
-        box.innerHTML = '<div style="font-weight:bold; color:#f9e2af; margin-bottom:4px;">📊 Last Status Summary (' + finalResults.length + ' waybills)</div>' +
-            rows.map(([s, n]) => {
-                const hot = /return|reject|abnormal|intercept/i.test(s);
-                return '<div style="display:flex; justify-content:space-between; padding:2px 0; color:' + (hot ? '#f38ba8' : '#cdd6f4') + ';"><span>' +
-                    String(s).replace(/</g, '&lt;') + '</span><b>' + n + '</b></div>';
-            }).join('');
+    if (!window.__JT_TOK__.value) {
+      const c = await autoFindToken(PROBE_BILL, null);
+      if (!c) log('Token abhi nahi mila — kaam shuru kar raha hoon, token milte hi chal parega.', true);
     }
 
-    async function runTracker() {
-        const rawText = $('jt-input-bill').value;
-        const bills = Array.from(new Set(rawText.split('\n').map(s => s.trim()).filter(Boolean)));
-        if (bills.length === 0) { alert('Please paste at least one Waybill Tracking Number!'); return; }
+    ui.busy(true);
+    const BATCH_SIZE = 25;
+    const CONCURRENCY = 6;
+    const chunks = [];
+    for (let i = 0; i < bills.length; i += BATCH_SIZE) chunks.push(bills.slice(i, i + BATCH_SIZE));
+    log(`Downloading ${bills.length} waybills (${chunks.length} batches)...`);
 
-        PROBE_BILL = bills[0];
-        log('START: ' + bills.length + ' waybills');
+    const resultMap = new Map();
+    const queue = chunks.slice();
+    let completed = 0, doneBills = 0;
+    const t0 = Date.now();
 
-        if (!window.__JT_TOK__.value) {
-            const c = await autoFindToken(PROBE_BILL, null);
-            if (!c) log('Token abhi nahi mila — kaam shuru kar raha hoon, token milte hi chal parega.', true);
-        }
-
-        finalResults = [];
-        const startBtn = $('jt-start-btn');
-        startBtn.disabled = true;
-        $('jt-copy-btn').style.display = 'none';
-        $('jt-csv-btn').style.display = 'none';
-        $('jt-summary').style.display = 'none';
-
-        const progContainer = $('jt-progress-container');
-        const progBar = $('jt-progress-bar');
-        const statusText = $('jt-status-text');
-        const percentText = $('jt-percent-text');
-        progContainer.style.display = 'block';
-        progBar.style.width = '0%';
-        progBar.style.background = '#a6e3a1';
-
-        const BATCH_SIZE = 100;
-        const CONCURRENCY = 6;
-        const chunks = [];
-        for (let i = 0; i < bills.length; i += BATCH_SIZE) chunks.push(bills.slice(i, i + BATCH_SIZE));
-        log(`Downloading ${bills.length} waybills (${chunks.length} batches)...`);
-
-        const resultMap = new Map();
-        const queue = chunks.slice();
-        let completed = 0;
-
-        async function worker() {
-            while (queue.length && !cancelled) {
-                const chunk = queue.shift();
-                try {
-                    let raw = await fetchBatchTrace(chunk, traceMode);
-                    let parsed = parseTraceRows(raw, chunk);
-                    if (parsed.size === 0) {
-                        const other = traceMode === 'A' ? 'B' : 'A';
-                        const raw2 = await fetchBatchTrace(chunk, other);
-                        const parsed2 = parseTraceRows(raw2, chunk);
-                        if (parsed2.size > 0) {
-                            traceMode = other;
-                            parsed = parsed2;
-                            log('Request format ' + other + ' kaam kar gaya, ab wahi use hoga.');
-                        } else if (!diagLogged) {
-                            diagLogged = true;
-                            log('Trace khali aaya. Hamara jawab: ' + JSON.stringify(raw).slice(0, 300), true);
-                            const pt = window.__JT_PAGE_TRACE__;
-                            log(pt ? 'Page ki apni request: ' + pt.url + ' | body: ' + pt.body : 'Page par ek tracking Inquire karein, phir dobara START dabayein.', true);
-                        }
-                    }
-                    chunk.forEach(b => resultMap.set(b, buildRow(b, parsed.get(b))));
-                } catch (err) {
-                    log(`Batch error: ${err.message}`, true);
-                    chunk.forEach(b => resultMap.set(b, { waybill: b, status: `ERROR: ${err.message}`, location: 'N/A', timestamp: 'N/A', daysSince: 'N/A', scans: 0 }));
-                } finally {
-                    completed++;
-                    const pct = Math.round((completed / chunks.length) * 100);
-                    progBar.style.width = `${pct}%`;
-                    percentText.textContent = `${pct}%`;
-                    statusText.textContent = `Processed ${completed}/${chunks.length} Batches`;
-                }
+    async function worker() {
+      while (queue.length && !cancelled) {
+        const chunk = queue.shift();
+        try {
+          let raw = await fetchBatchTrace(chunk, traceMode);
+          let parsed = parseTraceRows(raw, chunk);
+          if (parsed.size === 0) {
+            const other = traceMode === 'A' ? 'B' : 'A';
+            const raw2 = await fetchBatchTrace(chunk, other);
+            const parsed2 = parseTraceRows(raw2, chunk);
+            if (parsed2.size > 0) {
+              traceMode = other;
+              parsed = parsed2;
+              log('Request format ' + other + ' kaam kar gaya, ab wahi use hoga.');
+            } else if (!diagLogged) {
+              diagLogged = true;
+              log('Trace khali aaya. Hamara jawab: ' + JSON.stringify(raw).slice(0, 300), true);
+              const pt = window.__JT_PAGE_TRACE__;
+              log(pt ? 'Page ki apni request: ' + pt.url + ' | body: ' + pt.body : 'Page par ek tracking Inquire karein, phir dobara START dabayein.', true);
             }
+          }
+          chunk.forEach(b => resultMap.set(b, buildRow(b, parsed.get(b))));
+        } catch (err) {
+          log('Batch error: ' + err.message, true);
+          chunk.forEach(b => resultMap.set(b, (b, m) => ({ waybill: b, status: 'ERROR: ' + m, location: 'N/A', timestamp: 'N/A', daysSince: 'N/A', scans: 0 })(b, err.message)));
+        } finally {
+          completed++;
+          doneBills += chunk.length;
+          const el = (Date.now() - t0) / 1000;
+          const eta = Math.max(0, Math.round((el / completed) * (chunks.length - completed)));
+          ui.progress(completed, chunks.length, `Processed ${Math.min(doneBills, bills.length)} / ${bills.length} waybills  ·  ~${eta}s remaining`, 'Batch ' + completed + ' / ' + chunks.length);
         }
-
-        const workers = [];
-        for (let i = 0; i < Math.min(CONCURRENCY, chunks.length); i++) workers.push(worker());
-        await Promise.all(workers);
-
-        startBtn.disabled = false;
-        if (cancelled) return;
-
-        finalResults = bills.map(b => resultMap.get(b)).filter(Boolean);
-        const errCount = finalResults.filter(r => String(r.status).startsWith('ERROR')).length;
-        if (errCount) {
-            progBar.style.background = '#f9e2af';
-            log(`⚠️ ${errCount} waybills mein error aaya. GET LAST STATUS dobara dabayein.`, true);
-        } else {
-            log(`🎉 ${finalResults.length} waybills ka last status mil gaya!`);
-        }
-        showSummary();
-        $('jt-copy-btn').style.display = 'block';
-        $('jt-csv-btn').style.display = 'block';
+      }
     }
 
-    const HEAD = ['Waybill', 'Last Status', 'Last Location', 'Last Scan Time', 'Days Since Last Scan', 'Total Scans'];
-    const rowArr = r => [r.waybill, r.status, r.location, r.timestamp, r.daysSince, r.scans];
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, chunks.length) }, worker));
+    ui.busy(false);
+    if (cancelled) return;
 
-    $('jt-copy-btn').onclick = () => {
-        const text = HEAD.join('\t') + '\n' + finalResults.map(r => rowArr(r).join('\t')).join('\n');
-        navigator.clipboard.writeText(text).then(() => alert('✅ Table Copied to Clipboard!'));
-    };
+    finalResults = bills.map(b => resultMap.get(b)).filter(Boolean);
+    const errCount = finalResults.filter(r => String(r.status).startsWith('ERROR')).length;
+    ui.progress(1, 1, `Completed ${finalResults.length} waybills in ${((Date.now() - t0) / 1000).toFixed(1)}s`, '');
+    if (errCount) ui.setMsg(`${errCount} waybills mein error aaya. Dobara Generate dabayein.`);
+    log(`Done: ${finalResults.length} waybills (${errCount} errors)`);
+    ui.show(finalResults);
+  });
 
-    $('jt-csv-btn').onclick = () => {
-        let csv = '\uFEFF' + HEAD.join(',') + '\n';
-        finalResults.forEach(r => {
-            csv += rowArr(r).map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',') + '\n';
-        });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'JT_Last_Status_Report_' + new Date().toISOString().slice(0, 10) + '.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    };
-
-    // ---- Panel khulte hi token dhoond lo ----
-    (async () => {
-        const dummy = 'JTE000000000000';
-        if (!PROBE_BILL) PROBE_BILL = dummy;
-        const c = await autoFindToken(PROBE_BILL, null, true);
-        if (PROBE_BILL === dummy) PROBE_BILL = null;
-        if (c) setTokenUI('ok', '🟢 Token khud mil gaya (' + c.src + ') ' + clock());
-        else if (!window.__JT_TOK__.value) setTokenUI('warn', '🟡 Token abhi nahi mila — START dabayein, script khud dhoondhti rahegi');
-    })();
+  // Panel khulte hi token dhoond lo
+  (async () => {
+    const dummy = 'JTE000000000000';
+    if (!PROBE_BILL) PROBE_BILL = dummy;
+    const c = await autoFindToken(PROBE_BILL, null, true);
+    if (PROBE_BILL === dummy) PROBE_BILL = null;
+    if (c) setTokenUI('ok', 'Token ready (' + c.src + ') ' + clock());
+    else if (!window.__JT_TOK__.value) setTokenUI('warn', 'Token abhi nahi mila — Generate dabayein, script khud dhoondhti rahegi');
+  })();
 
 })();
