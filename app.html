@@ -249,8 +249,7 @@ html.locked .wrap,html.locked #wl{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
 <form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
-<div class="ch"><input id="g2" type="password" placeholder="Current PIN"><input id="g3" type="password" placeholder="New PIN (min 4)"><input id="g4" type="password" placeholder="Repeat new PIN"></div>
-<button class="pb" id="gbtn" type="submit">Unlock</button></form><div class="er" id="ger"></div><button class="lk" id="glk" type="button">Change PIN</button></div></div>
+<button class="pb" id="gbtn" type="submit">Unlock</button></form><div class="er" id="ger"></div></div></div>
 <script>
 (function(){
 function sha(msg){var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],
@@ -267,20 +266,15 @@ function sha(msg){var K=[1116352408,1899447441,3049323471,3921009573,961987163,1
   for(j=0;j<8;j++)h[j]=(h[j]+a[j])|0}
  var o='';for(i=0;i<8;i++)for(j=3;j>=0;j--){var v=(h[i]>>>(8*j))&255;o+=(v<16?'0':'')+v.toString(16)}return o}
 var DEF='0b75d72f13f2a14e908d569eb0b3d72088c14140346b92b00911a4c272fc5129',KEY='jt_pw_hash',R=document.documentElement;
-var H=(pin)=>sha('jt-portal:'+pin),cur=()=>{try{return localStorage.getItem(KEY)||DEF}catch(e){return DEF}};
+var H=(pin)=>sha('jt-portal:'+pin),cur=()=>DEF;try{localStorage.removeItem(KEY)}catch(e){}
 R.classList.add('locked');
 var $=id=>document.getElementById(id),gate=$('gate'),box=$('gb'),er=$('ger'),fails=0,until=0;
 function bad(m){er.textContent=m;box.classList.remove('gshk');void box.offsetWidth;box.classList.add('gshk')}
 function open(){gate.style.transition='opacity .45s ease';gate.style.opacity='0';R.classList.remove('locked');window.dispatchEvent(new Event('jt-unlocked'));setTimeout(()=>gate.remove(),480)}
 function blocked(){var w=Math.ceil((until-Date.now())/1000);if(w>0){bad('Too many tries. Wait '+w+'s');return true}return false}
 function fail(){if(++fails>=3){until=Date.now()+30000;fails=0;bad('Too many tries. Wait 30s')}else bad('Wrong PIN')}
-$('glk').onclick=()=>{gate.classList.toggle('chg');var c=gate.classList.contains('chg');$('glk').textContent=c?'Back':'Change PIN';$('gbtn').textContent=c?'Save new PIN':'Unlock';$('gp').textContent=c?'Enter current PIN, then choose a new one':'Enter your PIN to continue';er.textContent='';setTimeout(()=>$(c?'g2':'g1').focus(),30)};
 $('gf').onsubmit=e=>{e.preventDefault();if(blocked())return;
- if(!gate.classList.contains('chg')){if(H($('g1').value)===cur())open();else{$('g1').value='';fail()}return}
- if(H($('g2').value)!==cur()){$('g2').value='';fail();return}
- var n=$('g3').value;if(n.length<4){bad('New PIN needs at least 4 characters');return}if(n!==$('g4').value){bad('New PINs do not match');return}
- try{localStorage.setItem(KEY,H(n))}catch(x){bad('Could not save on this browser');return}
- ['g2','g3','g4'].forEach(k=>$(k).value='');$('glk').click();er.style.color='#9ff0cf';er.textContent='PIN changed on this device';setTimeout(()=>{er.style.color='';},3000)};
+ if(H($('g1').value)===DEF)open();else{$('g1').value='';fail()}};
 setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
 })();
 </script>
@@ -293,7 +287,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.6</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.7</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -416,7 +410,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.6'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.7'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
