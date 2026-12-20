@@ -233,8 +233,58 @@ html.lite .hd.g,html.lite .pn.g,html.lite .cat:not(.on){background:none!importan
 .it .v{font-size:11.5px}
 .it .go,.it:hover .go{width:32px;height:32px}.it .go:after{font-size:16px}
 .hero{margin-bottom:clamp(10px,2vh,22px)}
+/* ===== PIN gate ===== */
+#gate{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;background:#14050a;overflow:hidden}
+#gate:before{content:"";position:absolute;inset:-8%;background:radial-gradient(circle 560px at 12% 16%,#ff1a3c,transparent 70%),radial-gradient(circle 520px at 90% 34%,#ff7a1a,transparent 70%),radial-gradient(circle 600px at 48% 102%,#7a1fff,transparent 70%)}
+#gate .gb{position:relative;width:min(380px,92vw);padding:30px 28px 24px;border-radius:26px;text-align:center;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);box-shadow:0 30px 80px rgba(14,2,6,.5),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:aup .6s both}
+#gate img{width:54px;height:54px;border-radius:15px;box-shadow:0 10px 26px rgba(228,0,27,.5)}
+#gate h2{margin:14px 0 4px;font-size:21px;font-weight:600;letter-spacing:-.02em;color:#fff}#gate p{margin:0 0 18px;color:rgba(255,255,255,.65);font-size:13px}
+#gate input{width:100%;padding:13px 16px;margin-bottom:10px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);color:#fff;font:15px var(--font);text-align:center;letter-spacing:.2em;outline:0;transition:border-color .2s,box-shadow .2s}
+#gate input:focus{border-color:#ff8a9a;box-shadow:0 0 0 3px rgba(255,59,85,.25)}#gate input::placeholder{letter-spacing:0;color:rgba(255,255,255,.4)}
+#gate button.pb{width:100%;padding:13px;border-radius:14px;background:#ff3b55;color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 12px 26px rgba(228,0,27,.4);transition:transform .2s,background .2s}#gate button.pb:hover{background:#ff5a6e;transform:translateY(-1px)}#gate button.pb:active{transform:scale(.98)}
+#gate .lk{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.6);cursor:pointer;background:none}#gate .lk:hover{color:#fff}
+#gate .er{min-height:18px;margin-top:10px;font-size:12.5px;color:#ffb4c0}#gate .ch{display:none}#gate.chg .ch{display:block}#gate.chg .un{display:none}
+#gate .gb.sh{animation:gsh .4s}@keyframes gsh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+html.locked .wrap,html.locked #wl{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
+<form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
+<div class="ch"><input id="g2" type="password" placeholder="Current PIN"><input id="g3" type="password" placeholder="New PIN (min 4)"><input id="g4" type="password" placeholder="Repeat new PIN"></div>
+<button class="pb" id="gbtn" type="submit">Unlock</button></form><div class="er" id="ger"></div><button class="lk" id="glk" type="button">Change PIN</button></div></div>
+<script>
+(function(){
+function sha(msg){var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],
+ h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+ function R(n,x){return x>>>n|x<<32-n}
+ var b=unescape(encodeURIComponent(msg)),l=b.length,w=[],i,j;
+ for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-8*(i%4));
+ w[l>>2]|=128<<(24-8*(l%4));
+ var n=(((l+8)>>6)+1)*16;for(i=w.length;i<n;i++)w[i]=0;w[n-1]=l*8;
+ for(i=0;i<n;i+=16){var W=w.slice(i,i+16),a=h.slice();
+  for(j=0;j<64;j++){if(j>=16){var x=W[j-15],y=W[j-2];W[j]=(W[j-16]+(R(7,x)^R(18,x)^(x>>>3))+W[j-7]+(R(17,y)^R(19,y)^(y>>>10)))|0}
+   var t1=(a[7]+(R(6,a[4])^R(11,a[4])^R(25,a[4]))+((a[4]&a[5])^(~a[4]&a[6]))+K[j]+W[j])|0,t2=((R(2,a[0])^R(13,a[0])^R(22,a[0]))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2])))|0;
+   a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]]}
+  for(j=0;j<8;j++)h[j]=(h[j]+a[j])|0}
+ var o='';for(i=0;i<8;i++)for(j=3;j>=0;j--){var v=(h[i]>>>(8*j))&255;o+=(v<16?'0':'')+v.toString(16)}return o}
+var DEF='0b75d72f13f2a14e908d569eb0b3d72088c14140346b92b00911a4c272fc5129',KEY='jt_pw_hash',R=document.documentElement;
+var H=(pin)=>sha('jt-portal:'+pin),cur=()=>{try{return localStorage.getItem(KEY)||DEF}catch(e){return DEF}};
+R.classList.add('locked');
+var $=id=>document.getElementById(id),gate=$('gate'),box=$('gb'),er=$('ger'),fails=0,until=0;
+function bad(m){er.textContent=m;box.classList.remove('sh');void box.offsetWidth;box.classList.add('sh')}
+function open(){gate.style.transition='opacity .45s ease';gate.style.opacity='0';R.classList.remove('locked');window.dispatchEvent(new Event('jt-unlocked'));setTimeout(()=>gate.remove(),480)}
+function blocked(){var w=Math.ceil((until-Date.now())/1000);if(w>0){bad('Too many tries. Wait '+w+'s');return true}return false}
+function fail(){if(++fails>=3){until=Date.now()+30000;fails=0;bad('Too many tries. Wait 30s')}else bad('Wrong PIN')}
+$('glk').onclick=()=>{gate.classList.toggle('chg');var c=gate.classList.contains('chg');$('glk').textContent=c?'Back':'Change PIN';$('gbtn').textContent=c?'Save new PIN':'Unlock';$('gp').textContent=c?'Enter current PIN, then choose a new one':'Enter your PIN to continue';er.textContent='';setTimeout(()=>$(c?'g2':'g1').focus(),30)};
+$('gf').onsubmit=e=>{e.preventDefault();if(blocked())return;
+ if(!gate.classList.contains('chg')){if(H($('g1').value)===cur())open();else{$('g1').value='';fail()}return}
+ if(H($('g2').value)!==cur()){$('g2').value='';fail();return}
+ var n=$('g3').value;if(n.length<4){bad('New PIN needs at least 4 characters');return}if(n!==$('g4').value){bad('New PINs do not match');return}
+ try{localStorage.setItem(KEY,H(n))}catch(x){bad('Could not save on this browser');return}
+ ['g2','g3','g4'].forEach(k=>$(k).value='');$('glk').click();er.style.color='#9ff0cf';er.textContent='PIN changed on this device';setTimeout(()=>{er.style.color='';},3000)};
+setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
+})();
+</script>
+
 <div id="wl"><div class="bgw"></div><div class="wi"><img class="lg" src="assets/jt-logo.jpg" alt="J&amp;T Express"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
 <div class="drag"></div><div class="bgl"></div>
 <div class="wrap"><div class="shell">
@@ -243,7 +293,7 @@ html.lite .hd.g,html.lite .pn.g,html.lite .cat:not(.on){background:none!importan
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.3</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.4</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -366,7 +416,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.3'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.4'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -387,7 +437,7 @@ $('cmClose').onclick=()=>cm.style.display='none';cm.onclick=e=>{if(e.target===cm
 $('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmMsg').textContent='Bookmark code copied.'}catch(x){$('cmTok').value=BM;$('cmMsg').textContent='Copy the code from the box above.'}};
 $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
 // ---- welcome ----
-(function(){const w=$('wl');if(!w)return;const done=()=>w.classList.add('out');w.onclick=done;setTimeout(done,2800);setTimeout(()=>w.remove(),3600)})();
+(function(){const w=$('wl');if(!w)return;const done=()=>w.classList.add('out');w.onclick=done;const go=()=>{setTimeout(done,2800);setTimeout(()=>w.remove(),3600)};if(document.documentElement.classList.contains('locked'))window.addEventListener('jt-unlocked',go,{once:true});else go()})();
 // ---- palette ----
 let pi=0,pl=[];function pal(open){const p=$('pal');p.style.display=open?'flex':'none';if(open){$('pq').value='';pr();$('pq').focus()}}
 function pr(){const q=$('pq').value.toLowerCase();pl=[{id:'home',name:'Home',t:null},...TOOLS.map(t=>({id:t.id,name:short(t.name),t}))].filter(x=>x.name.toLowerCase().includes(q));pi=Math.min(pi,Math.max(0,pl.length-1));
