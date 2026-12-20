@@ -170,8 +170,8 @@ html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
 .ls .it{animation:aup .55s both}.ls .it:nth-child(1){animation-delay:.3s}.ls .it:nth-child(2){animation-delay:.37s}.ls .it:nth-child(3){animation-delay:.44s}.ls .it:nth-child(4){animation-delay:.51s}.ls .it:nth-child(5){animation-delay:.58s}.ls .it:nth-child(6){animation-delay:.65s}.ls .it:nth-child(n+7){animation-delay:.72s}
 .kv i,.pill i{animation:apu 2.2s infinite}.disc{animation:arg 3.2s ease-in-out infinite}
 @keyframes aup{from{opacity:0;transform:translateY(18px)}}@keyframes adn{from{opacity:0;transform:translateY(-18px)}}@keyframes apu{50%{box-shadow:0 0 0 6px rgba(215,234,106,.2)}}@keyframes arg{50%{box-shadow:0 0 0 12px rgba(215,234,106,.14),0 10px 24px rgba(0,0,0,.4)}}
-.xout{animation:xo .21s ease-in forwards!important;pointer-events:none}@keyframes xo{to{opacity:0;transform:translateX(-26px) scale(.985);filter:blur(3px)}}
-.xin{animation:xi .55s cubic-bezier(.2,.9,.3,1) both!important}@keyframes xi{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(7px)}}
+.xout{animation:xo .21s ease-in forwards!important;pointer-events:none}@keyframes xo{to{opacity:0;transform:translateX(var(--dx,80px));filter:blur(3px)}}
+.xin{animation:xi .5s cubic-bezier(.2,.85,.3,1) both!important}@keyframes xi{from{opacity:0;transform:translateX(calc(var(--dx,80px)*-1));filter:blur(5px)}}
 .it.opening{transform:scale(.97)!important;box-shadow:0 0 0 2px #ffb3c2,0 0 44px rgba(255,26,60,.55)!important;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14))!important}
 html.lite .xout,html.lite .xin{animation:none!important}
 .bgl{background:#1b0d10}
@@ -224,6 +224,15 @@ html.lite .ses.g,html.lite .it{background:linear-gradient(135deg,rgba(255,255,25
 html.lite .hd.g,html.lite .pn.g,html.lite .cat:not(.on){background:none!important}
 .ls{grid-template-columns:repeat(6,minmax(0,1fr))}.kv{gap:14px}.kv b{text-align:right;justify-content:flex-end}
 @media(max-width:1150px){.ls{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== v9.3 smaller minimal capsules ===== */
+.ls{gap:clamp(10px,1.2vw,16px)}
+.it{height:clamp(168px,22vh,218px);padding:16px 15px;border-radius:20px}
+.it .ic{width:42px;height:42px;border-radius:13px}.it .ic svg{width:20px;height:20px}
+.it b{font-size:15px;margin-bottom:5px}
+.it .d{font-size:11.5px;line-height:1.45;-webkit-line-clamp:2}
+.it .v{font-size:11.5px}
+.it .go,.it:hover .go{width:32px;height:32px}.it .go:after{font-size:16px}
+.hero{margin-bottom:clamp(10px,2vh,22px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="wl"><div class="bgw"></div><div class="wi"><img class="lg" src="assets/jt-logo.jpg" alt="J&amp;T Express"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
@@ -234,7 +243,7 @@ html.lite .hd.g,html.lite .pn.g,html.lite .cat:not(.on){background:none!importan
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.2</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.3</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -332,6 +341,7 @@ function renderHome(){const h=$('home');
  $('sesHold').appendChild($('sesCard'));$('catsHold').appendChild($('cats'));
  h.onclick=e=>{const r=e.target.closest('.it');if(r){r.classList.add('opening');go(TOOLS.find(t=>t.id===r.dataset.id))}}}
 function go(t){current=t;nav();head(t);const home=!t;
+ document.documentElement.style.setProperty('--dx',home?'-80px':'80px');
  const swap=()=>{$('home').style.display=home?'block':'none';stage.style.display=home?'none':'block';
   $('scroll').scrollTo(0,0);const to=home?$('home'):stage;if(!document.documentElement.classList.contains('lite')){to.classList.remove('xin');void to.offsetWidth;to.classList.add('xin');setTimeout(()=>to.classList.remove('xin'),600)}
   if(home){renderHome();stage.innerHTML='';return}openTool(t)};
@@ -356,7 +366,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.2'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.3'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
