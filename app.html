@@ -244,7 +244,7 @@ html.lite .hd.g,html.lite .pn.g,html.lite .cat:not(.on){background:none!importan
 #gate button.pb{width:100%;padding:13px;border-radius:14px;background:#ff3b55;color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 12px 26px rgba(228,0,27,.4);transition:transform .2s,background .2s}#gate button.pb:hover{background:#ff5a6e;transform:translateY(-1px)}#gate button.pb:active{transform:scale(.98)}
 #gate .lk{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.6);cursor:pointer;background:none}#gate .lk:hover{color:#fff}
 #gate .er{min-height:18px;margin-top:10px;font-size:12.5px;color:#ffb4c0}#gate .ch{display:none}#gate.chg .ch{display:block}#gate.chg .un{display:none}
-#gate .gb.sh{animation:gsh .4s}@keyframes gsh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#gate .gb,#gate form{display:block;flex-direction:column}#gate .gb>*{max-width:100%}#gate .er,#gate .lk{display:block;width:100%}#gate .gb.sh{animation:gsh .4s}@keyframes gsh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 html.locked .wrap,html.locked #wl{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
@@ -293,7 +293,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.4</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.5</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -416,7 +416,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.4'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.5'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
