@@ -241,6 +241,40 @@ html.lite .bgl{filter:none}html.lite .bub,html.lite .nz{display:none}
 .xin{animation:xi .55s cubic-bezier(.2,.9,.3,1) both!important}@keyframes xi{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(7px)}}
 .it.opening{transform:scale(.97)!important;box-shadow:0 0 0 2px #ffb3c2,0 0 44px rgba(255,26,60,.55)!important;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14))!important}
 html.lite .xout,html.lite .xin{animation:none!important}
+/* ===== v9.0 Editorial layout ===== */
+.bgl{background:#1b0d10}
+.bgl:before{background:radial-gradient(circle 640px at 100% 0,rgba(228,0,27,.62),transparent 70%),radial-gradient(circle 560px at 0 100%,rgba(255,138,61,.3),transparent 70%),radial-gradient(circle 420px at 55% 55%,rgba(228,0,27,.12),transparent 70%);inset:-6%}
+.bub{display:none}
+.wrap{padding:26px 34px}
+.shell{width:min(1320px,100%);max-height:860px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+.hd,.hd.g{grid-column:1;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 2px 6px}
+.hd .sr{border-radius:99px;background:none;border:1px solid rgba(255,255,255,.2);box-shadow:none;padding:10px 18px;flex:0 0 300px}
+.hd .pill{border-radius:99px;background:none;border:1px solid rgba(127,240,189,.4);color:#7ff0bd;box-shadow:none;padding:9px 16px}.hd .pill.bad{border-color:rgba(255,120,140,.5);color:#ffb4c0}
+.hd .ib{border-radius:50%;background:none;box-shadow:none}
+.lf{display:none}
+.pn,.pn.g{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 2px 24px;border-radius:0}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:26px 0 26px}
+.eb{letter-spacing:.3em;color:#ff8a7a;font-size:12px;font-weight:600}
+.hh{font-size:clamp(40px,5.6vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:300;margin:12px 0 14px;color:#fff3ee}.hh b{font-weight:800;color:#ff3b55}
+.hp{max-width:420px;color:#d9bdb6;line-height:1.6;font-size:14.5px;margin:0}
+#sesHold .ses{width:310px;padding:16px 18px;animation:none}.ses h3{font-size:19px}.ses .sh{gap:12px;margin-bottom:8px}.ses .disc{width:46px;height:46px}.ses .kv{padding:6px 0;font-size:12.5px}#upd{margin-top:4px}
+.cats{flex-direction:row;flex:none;gap:30px;border-bottom:1px solid rgba(255,255,255,.14);animation:none}
+.cat,.cat:hover,.cat:active{flex:none;background:none;border:0;border-bottom:2px solid transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:0 0 14px;color:#b89c96;gap:8px;transform:none}
+.cat:hover{color:#fff}
+.cat .ic,.cat small{display:none}.cat b{font-size:15px;font-weight:500}.cat em{font-size:12px;margin-left:4px;opacity:.6}
+.cat.on{background:none;color:#fff;border-bottom-color:#ff3b55;box-shadow:none}.cat.on em{color:#ff8a7a}.cat.on b{font-weight:600}
+.cdsc{color:#b89c96;font-size:13px;margin:12px 0 18px}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.it{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto;align-items:end;height:280px;padding:20px 18px;border-radius:26px;text-align:left;gap:0 10px;position:relative}
+.it .ic{grid-column:1/3;grid-row:1;width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.12);align-self:start}.it .ic svg{width:25px;height:25px}
+.it>div{grid-column:1/3;grid-row:3;margin-bottom:6px}.it b{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:normal;margin-bottom:8px}
+.it .d{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.5;color:#cdb2ab}
+.it .v{grid-column:1;grid-row:4;align-self:center;color:#cdb2ab;font-size:12.5px}
+.it .go,.it:hover .go{grid-column:2;grid-row:4;font-size:0;width:40px;height:40px;padding:0;border-radius:50%;background:#ff3b55;border:0;position:relative;transform:none}
+.it .go:after{content:"\2192";font-size:19px;position:absolute;inset:0;display:grid;place-items:center;color:#fff;transition:transform .3s}.it:hover .go:after{transform:translateX(3px)}
+.it:hover .go{background:#ff5a6e;color:#fff}
+@media(max-width:900px){.hero{flex-direction:column;align-items:flex-start}.hh{font-size:42px}#sesHold .ses{display:block;width:100%}.cats{overflow-x:auto;gap:20px}.shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.ls{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.it{height:250px}}
+html.lite .hd.g,html.lite .pn.g,html.lite .cat:not(.on){background:none!important}html.lite .bgl{background:#1b0d10}html.lite .bgl:before{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="wl"><div class="bgw"></div><div class="wi"><img class="lg" src="assets/jt-logo.jpg" alt="J&amp;T Express"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
@@ -251,7 +285,7 @@ html.lite .xout,html.lite .xin{animation:none!important}
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v8.9</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.0</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -344,7 +378,9 @@ function renderHome(){const h=$('home');
  if(!TOOLS.some(t=>t.where===curCat)){const f=TOOLS[0];if(f)curCat=f.where}
  const w=curCat,c=CAT[w],l=TOOLS.filter(t=>t.where===w),idx=GROUPS.findIndex(g=>g[0]===w)+1;
  const stt=w==='jms'?'Run':w==='web'?'Copy':'Open';
- h.innerHTML=`<div class="ph"><div><small>Category 0${idx}</small><h2>${c.n}</h2><p>${c.d}</p></div><div class="cnt">${l.length}<small>tools</small></div></div><div class="cols"><span></span><span>Tool</span><span>Version</span><span></span></div><div class="ls">${l.map(t=>`<button class="it" data-id="${t.id}"><span class="ic">${ico(t.id)}</span><div><b>${esc(short(t.name))}</b><span class="d">${esc(t.desc)}</span></div><span class="v">v${esc(t.version)}</span><span class="go">${stt}</span></button>`).join('')}</div>`;
+ {const lf=document.querySelector('.lf');lf.appendChild($('sesCard'));lf.appendChild($('cats'))}
+ h.innerHTML=`<div class="hero"><div class="hl"><small class="eb">J&amp;T SHORTCUTS PORTAL</small><div class="hh">Every JMS tool,<br><b>one place.</b></div><p class="hp">Your session is live and everything auto-updates. Pick a tracker to open it right here.</p></div><div id="sesHold"></div></div><div id="catsHold"></div><p class="cdsc">${c.d}</p><div class="ls">${l.map(t=>`<button class="it" data-id="${t.id}"><span class="ic">${ico(t.id)}</span><div><b>${esc(short(t.name))}</b><span class="d">${esc(t.desc)}</span></div><span class="v">v${esc(t.version)}</span><span class="go">${stt}</span></button>`).join('')}</div>`;
+ $('sesHold').appendChild($('sesCard'));$('catsHold').appendChild($('cats'));
  h.onclick=e=>{const r=e.target.closest('.it');if(r){r.classList.add('opening');go(TOOLS.find(t=>t.id===r.dataset.id))}}}
 function go(t){current=t;nav();head(t);const home=!t;
  const swap=()=>{$('home').style.display=home?'block':'none';stage.style.display=home?'none':'block';
@@ -371,7 +407,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v8.9'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.0'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
