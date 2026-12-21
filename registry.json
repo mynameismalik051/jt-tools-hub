@@ -10,7 +10,7 @@
       "file": "tools/audit-tracker.js",
       "type": "script",
       "run": "click",
-      "version": "13.9",
+      "version": "14.0",
       "where": "app"
     },
     {

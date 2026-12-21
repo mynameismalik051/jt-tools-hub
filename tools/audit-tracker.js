@@ -1,6 +1,6 @@
 (function () {
     'use strict';
-    // J&T Fake Abnormal Detector v13.9 — paste in Console on JMS
+    // J&T Fake Abnormal Detector v14.0 — paste in Console on JMS
     // Result: 100 = OK, 0 = FAKE, MANUAL = proof not clear, check by hand
     if (!window.__NATIVE_FETCH__) window.__NATIVE_FETCH__ = window.fetch.bind(window);
     const NATIVE_FETCH = window.__NATIVE_FETCH__;
@@ -1088,6 +1088,51 @@
         p.catch(() => BLOBS.delete(k));
         return p;
     }
+
+    // v14.0: tolerant picture decoder. "The source image could not be decoded" came from createImageBitmap(blob) when the
+    // download was not a clean image (wrong/empty type, HTML or JSON error body, cut-off file). Now: sniff the real type,
+    // re-download once if the body is not an image, and fall back to an <img> element before giving up.
+    function sniffImage(buf) {
+        const b = new Uint8Array(buf.slice(0, 16)), a = (i, s) => s.split('').every((c, k) => b[i + k] === c.charCodeAt(0));
+        if (b[0] === 0xFF && b[1] === 0xD8) return 'image/jpeg';
+        if (b[0] === 0x89 && a(1, 'PNG')) return 'image/png';
+        if (a(0, 'GIF8')) return 'image/gif';
+        if (a(0, 'RIFF') && a(8, 'WEBP')) return 'image/webp';
+        if (a(0, 'BM')) return 'image/bmp';
+        if (a(4, 'ftyp')) return /avif|avis/.test(String.fromCharCode.apply(null, b.slice(8, 12))) ? 'image/avif' : 'image/heic';
+        return '';
+    }
+    async function decodeImage(url) {
+        let lastErr = '';
+        for (let attempt = 0; attempt < 2; attempt++) {
+            let blob;
+            if (attempt) {   // second try: throw the cached download away and fetch fresh
+                BLOBS.delete(imgKey(url));
+                const res = await withTimeout(NATIVE_FETCH(url, { cache: 'no-store' }), 30000, 'download');
+                if (!res.ok) throw new Error('image HTTP ' + res.status);
+                blob = await res.blob();
+            } else blob = await fetchBlob(url);
+            const buf = await blob.arrayBuffer();
+            const type = sniffImage(buf);
+            if (!type) {
+                const head = new TextDecoder().decode(new Uint8Array(buf.slice(0, 60))).replace(/[^\x20-\x7e]/g, '.');
+                lastErr = 'not an image (' + blob.size + ' bytes, ' + (blob.type || 'no type') + ', starts "' + head + '")';
+                continue;
+            }
+            const typed = new Blob([buf], { type: type });
+            try { return await createImageBitmap(typed); } catch (e) { lastErr = type + ': ' + (e.message || e); }
+            try {   // fallback: let the browser's <img> decoder try (same-origin blob URL, canvas stays clean)
+                const u = URL.createObjectURL(typed);
+                try {
+                    const im = new Image(); im.src = u; await im.decode();
+                    const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+                    cv.getContext('2d').drawImage(im, 0, 0);
+                    return await createImageBitmap(cv);
+                } finally { URL.revokeObjectURL(u); }
+            } catch (e) { lastErr = type + ' (' + typed.size + ' bytes) could not be decoded' + (type === 'image/heic' ? ' — HEIC photo, Chrome cannot open this format' : ''); }
+        }
+        throw new Error(lastErr || 'picture could not be decoded');
+    }
     async function blobHash(blob) {
         try {
             const h = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
@@ -1623,7 +1668,7 @@
     async function analyzeImageRaw(url, key, auditDate) {
         const blob = await fetchBlob(url);
         const hash = await blobHash(blob);
-        const bmp = await createImageBitmap(blob);
+        const bmp = await decodeImage(url);
         const scale = Math.max(0.8, Math.min(2, 1200 / bmp.width));
         const W = Math.round(bmp.width * scale), H = Math.round(bmp.height * scale);
         const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -2159,7 +2204,7 @@
     }
     async function readCustomerBubbles(url, withStamp, auditDate) {
         const blob = await fetchBlob(url);
-        const bmp = await createImageBitmap(blob);
+        const bmp = await decodeImage(url);
         const scale = Math.max(0.8, Math.min(2, 1200 / bmp.width));
         const W = Math.round(bmp.width * scale), H = Math.round(bmp.height * scale);
         const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -2422,7 +2467,7 @@
     async function imageToBase64(url) {
         const blob = await fetchBlob(url);
         const hash = await blobHash(blob);
-        const bmp = await createImageBitmap(blob);
+        const bmp = await decodeImage(url);
         const scale = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
         const W = Math.round(bmp.width * scale), H = Math.round(bmp.height * scale);
         const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -2813,7 +2858,7 @@ customer_requests = EVERY cancel / reschedule message the CUSTOMER wrote, in ALL
     const btn = (bg) => `background:${bg};color:#11111b;font-weight:bold;border:none;padding:8px 10px;border-radius:6px;cursor:pointer;`;
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h3 style="margin:0;color:#f38ba8;font-size:16px">🕵️ Fake Abnormal Detector v13.9</h3>
+        <h3 style="margin:0;color:#f38ba8;font-size:16px">🕵️ Fake Abnormal Detector v14.0</h3>
         <button id="fad-x" style="background:none;border:none;color:#f38ba8;font-size:18px;cursor:pointer">✖</button>
       </div>
       <div style="font-size:11.5px;color:#a6adc8;margin-bottom:6px">100 = OK · 0 = FAKE · MANUAL = proof not clear, check by hand</div>
