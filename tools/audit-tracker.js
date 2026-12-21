@@ -1102,6 +1102,18 @@
         if (a(4, 'ftyp')) return /avif|avis/.test(String.fromCharCode.apply(null, b.slice(8, 12))) ? 'image/avif' : 'image/heic';
         return '';
     }
+    // v14.1: the real picture can start a few bytes late (junk/BOM in front) or arrive UTF-8-mangled (FF D8 -> C3 BF C3 98).
+    // findImage looks for a real picture signature in the first 64 bytes; only jpeg/png/gif/webp are accepted away from byte 0.
+    function findImage(u8) {
+        for (let i = 0; i < Math.min(u8.length - 4, 64); i++) {
+            const t = sniffImage(u8.slice(i, i + 16).buffer);
+            if (t && (i === 0 || /jpeg|png|gif|webp/.test(t))) return { type: t, off: i };
+        }
+        // a JPEG whose first bytes are damaged but whose JFIF/Exif tag sits at byte 6 (as in every normal JPEG): the file is a JPEG, repair the 6-byte start
+        const tag = String.fromCharCode.apply(null, u8.slice(6, 10));
+        if (tag === 'JFIF' || tag === 'Exif') return { type: 'image/jpeg', off: 0, fix: true, tagExif: tag === 'Exif' };
+        return null;
+    }
     async function decodeImage(url) {
         let lastErr = '';
         for (let attempt = 0; attempt < 2; attempt++) {
@@ -1113,13 +1125,19 @@
                 blob = await res.blob();
             } else blob = await fetchBlob(url);
             const buf = await blob.arrayBuffer();
-            const type = sniffImage(buf);
+            let u8 = new Uint8Array(buf);
+            if (u8[0] === 0xC3 && u8[1] === 0xBF && u8[2] === 0xC3 && u8[3] === 0x98) {   // "ÿØ" = a JPEG that was read as text and re-encoded
+                try { u8 = Uint8Array.from(new TextDecoder().decode(u8), c => c.charCodeAt(0) & 255); } catch (e) {}
+            }
+            const hit = findImage(u8), type = hit ? hit.type : '';
             if (!type) {
-                const head = new TextDecoder().decode(new Uint8Array(buf.slice(0, 60))).replace(/[^\x20-\x7e]/g, '.');
-                lastErr = 'not an image (' + blob.size + ' bytes, ' + (blob.type || 'no type') + ', starts "' + head + '")';
+                const head = new TextDecoder().decode(u8.slice(0, 60)).replace(/[^\x20-\x7e]/g, '.');
+                const hex = Array.from(u8.slice(0, 12)).map(x => x.toString(16).padStart(2, '0')).join(' ');
+                lastErr = 'not an image (' + blob.size + ' bytes, ' + (blob.type || 'no type') + ', starts "' + head + '" [' + hex + '])';
                 continue;
             }
-            const typed = new Blob([buf], { type: type });
+            if (hit.fix) { u8 = u8.slice(); u8.set([0xFF, 0xD8, 0xFF, hit.tagExif ? 0xE1 : 0xE0], 0); }   // repaired start; the length bytes after it are left as they are
+            const typed = new Blob([hit.off ? u8.slice(hit.off) : u8], { type: type });
             try { return await createImageBitmap(typed); } catch (e) { lastErr = type + ': ' + (e.message || e); }
             try {   // fallback: let the browser's <img> decoder try (same-origin blob URL, canvas stays clean)
                 const u = URL.createObjectURL(typed);
