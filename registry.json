@@ -65,7 +65,7 @@
       "file": "tools/ultra-inventory-cheat.js",
       "type": "script",
       "run": "click",
-      "version": "2.1",
+      "version": "2.2",
       "where": "app"
     },
     {

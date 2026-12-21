@@ -340,14 +340,18 @@
   };
 
   const classify = name => {
-    const t = String(name || '').toLowerCase();
+    const t = String(name || '').toLowerCase().replace(/\s+/g, ' ');
     if (t.includes('no answer') || t.includes('not answer') || t.includes('unanswered')) return 'noAnswer';
     if (t.includes('reschedule') || t.includes('re-schedule')) return 'resch';
-    if (t.includes('cancel')) return 'cancel';
+    if (/wrong address|incorrect address|address (is )?wrong|address incorrect/.test(t)) return 'wrongAdd';
+    if (/change.{0,12}add|add.{0,12}change|modify.{0,10}address|address modif/.test(t)) return 'changeAdd';
+    if (t.includes('cancel') || t.includes('no longer required') || t.includes('no reason provided') ||
+        t.includes('open package') || t.includes('item not as expected') || t.includes('not as expected')) return 'cancel';
     return 'other';
   };
+  // Reason columns count Al Baha scans only
   const reasonCounts = records => {
-    const c = { noAnswer: 0, resch: 0, cancel: 0, other: 0 };
+    const c = { noAnswer: 0, resch: 0, cancel: 0, wrongAdd: 0, changeAdd: 0, other: 0 };
     records.forEach(r => { c[classify(r.abnormalPieceName || r.abnormalTypeName || r.abnormalName)]++; });
     return c;
   };
@@ -373,6 +377,8 @@
       { label: 'No Answer', get: r => r.noAnswer, width: 70, align: 'c', num: true, color: r => numOr0(r.noAnswer) > 0 ? C.amber : null },
       { label: 'Reschedule', get: r => r.resch, width: 70, align: 'c', num: true, color: r => numOr0(r.resch) > 0 ? C.blue : null },
       { label: 'Cancel', get: r => r.cancel, width: 70, align: 'c', num: true, color: r => numOr0(r.cancel) > 0 ? C.red : null },
+      { label: 'Wrong Address', get: r => r.wrongAdd, width: 70, align: 'c', num: true, color: r => numOr0(r.wrongAdd) > 0 ? C.red : null },
+      { label: 'Change Address', get: r => r.changeAdd, width: 70, align: 'c', num: true, color: r => numOr0(r.changeAdd) > 0 ? C.blue : null },
       { label: 'Other', get: r => r.other, width: 70, align: 'c', num: true, color: r => numOr0(r.other) > 0 ? C.purple : null },
       { label: 'Al Baha Abnormal', get: r => r.bahaAbn, width: 75, align: 'c', num: true, color: r => numOr0(r.bahaAbn) > 0 ? C.purple : null },
       { label: 'Abnormal Types at Al Baha', get: r => r.types, width: 220 },
@@ -608,17 +614,17 @@
 
         return {
           tn, zero: zeroDispatch ? 'YES' : 'NO', bahaDel: traceInfo.bahaDelivery, deliveryOutlets: traceInfo.deliveryOutletsStr,
-          total: records.length, ...reasonCounts(records), bahaAbn: alBahaRecords.length, types: fmt(typeCounts) || 'None',
+          total: records.length, ...reasonCounts(alBahaRecords), bahaAbn: alBahaRecords.length, types: fmt(typeCounts) || 'None',
           typeList: Object.keys(typeCounts), outlets: fmt(outletCounts)
         };
       }
 
       ui.log(`-- ${tn} | No abnormal`);
-      return { tn, zero: 'NO', bahaDel: 0, deliveryOutlets: 'None', total: 0, noAnswer: 0, resch: 0, cancel: 0, other: 0, bahaAbn: 0, types: 'No Abnormal Records', typeList: [], outlets: 'None' };
+      return { tn, zero: 'NO', bahaDel: 0, deliveryOutlets: 'None', total: 0, noAnswer: 0, resch: 0, cancel: 0, wrongAdd: 0, changeAdd: 0, other: 0, bahaAbn: 0, types: 'No Abnormal Records', typeList: [], outlets: 'None' };
     } catch (err) {
       if (String(err.message || '').includes('UNAUTHORIZED')) throw err;
       ui.log('ERROR ' + tn + ': ' + (err.message || err), true);
-      return { tn, zero: 'ERROR', bahaDel: 'ERROR', deliveryOutlets: '', total: 'ERROR', noAnswer: 'ERROR', resch: 'ERROR', cancel: 'ERROR', other: 'ERROR', bahaAbn: 'ERROR', types: String(err.message || err), typeList: [], outlets: '' };
+      return { tn, zero: 'ERROR', bahaDel: 'ERROR', deliveryOutlets: '', total: 'ERROR', noAnswer: 'ERROR', resch: 'ERROR', cancel: 'ERROR', wrongAdd: 'ERROR', changeAdd: 'ERROR', other: 'ERROR', bahaAbn: 'ERROR', types: String(err.message || err), typeList: [], outlets: '' };
     }
   }
 
