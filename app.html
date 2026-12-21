@@ -308,7 +308,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.8</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v9.9</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -337,7 +337,7 @@ function makeBridge(){
   const headers={};const h=(init&&init.headers)||(input&&typeof input==='object'&&input.headers);
   if(h){if(Array.isArray(h))h.forEach(([k,v])=>headers[k]=v);else if(typeof h.forEach==='function')h.forEach((v,k)=>headers[k]=v);else Object.assign(headers,h)}
   return call('fetch',{url,method:(init&&init.method)||(input&&input.method)||'GET',headers,body:init&&typeof init.body==='string'?init.body:undefined})
-   .then(r=>{if(r.error)throw new TypeError(r.error);return new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers})})};
+   .then(r=>{if(r.error)throw new TypeError(r.error);let b=r.body;if(r.b64){const x=atob(b);b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i)}return new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})})};
  window.__NATIVE_FETCH__=window.fetch;
  return{isDesktop:false,isExt:true,version:'ext',getState:()=>call('state'),openJms:()=>call('openJms'),refreshJms:()=>call('refreshJms'),runInJms:code=>call('runInJms',{code:String(code)}),
   onToken:cb=>L.token.push(cb),onState:cb=>L.state.push(cb),setChromeMode(){},setToken(){}}}
@@ -431,7 +431,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.8'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v9.9'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();

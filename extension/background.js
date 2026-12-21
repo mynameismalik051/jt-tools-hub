@@ -121,10 +121,14 @@ async function handle(m, sender) {
       if (!JMS_HOST.test(m.url)) return { error: 'blocked host' };
       try {
         const r = await fetch(m.url, { method: m.method || 'GET', headers: m.headers || {}, body: m.body, cache: 'no-store' });
-        const body = await r.text();
+        // Binary answers (pictures) must not go through text(): UTF-8 decoding wrecks the bytes ("source image could not be decoded")
+        const ct = r.headers.get('content-type') || '';
+        let body, b64 = false;
+        if (/^(text\/|application\/(json|xml|javascript|x-www-form))|\+json|\+xml/i.test(ct) || !ct) body = await r.text();
+        else { const u8 = new Uint8Array(await r.arrayBuffer()); let bin = ''; for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); body = btoa(bin); b64 = true; }
         if (r.status === 401 && m.headers && clean(m.headers.Authtoken || m.headers.authtoken) === tok) { expire(); focusJms(); }
         const headers = {}; r.headers.forEach((v, k) => { if (!/^(content-encoding|content-length|transfer-encoding)$/i.test(k)) headers[k] = v; });
-        return { status: r.status, statusText: r.statusText, headers, body };
+        return { status: r.status, statusText: r.statusText, headers, body, b64 };
       } catch (e) { return { error: String(e.message || e) }; }
     }
   }
