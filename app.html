@@ -274,6 +274,16 @@ html.tr .bgl:before{animation-play-state:paused}
 .kv i:after,.pill i:after,.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.45;pointer-events:none;will-change:transform,opacity;animation:ring 2.2s ease-out infinite}
 .disc:after{background:#d7ea6a;animation-duration:3.2s}
 @keyframes ring{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(3.2);opacity:0}}
+/* ===== welcome v2: snow-cannon parcel animation ===== */
+#wl{background:radial-gradient(120% 90% at 50% 40%,#ff2a3f,#e4001b 55%,#b30016)}
+#wl:before,#wl:after,#wl .bgw,#wl .wi{display:none!important}
+#wc{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#wsv{position:absolute;z-index:3;left:50%;bottom:2vh;width:min(64vw,600px);transform:translateX(-50%);overflow:visible}
+#cn{transform:rotate(36deg);animation:cnr 5.8s both}
+#cb{animation:rec 5.8s both;transform-box:fill-box}
+@keyframes cnr{0%,10%{transform:rotate(36deg)}}
+@keyframes rec{0%,11%{transform:translateY(0)}13%{transform:translateY(16px)}22%,100%{transform:translateY(0)}}
+#wsv{animation:wup .6s cubic-bezier(.2,.9,.3,1.2) both}@keyframes wup{from{transform:translate(-50%,40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
 <form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
@@ -328,7 +338,12 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
 })();
 </script>
 
-<div id="wl"><div class="bgw"></div><div class="wi"><img class="lg" src="assets/jt-logo.jpg" alt="J&amp;T Express"><small>Welcome to</small><h2>J&amp;T Shortcuts Portal</h2><p>Aapke saare JMS tools, ek jagah.</p><div class="ld"><i></i></div></div></div>
+<div id="wl"><canvas id="wc"></canvas>
+<svg id="wsv" viewBox="0 0 320 210" aria-hidden="true"><g class="tr"><path d="M22 150l14-24 14 24zM44 150l16-30 16 30zM250 150l16-30 16 30zM274 150l12-20 12 20z" fill="rgba(255,255,255,.22)"/></g>
+<ellipse cx="160" cy="186" rx="118" ry="13" fill="#fff"/><ellipse cx="86" cy="181" rx="30" ry="6" fill="#fff"/><ellipse cx="240" cy="182" rx="26" ry="5" fill="#fff"/>
+<g id="cn" style="transform-origin:160px 130px"><g id="cb"><rect x="136" y="62" width="48" height="82" rx="12" fill="#fff" stroke="#3b0009" stroke-width="6"/><rect x="132" y="56" width="56" height="18" rx="9" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><rect x="136" y="98" width="48" height="16" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><path d="M146 84v18" stroke="#ffd2d8" stroke-width="5" stroke-linecap="round"/><circle id="mz" cx="160" cy="54" r="3" fill="none"/></g></g>
+<rect x="76" y="132" width="168" height="48" rx="24" fill="#3b0009"/><g fill="#fff" stroke="#3b0009" stroke-width="5"><circle cx="106" cy="156" r="11"/><circle cx="138" cy="156" r="11"/><circle cx="170" cy="156" r="11"/><circle cx="202" cy="156" r="11"/></g><g fill="#ff2d45"><circle cx="106" cy="156" r="4"/><circle cx="138" cy="156" r="4"/><circle cx="170" cy="156" r="4"/><circle cx="202" cy="156" r="4"/></g>
+<rect x="128" y="124" width="64" height="16" rx="8" fill="#fff" stroke="#3b0009" stroke-width="6"/></svg></div>
 <div class="drag"></div><div class="bgl"></div>
 <div class="wrap"><div class="shell">
  <div class="hd g"><img src="assets/jt-logo.jpg" alt="J&amp;T" style="border-radius:10px"><div><b>JT Portal</b><small id="ver">Shortcuts</small></div>
@@ -336,7 +351,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.3</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.4</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -459,7 +474,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.3'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.4'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -480,7 +495,39 @@ $('cmClose').onclick=()=>cm.style.display='none';cm.onclick=e=>{if(e.target===cm
 $('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmMsg').textContent='Bookmark code copied.'}catch(x){$('cmTok').value=BM;$('cmMsg').textContent='Copy the code from the box above.'}};
 $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
 // ---- welcome ----
-(function(){const w=$('wl');if(!w)return;const done=()=>w.classList.add('out');w.onclick=done;const go=()=>{setTimeout(done,2800);setTimeout(()=>w.remove(),3600)};if(document.documentElement.classList.contains('locked'))window.addEventListener('jt-unlocked',go,{once:true});else go()})();
+(function(){const w=$('wl');if(!w)return;
+ const R=document.documentElement,cv=$('wc'),ctx=cv.getContext('2d'),sv=$('wsv');
+ let W,H,dpr,P=[],snow=[],fin=false,t0=0,raf=0,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const FONT='Inter,system-ui,-apple-system,Segoe UI,sans-serif',T_FIRE=750,T_TXT_IN=2500,T_TXT_OUT=4700,T_DONE=5700,rnd=Math.random;
+ const done=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);w.classList.add('out');setTimeout(()=>w.remove(),800)};
+ w.onclick=done;
+ function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+ const fs=()=>{const a=Math.min(W*.07,H*.11),b=Math.min(W*.14,H*.25);return[a,b,H*.34]};
+ function text(a,c){c=c||ctx;const[f1,f2,cy]=fs();c.globalAlpha=a;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+  c.font='800 '+f1+'px '+FONT;c.fillText('Welcome to',W/2,cy-f2*.6);c.font='900 '+f2+'px '+FONT;c.fillText('JNT Portal',W/2,cy+f1*.4);c.globalAlpha=1}
+ function build(){const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+  text(1,o);
+  const d=o.getImageData(0,0,W,H).data,st=Math.max(5,Math.round(W/300)),m=sv.querySelector('#mz').getBoundingClientRect(),mx=m.left+m.width/2,my=m.top+m.height/2;
+  for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){if(d[((y|0)*W+(x|0))*4+3]>140){const jx=(rnd()-.5)*st*.5,jy=(rnd()-.5)*st*.5;
+   P.push({tx:x+jx,ty:y+jy,x0:mx+(rnd()-.5)*14,y0:my+(rnd()-.5)*14,cx:(mx+x)/2+(rnd()-.5)*W*.12,cy:Math.min(my,y)-H*(.12+rnd()*.2),dl:T_FIRE+(x/W)*900+rnd()*450,du:620+rnd()*380,r:st*.34+rnd()*st*.22,vx:(rnd()-.5)*.09,vy:.02+rnd()*.06,ph:rnd()*6})}}
+  for(let i=0;i<70;i++)snow.push({x:rnd()*W,y:rnd()*H,r:1.5+rnd()*2.5,v:.015+rnd()*.03,ph:rnd()*6})}
+ const eo=u=>1-Math.pow(1-u,3);
+ function frame(now){if(fin)return;if(!t0)t0=now;const t=now-t0;ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();for(const s of snow){const y=(s.y+t*s.v)%(H+10),x=s.x+Math.sin(t/900+s.ph)*14;ctx.moveTo(x+s.r,y);ctx.arc(x,y,s.r,0,6.3)}ctx.fill();
+  const out=t>T_TXT_OUT;ctx.fillStyle='#fff';ctx.beginPath();
+  for(const p of P){let x,y,a=1;
+   if(t<p.dl)continue;
+   if(!out||t<T_TXT_OUT+p.ph*30){const u=Math.min(1,(t-p.dl)/p.du),e=eo(u),i=1-e;x=i*i*p.x0+2*i*e*p.cx+e*e*p.tx;y=i*i*p.y0+2*i*e*p.cy+e*e*p.ty}
+   else{const q=t-(T_TXT_OUT+p.ph*30);x=p.tx+p.vx*q*3+Math.sin(q/260+p.ph)*10*(q/900);y=p.ty+p.vy*q*q/14;a=Math.max(0,1-q/950);if(a<=0)continue}
+   const r=p.r*(t<p.dl+p.du?1+.5*Math.sin(Math.min(1,(t-p.dl)/p.du)*3.1):1)*(out?a:1);ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.3)}
+  ctx.fill();
+  if(t>T_TXT_IN&&t<T_TXT_OUT+250){const a=t<T_TXT_IN+600?(t-T_TXT_IN)/600:t>T_TXT_OUT?Math.max(0,1-(t-T_TXT_OUT)/250):1;text(a)}
+  if(t>T_DONE)return done();raf=requestAnimationFrame(frame)}
+ function start(){size();
+  if(lite){cv.style.display='none';sv.style.display='none';const h=document.createElement('div');h.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(40px,10vw,120px)/1 '+FONT;h.innerHTML='<div><div style="font-size:.35em;font-weight:800;margin-bottom:.2em">Welcome to</div>JNT Portal</div>';w.appendChild(h);setTimeout(done,1500);return}
+  (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('900 40px Inter'),new Promise(r=>setTimeout(r,400))]):Promise.resolve()).then(()=>{if(fin)return;build();raf=requestAnimationFrame(frame)});
+  addEventListener('resize',()=>{if(!fin){size()}})}
+ if(R.classList.contains('locked'))addEventListener('jt-unlocked',start,{once:true});else start()})();
 // ---- palette ----
 let pi=0,pl=[];function pal(open){const p=$('pal');p.style.display=open?'flex':'none';if(open){$('pq').value='';pr();$('pq').focus()}}
 function pr(){const q=$('pq').value.toLowerCase();pl=[{id:'home',name:'Home',t:null},...TOOLS.map(t=>({id:t.id,name:short(t.name),t}))].filter(x=>x.name.toLowerCase().includes(q));pi=Math.min(pi,Math.max(0,pl.length-1));
