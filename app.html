@@ -263,21 +263,21 @@ html.tr .bgl:before{animation-play-state:paused}
 .kv i:after,.pill i:after,.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.45;pointer-events:none;will-change:transform,opacity;animation:ring 2.2s ease-out infinite}
 .disc:after{background:#d7ea6a;animation-duration:3.2s}
 @keyframes ring{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(3.2);opacity:0}}
-/* ===== welcome: Route Network ===== */
-#wl{background:radial-gradient(90% 80% at 50% 50%,#0b2438,#050d16);color:#e6fbff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+/* ===== welcome: Route Network (paper) ===== */
+#wl{background:#f1e9d6;color:#2a2418;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #wsvg{position:absolute;inset:0;width:100%;height:100%}
-#wsvg .gr{stroke:rgba(120,220,255,.07);stroke-width:1}
-#wsvg .rt{fill:none;stroke:#2dd4ff;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 6px #2dd4ff)}
-#wsvg .rt2{fill:none;stroke:rgba(45,212,255,.25);stroke-width:1.2}
-#wsvg .nd{fill:#0a1c2c;stroke:#2dd4ff;stroke-width:2}#wsvg .pl{fill:none;stroke:#2dd4ff;stroke-width:1.5;opacity:0}
-#wsvg .lb{fill:#8fd8ee;font:600 15px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#wsvg .gr{fill:none;stroke:rgba(140,110,50,.17);stroke-width:1.2}#wsvg .gr.m{stroke:rgba(140,110,50,.3)}
+#wsvg .rt{fill:none;stroke:#e4001b;stroke-width:3;stroke-linecap:round}
+#wsvg .rt2{fill:none;stroke:rgba(228,0,27,.28);stroke-width:1.4;stroke-dasharray:2 9;stroke-linecap:round}
+#wsvg .nd{fill:#e4001b;stroke:#f1e9d6;stroke-width:3}#wsvg .pl{fill:none;stroke:#e4001b;stroke-width:1.6;opacity:0}
+#wsvg .lb{fill:#2a2418;font:700 15px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 #wsvg .ng{transform-box:fill-box;transform-origin:center;opacity:0}
-#wtr{fill:#ffb347;filter:drop-shadow(0 0 14px #ffb347);opacity:0}
+#wtr{fill:#2a2418;opacity:0}
 #wl .rc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
-#wl .rbk{background:radial-gradient(closest-side,rgba(5,13,22,.82),transparent);padding:6vh 6vw}
-#wl .rlg{width:64px;height:64px;border-radius:18px;object-fit:cover;margin:0 auto 22px;display:block;box-shadow:0 0 0 1.5px #2dd4ff,0 0 40px rgba(45,212,255,.35);opacity:0}
-#wl .rw{font-size:clamp(12px,1.5vw,19px);letter-spacing:.55em;text-transform:uppercase;color:#2dd4ff;margin:0 0 14px .55em;opacity:0}
-#wl .rtx{font-size:clamp(44px,10.5vw,168px);font-weight:800;letter-spacing:-.05em;line-height:1;opacity:0;text-shadow:0 0 50px rgba(45,212,255,.45)}#wl .rtx b{color:#ffb347;font-weight:800}
+#wl .rbk{background:radial-gradient(closest-side,rgba(241,233,214,.96) 55%,transparent);padding:7vh 7vw}
+#wl .rlg{width:64px;height:64px;border-radius:18px;object-fit:cover;margin:0 auto 22px;display:block;box-shadow:0 14px 30px rgba(60,40,10,.3);opacity:0}
+#wl .rw{font-size:clamp(12px,1.5vw,19px);letter-spacing:.55em;text-transform:uppercase;color:#6e6550;margin:0 0 14px .55em;opacity:0;font-weight:600}
+#wl .rtx{font-size:clamp(44px,10.5vw,168px);font-weight:800;letter-spacing:-.05em;line-height:1;opacity:0;color:#2a2418}#wl .rtx b{color:#e4001b;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== THEME: Paper Map (light) ===== */
@@ -371,7 +371,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
 })();
 </script>
 
-<div id="wl"><svg id="wsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="wgr"></g><g id="wrt"></g><g id="wnd"></g><circle id="wtr" r="9" cx="-50" cy="-50"/></svg>
+<div id="wl"><svg id="wsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="wgr"></g><g id="wrt"></g><g id="wnd"></g><circle id="wtr" r="8" cx="-50" cy="-50"/></svg>
 <div class="rc"><div class="rbk"><img class="rlg" src="assets/jt-logo.jpg" alt="J&amp;T"><div class="rw">Welcome to</div><div class="rtx">JNT <b>Portal</b></div></div></div></div>
 <div class="drag"></div><div class="bgl"></div>
 <div class="wrap"><div class="shell">
@@ -380,7 +380,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v11.2</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v11.3</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -503,7 +503,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v11.2'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v11.3'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -532,7 +532,8 @@ $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator
  const N=[['Tabuk',420,150],['Madinah',360,420],['Jeddah',250,610],['Makkah',300,690],['Al Baha',430,790],['Riyadh',1020,650],['Qassim',1040,210],['Dammam',1400,420],['Abha',560,840]],
   E=[[0,1],[1,2],[2,3],[3,4],[1,6],[6,5],[5,7],[5,8],[3,5],[4,8]];
  function build(){const g=$('wgr'),rt=$('wrt'),nd=$('wnd'),P=[],D=[];let h='';
-  for(let x=0;x<=1600;x+=80)h+='<line class="gr" x1="'+x+'" y1="0" x2="'+x+'" y2="900"/>';for(let y=0;y<=900;y+=80)h+='<line class="gr" x1="0" y1="'+y+'" x2="1600" y2="'+y+'"/>';g.innerHTML=h;
+  for(let k=0;k<26;k++){let d='';for(let a=0;a<=6.3;a+=.07){const rr=(40+k*46)*(1+.14*Math.sin(a*3+k*.7)+.08*Math.sin(a*5-k)),X=880+Math.cos(a)*rr*1.5,Y=500+Math.sin(a)*rr*.95;d+=(a?'L':'M')+X.toFixed(1)+','+Y.toFixed(1)}h+='<path class="gr'+(k%5==0?' m':'')+'" d="'+d+'Z"/>'}
+  g.innerHTML=h;
   E.forEach(([a,b])=>{const A_=N[a],B=N[b],mx=(A_[1]+B[1])/2+(B[2]-A_[2])*.18,my=(A_[2]+B[2])/2-(B[1]-A_[1])*.18,d='M'+A_[1]+','+A_[2]+' Q'+mx+','+my+' '+B[1]+','+B[2];
    const b0=document.createElementNS(ns,'path');b0.setAttribute('d',d);b0.setAttribute('class','rt2');rt.appendChild(b0);
    const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class','rt');p.setAttribute('pathLength','1');p.style.strokeDasharray='1';p.style.strokeDashoffset='1';rt.appendChild(p);P.push(p)});
