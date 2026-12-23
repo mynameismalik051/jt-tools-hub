@@ -274,16 +274,16 @@ html.tr .bgl:before{animation-play-state:paused}
 .kv i:after,.pill i:after,.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.45;pointer-events:none;will-change:transform,opacity;animation:ring 2.2s ease-out infinite}
 .disc:after{background:#d7ea6a;animation-duration:3.2s}
 @keyframes ring{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(3.2);opacity:0}}
-/* ===== welcome v2: snow-cannon parcel animation ===== */
+/* ===== welcome v3: tree-cannon + ribbon reveal ===== */
 #wl{background:radial-gradient(120% 90% at 50% 40%,#ff2a3f,#e4001b 55%,#b30016)}
 #wl:before,#wl:after,#wl .bgw,#wl .wi{display:none!important}
-#wc{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#wsv{position:absolute;z-index:3;left:50%;bottom:2vh;width:min(64vw,600px);transform:translateX(-50%);overflow:visible}
-#cn{transform:rotate(36deg);animation:cnr 5.8s both}
-#cb{animation:rec 5.8s both;transform-box:fill-box}
-@keyframes cnr{0%,10%{transform:rotate(36deg)}}
-@keyframes rec{0%,11%{transform:translateY(0)}13%{transform:translateY(16px)}22%,100%{transform:translateY(0)}}
-#wsv{animation:wup .6s cubic-bezier(.2,.9,.3,1.2) both}@keyframes wup{from{transform:translate(-50%,40px);opacity:0}}
+#wc{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#wt{position:absolute;z-index:2;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
+#wt .l1{font-size:min(7vw,11vh);font-weight:800;letter-spacing:-.03em;line-height:1.1;clip-path:inset(-15% 100% -15% 0)}
+#wt .l2{font-size:min(14.5vw,25vh);font-weight:900;letter-spacing:-.045em;line-height:.98;clip-path:inset(-15% 100% -15% 0)}
+#wr{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+#wsv{position:absolute;z-index:4;left:50%;bottom:3vh;width:min(54vw,540px);transform:translateX(-50%);overflow:visible;pointer-events:none}
+#fy{transform-origin:0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
 <form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
@@ -338,7 +338,20 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
 })();
 </script>
 
-<div id="wl"><canvas id="wc"></canvas>
+<div id="wl"><canvas id="wc"></canvas><div id="wt"><div class="l1">Welcome to</div><div class="l2">JNT Portal</div></div>
+<svg id="wr" aria-hidden="true"><path id="rb" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+<svg id="wsv" viewBox="0 0 320 210" aria-hidden="true">
+<path d="M20 150l14-24 14 24zM42 150l16-30 16 30zM256 150l16-30 16 30zM280 150l12-20 12 20z" fill="rgba(255,255,255,.22)"/>
+<ellipse cx="160" cy="188" rx="124" ry="13" fill="#fff"/><ellipse cx="84" cy="183" rx="30" ry="6" fill="#fff"/><ellipse cx="246" cy="184" rx="26" ry="5" fill="#fff"/>
+<g id="tk"><rect x="76" y="136" width="168" height="48" rx="24" fill="#3b0009"/>
+<g fill="#fff" stroke="#3b0009" stroke-width="5"><circle cx="106" cy="160" r="11"/><circle cx="138" cy="160" r="11"/><circle cx="170" cy="160" r="11"/><circle cx="202" cy="160" r="11"/></g><g fill="#ff2d45"><circle cx="106" cy="160" r="4"/><circle cx="138" cy="160" r="4"/><circle cx="170" cy="160" r="4"/><circle cx="202" cy="160" r="4"/></g>
+<rect x="124" y="126" width="72" height="18" rx="9" fill="#fff" stroke="#3b0009" stroke-width="6"/></g>
+<g id="fy" style="transform:translate(160px,112px) rotate(-25deg)">
+<g id="bar"><rect x="-50" y="-20" width="100" height="40" rx="20" fill="#fff" stroke="#3b0009" stroke-width="6"/><rect x="14" y="-20" width="22" height="40" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><path d="M-34 -8h30" stroke="#ffd2d8" stroke-width="5" stroke-linecap="round"/></g>
+<g id="tre" opacity="0"><g transform="translate(0,58)"><rect x="-9" y="-6" width="18" height="18" rx="3" fill="#ff8a6b" stroke="#3b0009" stroke-width="5"/>
+<path d="M-40 -6L40 -6L0 -54Z" fill="#ffe9ec" stroke="#3b0009" stroke-width="6" stroke-linejoin="round"/><path d="M-31 -38L31 -38L0 -80Z" fill="#ffe9ec" stroke="#3b0009" stroke-width="6" stroke-linejoin="round"/><path d="M-23 -66L23 -66L0 -106Z" fill="#ffe9ec" stroke="#3b0009" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-24 -20q24 -10 48 0M-18 -50q18 -8 36 0" fill="none" stroke="#ff2d45" stroke-width="5" stroke-linecap="round"/>
+<path id="star" d="M0 -132l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff" stroke="#3b0009" stroke-width="4" stroke-linejoin="round"/></g></g></g></svg></div>
 <svg id="wsv" viewBox="0 0 320 210" aria-hidden="true"><g class="tr"><path d="M22 150l14-24 14 24zM44 150l16-30 16 30zM250 150l16-30 16 30zM274 150l12-20 12 20z" fill="rgba(255,255,255,.22)"/></g>
 <ellipse cx="160" cy="186" rx="118" ry="13" fill="#fff"/><ellipse cx="86" cy="181" rx="30" ry="6" fill="#fff"/><ellipse cx="240" cy="182" rx="26" ry="5" fill="#fff"/>
 <g id="cn" style="transform-origin:160px 130px"><g id="cb"><rect x="136" y="62" width="48" height="82" rx="12" fill="#fff" stroke="#3b0009" stroke-width="6"/><rect x="132" y="56" width="56" height="18" rx="9" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><rect x="136" y="98" width="48" height="16" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><path d="M146 84v18" stroke="#ffd2d8" stroke-width="5" stroke-linecap="round"/><circle id="mz" cx="160" cy="54" r="3" fill="none"/></g></g>
@@ -351,7 +364,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.4</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.5</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -474,7 +487,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.4'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.5'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -496,37 +509,55 @@ $('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmM
 $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
 // ---- welcome ----
 (function(){const w=$('wl');if(!w)return;
- const R=document.documentElement,cv=$('wc'),ctx=cv.getContext('2d'),sv=$('wsv');
- let W,H,dpr,P=[],snow=[],fin=false,t0=0,raf=0,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
- const FONT='Inter,system-ui,-apple-system,Segoe UI,sans-serif',T_FIRE=750,T_TXT_IN=2500,T_TXT_OUT=4700,T_DONE=5700,rnd=Math.random;
+ const R=document.documentElement,cv=$('wc'),ctx=cv.getContext('2d'),sv=$('wsv'),rb=$('rb'),wr=$('wr'),wt=$('wt');
+ let W,H,dpr,P=[],snow=[],fin=false,t0=0,raf=0,tD=1e9,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const FONT='Inter,system-ui,-apple-system,Segoe UI,sans-serif',rnd=Math.random,T={launch:1200,apex:1950,land:2700,hold:5600,end:7300};
  const done=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);w.classList.add('out');setTimeout(()=>w.remove(),800)};
  w.onclick=done;
- function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
- const fs=()=>{const a=Math.min(W*.07,H*.11),b=Math.min(W*.14,H*.25);return[a,b,H*.34]};
- function text(a,c){c=c||ctx;const[f1,f2,cy]=fs();c.globalAlpha=a;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
-  c.font='800 '+f1+'px '+FONT;c.fillText('Welcome to',W/2,cy-f2*.6);c.font='900 '+f2+'px '+FONT;c.fillText('JNT Portal',W/2,cy+f1*.4);c.globalAlpha=1}
- function build(){const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
-  text(1,o);
-  const d=o.getImageData(0,0,W,H).data,st=Math.max(5,Math.round(W/300)),m=sv.querySelector('#mz').getBoundingClientRect(),mx=m.left+m.width/2,my=m.top+m.height/2;
-  for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){if(d[((y|0)*W+(x|0))*4+3]>140){const jx=(rnd()-.5)*st*.5,jy=(rnd()-.5)*st*.5;
-   P.push({tx:x+jx,ty:y+jy,x0:mx+(rnd()-.5)*14,y0:my+(rnd()-.5)*14,cx:(mx+x)/2+(rnd()-.5)*W*.12,cy:Math.min(my,y)-H*(.12+rnd()*.2),dl:T_FIRE+(x/W)*900+rnd()*450,du:620+rnd()*380,r:st*.34+rnd()*st*.22,vx:(rnd()-.5)*.09,vy:.02+rnd()*.06,ph:rnd()*6})}}
-  for(let i=0;i<70;i++)snow.push({x:rnd()*W,y:rnd()*H,r:1.5+rnd()*2.5,v:.015+rnd()*.03,ph:rnd()*6})}
- const eo=u=>1-Math.pow(1-u,3);
+ function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);wr.setAttribute('viewBox','0 0 '+W+' '+H)}
+ const A=(el,kf,o)=>el.animate(kf,Object.assign({fill:'forwards',easing:'ease'},o));
+ const later=(f,ms)=>setTimeout(()=>{if(!fin)f()},ms);
+ function buildDissolve(){ // sample the real text from the DOM into snow particles
+  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');o.fillStyle='#fff';o.textAlign='center';o.textBaseline='alphabetic';
+  [['l1','800'],['l2','900']].forEach(([c,wt_])=>{const e=wt.querySelector('.'+c),r=e.getBoundingClientRect(),cs=getComputedStyle(e);o.font=wt_+' '+cs.fontSize+' '+FONT;
+   const m=o.measureText(e.textContent);o.fillText(e.textContent,r.left+r.width/2,r.top+parseFloat(cs.fontSize)*.86)});
+  const d=o.getImageData(0,0,W,H).data,st=Math.max(5,Math.round(W/300));
+  for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st)if(d[((y|0)*W+(x|0))*4+3]>140)P.push({x:x+(rnd()-.5)*st*.5,y:y+(rnd()-.5)*st*.5,r:st*.34+rnd()*st*.22,vx:(rnd()-.5)*.09,vy:.02+rnd()*.06,ph:rnd()*6})}
  function frame(now){if(fin)return;if(!t0)t0=now;const t=now-t0;ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();for(const s of snow){const y=(s.y+t*s.v)%(H+10),x=s.x+Math.sin(t/900+s.ph)*14;ctx.moveTo(x+s.r,y);ctx.arc(x,y,s.r,0,6.3)}ctx.fill();
-  const out=t>T_TXT_OUT;ctx.fillStyle='#fff';ctx.beginPath();
-  for(const p of P){let x,y,a=1;
-   if(t<p.dl)continue;
-   if(!out||t<T_TXT_OUT+p.ph*30){const u=Math.min(1,(t-p.dl)/p.du),e=eo(u),i=1-e;x=i*i*p.x0+2*i*e*p.cx+e*e*p.tx;y=i*i*p.y0+2*i*e*p.cy+e*e*p.ty}
-   else{const q=t-(T_TXT_OUT+p.ph*30);x=p.tx+p.vx*q*3+Math.sin(q/260+p.ph)*10*(q/900);y=p.ty+p.vy*q*q/14;a=Math.max(0,1-q/950);if(a<=0)continue}
-   const r=p.r*(t<p.dl+p.du?1+.5*Math.sin(Math.min(1,(t-p.dl)/p.du)*3.1):1)*(out?a:1);ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.3)}
-  ctx.fill();
-  if(t>T_TXT_IN&&t<T_TXT_OUT+250){const a=t<T_TXT_IN+600?(t-T_TXT_IN)/600:t>T_TXT_OUT?Math.max(0,1-(t-T_TXT_OUT)/250):1;text(a)}
-  if(t>T_DONE)return done();raf=requestAnimationFrame(frame)}
+  ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();for(const s of snow){const y=(s.y+t*s.v)%(H+10),x=s.x+Math.sin(t/900+s.ph)*14;ctx.moveTo(x+s.r,y);ctx.arc(x,y,s.r,0,6.3)}ctx.fill();
+  if(t>tD){ctx.beginPath();for(const p of P){const q=t-tD+p.ph*40,a=1-q/1000;if(a<=0)continue;const x=p.x+p.vx*q*3+Math.sin(q/260+p.ph)*10*(q/900),y=p.y+p.vy*q*q/14,r=p.r*a;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.3)}ctx.fill()}
+  if(t>T.end)return done();raf=requestAnimationFrame(frame)}
+ function ribbon(){ // starts at the star, loops over the text, ends on the right
+  const sr=$('star').getBoundingClientRect(),ax=sr.left+sr.width/2,ay=sr.top+sr.height/2,l2=wt.querySelector('.l2').getBoundingClientRect(),cy=l2.top+l2.height*.5,fh=l2.height;
+  rb.setAttribute('stroke-width',Math.max(14,fh*.2));
+  rb.setAttribute('d',`M${ax},${ay} C${ax+W*.04},${ay-H*.22} ${W*.78},${cy-fh*1.15} ${W*.5},${cy-fh*.95} S${W*.13},${cy-fh*.75} ${W*.15},${cy-fh*.05} S${W*.42},${cy+fh*.32} ${W*.86},${cy+fh*.12}`);
+  A(rb,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:950,easing:'cubic-bezier(.5,0,.3,1)'});
+  later(()=>A(rb,[{strokeDashoffset:0},{strokeDashoffset:-1}],{duration:850,easing:'cubic-bezier(.6,0,.4,1)'}),1250)}
+ function play(){
+  const tk=$('tk'),fy=$('fy'),bar=$('bar'),tre=$('tre'),l1=wt.querySelector('.l1'),l2=wt.querySelector('.l2');
+  // idle breathing
+  A(tk,[{transform:'translateY(0)'},{transform:'translateY(2px)'},{transform:'translateY(0)'}],{duration:1400,iterations:1,delay:0});
+  // squash then launch
+  later(()=>A(tk,[{transform:'translateY(0)'},{transform:'translateY(7px)'},{transform:'translateY(0)'}],{duration:260}),T.launch-120);
+  later(()=>{A(fy,[
+   {transform:'translate(160px,112px) rotate(-25deg)'},
+   {transform:'translate(188px,62px) rotate(-72deg)',offset:.22},
+   {transform:'translate(240px,26px) rotate(-18deg)',offset:.5},
+   {transform:'translate(214px,66px) rotate(8deg)',offset:.78},
+   {transform:'translate(166px,84px) rotate(16deg)'}],{duration:T.land-T.launch,easing:'cubic-bezier(.3,.7,.4,1)'});
+   A(bar,[{opacity:1},{opacity:1,offset:.45},{opacity:0,offset:.58},{opacity:0}],{duration:T.land-T.launch,easing:'linear'});
+   A(tre,[{opacity:0},{opacity:0,offset:.45},{opacity:1,offset:.58},{opacity:1}],{duration:T.land-T.launch,easing:'linear'})},T.launch);
+  later(ribbon,T.apex);
+  later(()=>A(l2,[{clipPath:'inset(-15% 100% -15% 0)'},{clipPath:'inset(-15% 0% -15% 0)'}],{duration:650,easing:'cubic-bezier(.5,0,.2,1)'}),T.apex+400);
+  later(()=>A(l1,[{clipPath:'inset(-15% 100% -15% 0)'},{clipPath:'inset(-15% 0% -15% 0)'}],{duration:500,easing:'cubic-bezier(.5,0,.2,1)'}),T.apex+720);
+  later(()=>A(tk,[{transform:'translateY(0)'},{transform:'translateY(8px)'},{transform:'translateY(-2px)'},{transform:'translateY(0)'}],{duration:420}),T.land-80);
+  later(()=>{buildDissolve();tD=performance.now()-t0;[l1,l2].forEach(e=>A(e,[{opacity:1},{opacity:0}],{duration:220}));
+   A(fy,[{opacity:1},{opacity:0}],{duration:600,delay:300});A(tk,[{opacity:1},{opacity:0}],{duration:600,delay:300})},T.hold)}
  function start(){size();
-  if(lite){cv.style.display='none';sv.style.display='none';const h=document.createElement('div');h.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(40px,10vw,120px)/1 '+FONT;h.innerHTML='<div><div style="font-size:.35em;font-weight:800;margin-bottom:.2em">Welcome to</div>JNT Portal</div>';w.appendChild(h);setTimeout(done,1500);return}
-  (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('900 40px Inter'),new Promise(r=>setTimeout(r,400))]):Promise.resolve()).then(()=>{if(fin)return;build();raf=requestAnimationFrame(frame)});
-  addEventListener('resize',()=>{if(!fin){size()}})}
+  if(lite){cv.style.display='none';sv.style.display='none';wr.style.display='none';wt.style.top='50%';wt.querySelectorAll('div').forEach(d=>d.style.clipPath='none');setTimeout(done,1500);return}
+  for(let i=0;i<70;i++)snow.push({x:rnd()*W,y:rnd()*H,r:1.5+rnd()*2.5,v:.015+rnd()*.03,ph:rnd()*6});
+  (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('900 40px Inter'),new Promise(r=>setTimeout(r,400))]):Promise.resolve()).then(()=>{if(fin)return;play();raf=requestAnimationFrame(frame)});
+  addEventListener('resize',()=>{if(!fin)size()})}
  if(R.classList.contains('locked'))addEventListener('jt-unlocked',start,{once:true});else start()})();
 // ---- palette ----
 let pi=0,pl=[];function pal(open){const p=$('pal');p.style.display=open?'flex':'none';if(open){$('pq').value='';pr();$('pq').focus()}}
