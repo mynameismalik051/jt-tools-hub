@@ -312,6 +312,7 @@ h1{-webkit-text-fill-color:var(--ink);color:var(--ink)}.lead{color:var(--ink2)}.
 .bk{background:rgba(255,255,255,.6);border-color:rgba(60,45,15,.2);color:var(--ink)}
 #stage>div:not(.raw),#stage>div:not(.raw)[data-own]{background:#1d1712!important;border:1px solid rgba(60,45,15,.35)!important;box-shadow:0 18px 40px rgba(60,40,10,.25)!important}
 .ph small,.ph p,.cnt small{color:var(--ink2)}.ph h2,.cnt{color:var(--ink)}
+.pill i,.pill.bad i,.kv i,.kv i.w,.kv i.x{background:#e4001b!important;box-shadow:0 0 8px rgba(228,0,27,.55)!important;width:8px;height:8px}
 /* PIN gate on paper */
 #gate{background:var(--paper)}#gate:before{display:none}
 #gate .gb{background:#fff;border:1px solid rgba(60,45,15,.12);box-shadow:0 30px 70px rgba(60,40,10,.22);border-radius:10px;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -379,7 +380,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v11.1</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v11.2</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -502,7 +503,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v11.1'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v11.2'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -585,7 +586,7 @@ $('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){JT.openJms()}
  function draw(n,mv){x.clearRect(0,0,W,H);x.drawImage(off,0,0);x.strokeStyle='rgba(228,0,27,.5)';x.lineWidth=2*D;x.setLineDash([2*D,8*D]);x.lineCap='round';x.lineDashOffset=-n*.02;
   for(const p of P){x.beginPath();x.moveTo(p.ax,p.ay);x.quadraticCurveTo(p.mx,p.my,p.bx,p.by);x.stroke()}x.setLineDash([]);
   for(const t of tr){if(mv){t.t+=t.s;if(t.t>1)t.t=0}const[px,py,dx,dy]=q(t.p,t.t),a=Math.atan2(dy,dx);x.save();x.translate(px,py);x.rotate(a);x.fillStyle='#e4001b';x.fillRect(-9*D,-5*D,14*D,10*D);x.fillStyle='#2a2418';x.fillRect(5*D,-4*D,6*D,8*D);x.restore()}
-  for(const [cx,cy] of C){const X=cx*W,Y=cy*H;x.fillStyle='#2a2418';x.beginPath();x.arc(X,Y,6*D,0,6.3);x.fill();x.fillStyle='#f1e9d6';x.beginPath();x.arc(X,Y,2.5*D,0,6.3);x.fill()}}
+  for(const [cx,cy] of C){const X=cx*W,Y=cy*H;x.fillStyle='rgba(228,0,27,.18)';x.beginPath();x.arc(X,Y,11*D,0,6.3);x.fill();x.fillStyle='#e4001b';x.beginPath();x.arc(X,Y,6*D,0,6.3);x.fill();x.fillStyle='#f1e9d6';x.beginPath();x.arc(X,Y,2.5*D,0,6.3);x.fill()}}
  function loop(n){raf=0;if(document.hidden)return;if(R.classList.contains('lite')){draw(0,false);run=false;return}draw(n,true);raf=requestAnimationFrame(loop)}
  function go(){if(!raf){run=true;raf=requestAnimationFrame(loop)}}
  build();go();addEventListener('resize',()=>{build();go()});document.addEventListener('visibilitychange',go);
