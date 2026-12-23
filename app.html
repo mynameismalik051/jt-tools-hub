@@ -283,7 +283,6 @@ html.tr .bgl:before{animation-play-state:paused}
 #wt .l2{font-size:min(14.5vw,25vh);font-weight:900;letter-spacing:-.045em;line-height:.98;clip-path:inset(-15% 100% -15% 0)}
 #wr{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
 #wsv{position:absolute;z-index:4;left:50%;bottom:3vh;width:min(54vw,540px);transform:translateX(-50%);overflow:visible;pointer-events:none}
-#fy{transform-origin:0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
 <form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
@@ -339,15 +338,15 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
 </script>
 
 <div id="wl"><canvas id="wc"></canvas><div id="wt"><div class="l1">Welcome to</div><div class="l2">JNT Portal</div></div>
-<svg id="wr" aria-hidden="true"><path id="rb" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+<svg id="wr" aria-hidden="true"><path id="rb" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <svg id="wsv" viewBox="0 0 320 210" aria-hidden="true">
 <path d="M20 150l14-24 14 24zM42 150l16-30 16 30zM256 150l16-30 16 30zM280 150l12-20 12 20z" fill="rgba(255,255,255,.22)"/>
 <ellipse cx="160" cy="188" rx="124" ry="13" fill="#fff"/><ellipse cx="84" cy="183" rx="30" ry="6" fill="#fff"/><ellipse cx="246" cy="184" rx="26" ry="5" fill="#fff"/>
 <g id="tk"><rect x="76" y="136" width="168" height="48" rx="24" fill="#3b0009"/>
 <g fill="#fff" stroke="#3b0009" stroke-width="5"><circle cx="106" cy="160" r="11"/><circle cx="138" cy="160" r="11"/><circle cx="170" cy="160" r="11"/><circle cx="202" cy="160" r="11"/></g><g fill="#ff2d45"><circle cx="106" cy="160" r="4"/><circle cx="138" cy="160" r="4"/><circle cx="170" cy="160" r="4"/><circle cx="202" cy="160" r="4"/></g>
 <rect x="124" y="126" width="72" height="18" rx="9" fill="#fff" stroke="#3b0009" stroke-width="6"/></g>
-<g id="fy" style="transform:translate(160px,112px) rotate(-25deg)">
-<g id="bar"><rect x="-50" y="-20" width="100" height="40" rx="20" fill="#fff" stroke="#3b0009" stroke-width="6"/><rect x="14" y="-20" width="22" height="40" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><path d="M-34 -8h30" stroke="#ffd2d8" stroke-width="5" stroke-linecap="round"/></g>
+<g id="fy">
+<g id="bar" transform="rotate(-90)"><rect x="-50" y="-20" width="100" height="40" rx="20" fill="#fff" stroke="#3b0009" stroke-width="6"/><rect x="14" y="-20" width="22" height="40" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><path d="M-34 -8h30" stroke="#ffd2d8" stroke-width="5" stroke-linecap="round"/></g>
 <g id="tre" opacity="0"><g transform="translate(0,58)"><rect x="-9" y="-6" width="18" height="18" rx="3" fill="#ff8a6b" stroke="#3b0009" stroke-width="5"/>
 <path d="M-40 -6L40 -6L0 -54Z" fill="#ffe9ec" stroke="#3b0009" stroke-width="6" stroke-linejoin="round"/><path d="M-31 -38L31 -38L0 -80Z" fill="#ffe9ec" stroke="#3b0009" stroke-width="6" stroke-linejoin="round"/><path d="M-23 -66L23 -66L0 -106Z" fill="#ffe9ec" stroke="#3b0009" stroke-width="6" stroke-linejoin="round"/>
 <path d="M-24 -20q24 -10 48 0M-18 -50q18 -8 36 0" fill="none" stroke="#ff2d45" stroke-width="5" stroke-linecap="round"/>
@@ -364,7 +363,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.5</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.6</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -487,7 +486,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.5'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.6'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -509,55 +508,62 @@ $('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmM
 $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
 // ---- welcome ----
 (function(){const w=$('wl');if(!w)return;
- const R=document.documentElement,cv=$('wc'),ctx=cv.getContext('2d'),sv=$('wsv'),rb=$('rb'),wr=$('wr'),wt=$('wt');
- let W,H,dpr,P=[],snow=[],fin=false,t0=0,raf=0,tD=1e9,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
- const FONT='Inter,system-ui,-apple-system,Segoe UI,sans-serif',rnd=Math.random,T={launch:1200,apex:1950,land:2700,hold:5600,end:7300};
+ // One clock drives everything (tank, tree, ribbon, text, snow) so motion stays in sync and smooth.
+ const R=document.documentElement,cv=$('wc'),ctx=cv.getContext('2d'),sv=$('wsv'),rb=$('rb'),wr=$('wr'),wt=$('wt'),tk=$('tk'),fy=$('fy'),bar=$('bar'),tre=$('tre'),l1=wt.querySelector('.l1'),l2=wt.querySelector('.l2');
+ let W,H,dpr,P=[],snow=[],fin=false,t0=0,raf=0,tD=1e9,S=null,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const FONT='Inter,system-ui,-apple-system,Segoe UI,sans-serif',rnd=Math.random,T={launch:1250,fly:2100,hold:6000,end:7600};
+ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>(x=cl(x),x*x*(3-2*x)),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  const done=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);w.classList.add('out');setTimeout(()=>w.remove(),800)};
  w.onclick=done;
- function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);wr.setAttribute('viewBox','0 0 '+W+' '+H)}
- const A=(el,kf,o)=>el.animate(kf,Object.assign({fill:'forwards',easing:'ease'},o));
- const later=(f,ms)=>setTimeout(()=>{if(!fin)f()},ms);
- function buildDissolve(){ // sample the real text from the DOM into snow particles
-  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');o.fillStyle='#fff';o.textAlign='center';o.textBaseline='alphabetic';
-  [['l1','800'],['l2','900']].forEach(([c,wt_])=>{const e=wt.querySelector('.'+c),r=e.getBoundingClientRect(),cs=getComputedStyle(e);o.font=wt_+' '+cs.fontSize+' '+FONT;
-   const m=o.measureText(e.textContent);o.fillText(e.textContent,r.left+r.width/2,r.top+parseFloat(cs.fontSize)*.86)});
+ function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);wr.setAttribute('viewBox','0 0 '+W+' '+H);
+  const tw=Math.round(Math.min(W*.54,540));sv.style.width=tw+'px';sv.style.left=Math.round((W-tw)/2)+'px';sv.style.transform='none';sv.style.bottom=Math.round(H*.03)+'px'}
+ // ---- geometry: path the tree flies along (the ribbon is its trail) ----
+ function plan(){const r=sv.getBoundingClientRect(),k=r.width/320,U=(x,y)=>[r.left+x*k,r.top+y*k],l2r=l2.getBoundingClientRect(),cy=l2r.top+l2r.height/2,fh=l2r.height,ty=l2r.top;
+  const s0=U(160,112),e0=U(166,70);
+  const pts=[s0,[s0[0]+W*.1,s0[1]-H*.14],[W*.56,ty-fh*.42],[W*.2,cy-fh*.42],[W*.13,cy+fh*.02],[W*.4,cy+fh*.3],[W*.84,cy+fh*.05],[W*.74,cy+fh*.78],[e0[0]+W*.03,e0[1]-H*.1],e0];
+  let d='M'+pts[0];for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+   d+=' C'+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].join(',')}
+  const pa=document.createElementNS('http://www.w3.org/2000/svg','path');pa.setAttribute('d',d);wr.appendChild(pa);const L=pa.getTotalLength(),N=360,pt=[];
+  let prev=null;for(let i=0;i<=N;i++){const q=pa.getPointAtLength(L*i/N),q2=pa.getPointAtLength(Math.min(L,L*i/N+2)),q1=pa.getPointAtLength(Math.max(0,L*i/N-2));let a=Math.atan2(q2.y-q1.y,q2.x-q1.x);
+   if(prev!==null)while(a-prev>Math.PI)a-=2*Math.PI;while(prev!==null&&a-prev<-Math.PI)a+=2*Math.PI;prev=a;pt.push([q.x,q.y,a])}
+  wr.removeChild(pa);rb.setAttribute('stroke-width',Math.max(14,fh*.2));
+  S={r,k,pt,N,fh,cy,L}}
+ const at=h=>{const f=cl(h)*S.N,i=Math.min(S.N-1,Math.floor(f)),u=f-i,a=S.pt[i],b=S.pt[i+1];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]};
+ const FINAL=-75*Math.PI/180;
+ function buildDissolve(){const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');o.fillStyle='#fff';o.textAlign='center';o.textBaseline='alphabetic';
+  [[l1,'800'],[l2,'900']].forEach(([e,wt_])=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);o.font=wt_+' '+cs.fontSize+' '+FONT;o.fillText(e.textContent,r.left+r.width/2,r.top+parseFloat(cs.fontSize)*.86)});
   const d=o.getImageData(0,0,W,H).data,st=Math.max(5,Math.round(W/300));
   for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st)if(d[((y|0)*W+(x|0))*4+3]>140)P.push({x:x+(rnd()-.5)*st*.5,y:y+(rnd()-.5)*st*.5,r:st*.34+rnd()*st*.22,vx:(rnd()-.5)*.09,vy:.02+rnd()*.06,ph:rnd()*6})}
- function frame(now){if(fin)return;if(!t0)t0=now;const t=now-t0;ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();for(const s of snow){const y=(s.y+t*s.v)%(H+10),x=s.x+Math.sin(t/900+s.ph)*14;ctx.moveTo(x+s.r,y);ctx.arc(x,y,s.r,0,6.3)}ctx.fill();
-  if(t>tD){ctx.beginPath();for(const p of P){const q=t-tD+p.ph*40,a=1-q/1000;if(a<=0)continue;const x=p.x+p.vx*q*3+Math.sin(q/260+p.ph)*10*(q/900),y=p.y+p.vy*q*q/14,r=p.r*a;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.3)}ctx.fill()}
+ function frame(now){if(fin)return;if(!t0)t0=now;const t=now-t0;
+  // ---- tank + tree ----
+  const u=cl((t-T.launch)/T.fly),h=eio(u),k=S.k,r=S.r;
+  let sq=0;if(t<T.launch-150)sq=Math.sin(t/700)*1.2;else if(t<T.launch+120)sq=sm((t-(T.launch-150))/270)*7;else if(t<T.launch+420)sq=7*(1-sm((t-T.launch-120)/300));
+  const tl=t-(T.launch+T.fly);if(tl>0)sq=Math.exp(-tl/130)*Math.sin(tl/55)*9;           // landing bounce
+  tk.setAttribute('transform','translate(0 '+sq.toFixed(2)+')');
+  const p=at(h);let ang=p[2];                                                          // axis angle (tree/barrel point along the flight)
+  const fa=FINAL+2*Math.PI*Math.round((ang-FINAL)/(2*Math.PI)),up=sm((u-.1)/.25)*.62,b=sm((u-.8)/.2);ang=ang*(1-up)+fa*up;ang=ang*(1-b)+fa*b;
+  let x=(p[0]-r.left)/k,y=(p[1]-r.top)/k;
+  if(u<=0){x=160;y=112+sq*.4}else if(u>=1){const sw=Math.sin(t/900)*1.5*Math.PI/180;ang=fa+sw}
+  fy.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+((ang*180/Math.PI)+90).toFixed(2)+')');
+  const sw_=sm((u-.02)/.1);bar.setAttribute('opacity',(1-sw_).toFixed(3));tre.setAttribute('opacity',sw_.toFixed(3));
+  // ---- ribbon: trail of the star, then it winds back in ----
+  const tail=u<.45?0:eio((u-.45)/.55)*h;
+  if(h-tail>.003&&u>0){const st=[S.r.left+ x*k+Math.cos(ang)*74*k, S.r.top+y*k+Math.sin(ang)*74*k],i0=Math.floor(tail*S.N),i1=Math.floor(h*S.N);let d='M'+S.pt[i0][0].toFixed(1)+','+S.pt[i0][1].toFixed(1);
+   for(let i=i0+1;i<=i1;i++)d+='L'+S.pt[i][0].toFixed(1)+','+S.pt[i][1].toFixed(1);d+='L'+st[0].toFixed(1)+','+st[1].toFixed(1);rb.setAttribute('d',d);rb.style.display=''}else rb.style.display='none';
+  // ---- text: wiped in behind the ribbon ----
+  const c2=sm((u-.5)/.3),c1=sm((u-.6)/.28);
+  if(t<T.hold){l2.style.clipPath='inset(-15% '+((1-c2)*100).toFixed(2)+'% -15% 0)';l1.style.clipPath='inset(-15% '+((1-c1)*100).toFixed(2)+'% -15% 0)'}
+  // ---- canvas: snow, then the melting text ----
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();for(const s of snow){const yy=(s.y+t*s.v)%(H+10),xx=s.x+Math.sin(t/900+s.ph)*14;ctx.moveTo(xx+s.r,yy);ctx.arc(xx,yy,s.r,0,6.3)}ctx.fill();
+  if(t>=T.hold&&tD>1e8){buildDissolve();tD=t;l1.style.opacity=l2.style.opacity=0}
+  if(tD<1e8){ctx.beginPath();for(const q of P){const m=t-tD+q.ph*40,a=1-m/1000;if(a<=0)continue;const xx=q.x+q.vx*m*3+Math.sin(m/260+q.ph)*10*(m/900),yy=q.y+q.vy*m*m/14,rr=q.r*a;ctx.moveTo(xx+rr,yy);ctx.arc(xx,yy,rr,0,6.3)}ctx.fill();
+   const fo=1-sm((t-tD-250)/600);sv.style.opacity=fo;}
   if(t>T.end)return done();raf=requestAnimationFrame(frame)}
- function ribbon(){ // starts at the star, loops over the text, ends on the right
-  const sr=$('star').getBoundingClientRect(),ax=sr.left+sr.width/2,ay=sr.top+sr.height/2,l2=wt.querySelector('.l2').getBoundingClientRect(),cy=l2.top+l2.height*.5,fh=l2.height;
-  rb.setAttribute('stroke-width',Math.max(14,fh*.2));
-  rb.setAttribute('d',`M${ax},${ay} C${ax+W*.04},${ay-H*.22} ${W*.78},${cy-fh*1.15} ${W*.5},${cy-fh*.95} S${W*.13},${cy-fh*.75} ${W*.15},${cy-fh*.05} S${W*.42},${cy+fh*.32} ${W*.86},${cy+fh*.12}`);
-  A(rb,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:950,easing:'cubic-bezier(.5,0,.3,1)'});
-  later(()=>A(rb,[{strokeDashoffset:0},{strokeDashoffset:-1}],{duration:850,easing:'cubic-bezier(.6,0,.4,1)'}),1250)}
- function play(){
-  const tk=$('tk'),fy=$('fy'),bar=$('bar'),tre=$('tre'),l1=wt.querySelector('.l1'),l2=wt.querySelector('.l2');
-  // idle breathing
-  A(tk,[{transform:'translateY(0)'},{transform:'translateY(2px)'},{transform:'translateY(0)'}],{duration:1400,iterations:1,delay:0});
-  // squash then launch
-  later(()=>A(tk,[{transform:'translateY(0)'},{transform:'translateY(7px)'},{transform:'translateY(0)'}],{duration:260}),T.launch-120);
-  later(()=>{A(fy,[
-   {transform:'translate(160px,112px) rotate(-25deg)'},
-   {transform:'translate(188px,62px) rotate(-72deg)',offset:.22},
-   {transform:'translate(240px,26px) rotate(-18deg)',offset:.5},
-   {transform:'translate(214px,66px) rotate(8deg)',offset:.78},
-   {transform:'translate(166px,84px) rotate(16deg)'}],{duration:T.land-T.launch,easing:'cubic-bezier(.3,.7,.4,1)'});
-   A(bar,[{opacity:1},{opacity:1,offset:.45},{opacity:0,offset:.58},{opacity:0}],{duration:T.land-T.launch,easing:'linear'});
-   A(tre,[{opacity:0},{opacity:0,offset:.45},{opacity:1,offset:.58},{opacity:1}],{duration:T.land-T.launch,easing:'linear'})},T.launch);
-  later(ribbon,T.apex);
-  later(()=>A(l2,[{clipPath:'inset(-15% 100% -15% 0)'},{clipPath:'inset(-15% 0% -15% 0)'}],{duration:650,easing:'cubic-bezier(.5,0,.2,1)'}),T.apex+400);
-  later(()=>A(l1,[{clipPath:'inset(-15% 100% -15% 0)'},{clipPath:'inset(-15% 0% -15% 0)'}],{duration:500,easing:'cubic-bezier(.5,0,.2,1)'}),T.apex+720);
-  later(()=>A(tk,[{transform:'translateY(0)'},{transform:'translateY(8px)'},{transform:'translateY(-2px)'},{transform:'translateY(0)'}],{duration:420}),T.land-80);
-  later(()=>{buildDissolve();tD=performance.now()-t0;[l1,l2].forEach(e=>A(e,[{opacity:1},{opacity:0}],{duration:220}));
-   A(fy,[{opacity:1},{opacity:0}],{duration:600,delay:300});A(tk,[{opacity:1},{opacity:0}],{duration:600,delay:300})},T.hold)}
  function start(){size();
   if(lite){cv.style.display='none';sv.style.display='none';wr.style.display='none';wt.style.top='50%';wt.querySelectorAll('div').forEach(d=>d.style.clipPath='none');setTimeout(done,1500);return}
   for(let i=0;i<70;i++)snow.push({x:rnd()*W,y:rnd()*H,r:1.5+rnd()*2.5,v:.015+rnd()*.03,ph:rnd()*6});
-  (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('900 40px Inter'),new Promise(r=>setTimeout(r,400))]):Promise.resolve()).then(()=>{if(fin)return;play();raf=requestAnimationFrame(frame)});
-  addEventListener('resize',()=>{if(!fin)size()})}
+  (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('900 40px Inter'),new Promise(r=>setTimeout(r,400))]):Promise.resolve()).then(()=>{if(fin)return;plan();raf=requestAnimationFrame(frame)});
+  addEventListener('resize',()=>{if(!fin){size();plan()}})}
  if(R.classList.contains('locked'))addEventListener('jt-unlocked',start,{once:true});else start()})();
 // ---- palette ----
 let pi=0,pl=[];function pal(open){const p=$('pal');p.style.display=open?'flex':'none';if(open){$('pq').value='';pr();$('pq').focus()}}
