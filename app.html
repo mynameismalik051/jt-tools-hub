@@ -263,19 +263,21 @@ html.tr .bgl:before{animation-play-state:paused}
 .kv i:after,.pill i:after,.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.45;pointer-events:none;will-change:transform,opacity;animation:ring 2.2s ease-out infinite}
 .disc:after{background:#d7ea6a;animation-duration:3.2s}
 @keyframes ring{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(3.2);opacity:0}}
-/* ===== welcome: Gold Luxe ===== */
-#wl{background:radial-gradient(90% 80% at 50% 45%,#1d1608,#080604 70%);color:#f6e7bb}
-#wl .gfr{position:absolute;left:6vmin;top:6vmin;width:calc(100% - 12vmin);height:calc(100% - 12vmin);overflow:visible}
-#wl .gfr rect{fill:none;stroke:#c9a24a;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
-#wl .gst{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-#wl .glg{width:74px;height:74px;border-radius:20px;object-fit:cover;margin:0 auto 30px;display:block;box-shadow:0 0 0 1.5px #c9a24a,0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(201,162,74,.25);opacity:0}
-#wl .gw{font:500 clamp(11px,1.3vw,16px)/1 Inter,system-ui,sans-serif;letter-spacing:.7em;text-transform:uppercase;color:#c9a24a;margin:0 0 22px .7em;opacity:0}
-#wl .gln{overflow:hidden;padding:.1em .1em .2em;margin:-.1em -.1em -.2em}
-#wl .gt{font-family:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:clamp(46px,11vw,176px);font-weight:600;letter-spacing:-.02em;line-height:1;display:inline-flex}
-#wl .gt span{display:inline-block;opacity:0;transform:translateY(110%);background:linear-gradient(100deg,#8c6a1f 0,#e9cd83 28%,#fff3c4 40%,#c9a24a 55%,#8c6a1f 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
-#wl .gdv{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:28px;opacity:0}#wl .gdv i{height:1px;width:0;background:#c9a24a}#wl .gdv b{width:8px;height:8px;rotate:45deg;background:#c9a24a}
-#wl .gtg{margin-top:18px;font:400 clamp(12px,1.2vw,15px)/1 Inter,system-ui,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:rgba(246,231,187,.6);opacity:0}
-#wl .gsp{position:absolute}#gsp div{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3c4;box-shadow:0 0 12px 3px #e9cd83;opacity:0}
+/* ===== welcome: Route Network ===== */
+#wl{background:radial-gradient(90% 80% at 50% 50%,#0b2438,#050d16);color:#e6fbff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#wsvg{position:absolute;inset:0;width:100%;height:100%}
+#wsvg .gr{stroke:rgba(120,220,255,.07);stroke-width:1}
+#wsvg .rt{fill:none;stroke:#2dd4ff;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 6px #2dd4ff)}
+#wsvg .rt2{fill:none;stroke:rgba(45,212,255,.25);stroke-width:1.2}
+#wsvg .nd{fill:#0a1c2c;stroke:#2dd4ff;stroke-width:2}#wsvg .pl{fill:none;stroke:#2dd4ff;stroke-width:1.5;opacity:0}
+#wsvg .lb{fill:#8fd8ee;font:600 15px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#wsvg .ng{transform-box:fill-box;transform-origin:center;opacity:0}
+#wtr{fill:#ffb347;filter:drop-shadow(0 0 14px #ffb347);opacity:0}
+#wl .rc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+#wl .rbk{background:radial-gradient(closest-side,rgba(5,13,22,.82),transparent);padding:6vh 6vw}
+#wl .rlg{width:64px;height:64px;border-radius:18px;object-fit:cover;margin:0 auto 22px;display:block;box-shadow:0 0 0 1.5px #2dd4ff,0 0 40px rgba(45,212,255,.35);opacity:0}
+#wl .rw{font-size:clamp(12px,1.5vw,19px);letter-spacing:.55em;text-transform:uppercase;color:#2dd4ff;margin:0 0 14px .55em;opacity:0}
+#wl .rt{font-size:clamp(44px,10.5vw,168px);font-weight:800;letter-spacing:-.05em;line-height:1;opacity:0;text-shadow:0 0 50px rgba(45,212,255,.45)}#wl .rt b{color:#ffb347;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
 <form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
@@ -330,13 +332,8 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
 })();
 </script>
 
-<div id="wl"><svg class="gfr" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="1"/></svg><div id="gsp"></div>
-<div class="gst"><div><img class="glg" src="assets/jt-logo.jpg" alt="J&amp;T"><div class="gw">Welcome to</div><div class="gln"><div class="gt" id="gt">JNT Portal</div></div><div class="gdv"><i></i><b></b><i></i></div><div class="gtg">Premium logistics tools</div></div></div></div>
-<svg id="wsv" viewBox="0 0 320 210" aria-hidden="true"><g class="tr"><path d="M22 150l14-24 14 24zM44 150l16-30 16 30zM250 150l16-30 16 30zM274 150l12-20 12 20z" fill="rgba(255,255,255,.22)"/></g>
-<ellipse cx="160" cy="186" rx="118" ry="13" fill="#fff"/><ellipse cx="86" cy="181" rx="30" ry="6" fill="#fff"/><ellipse cx="240" cy="182" rx="26" ry="5" fill="#fff"/>
-<g id="cn" style="transform-origin:160px 130px"><g id="cb"><rect x="136" y="62" width="48" height="82" rx="12" fill="#fff" stroke="#3b0009" stroke-width="6"/><rect x="132" y="56" width="56" height="18" rx="9" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><rect x="136" y="98" width="48" height="16" fill="#ff2d45" stroke="#3b0009" stroke-width="6"/><path d="M146 84v18" stroke="#ffd2d8" stroke-width="5" stroke-linecap="round"/><circle id="mz" cx="160" cy="54" r="3" fill="none"/></g></g>
-<rect x="76" y="132" width="168" height="48" rx="24" fill="#3b0009"/><g fill="#fff" stroke="#3b0009" stroke-width="5"><circle cx="106" cy="156" r="11"/><circle cx="138" cy="156" r="11"/><circle cx="170" cy="156" r="11"/><circle cx="202" cy="156" r="11"/></g><g fill="#ff2d45"><circle cx="106" cy="156" r="4"/><circle cx="138" cy="156" r="4"/><circle cx="170" cy="156" r="4"/><circle cx="202" cy="156" r="4"/></g>
-<rect x="128" y="124" width="64" height="16" rx="8" fill="#fff" stroke="#3b0009" stroke-width="6"/></svg></div>
+<div id="wl"><svg id="wsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="wgr"></g><g id="wrt"></g><g id="wnd"></g><circle id="wtr" r="9" cx="-50" cy="-50"/></svg>
+<div class="rc"><div class="rbk"><img class="rlg" src="assets/jt-logo.jpg" alt="J&amp;T"><div class="rw">Welcome to</div><div class="rt">JNT <b>Portal</b></div></div></div></div>
 <div class="drag"></div><div class="bgl"></div>
 <div class="wrap"><div class="shell">
  <div class="hd g"><img src="assets/jt-logo.jpg" alt="J&amp;T" style="border-radius:10px"><div><b>JT Portal</b><small id="ver">Shortcuts</small></div>
@@ -344,7 +341,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.8</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v10.9</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -467,7 +464,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.8'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v10.9'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -489,21 +486,33 @@ $('cmCopy').onclick=async e=>{try{await navigator.clipboard.writeText(BM);$('cmM
 $('cmUse').onclick=async()=>{let v=$('cmTok').value;if(!v){try{v=await navigator.clipboard.readText()}catch(e){}}useTok(v)};
 // ---- welcome ----
 (function(){const w=$('wl');if(!w)return;
- const R=document.documentElement,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;let fin=false;
- const done=()=>{if(fin)return;fin=true;w.classList.add('out');setTimeout(()=>w.remove(),800)};w.onclick=done;
- const T=$('gt'),L=[...T.textContent].map(c=>{const s=document.createElement('span');s.textContent=c==' '?'\u00a0':c;return s});T.textContent='';L.forEach(s=>T.appendChild(s));
- const q=s=>w.querySelector(s),qa=s=>[...w.querySelectorAll(s)],EX='cubic-bezier(.16,1,.3,1)',IO='cubic-bezier(.45,0,.55,1)',IO3='cubic-bezier(.65,0,.35,1)';
+ const R=document.documentElement,lite=R.classList.contains('lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;let fin=false,raf=0;
+ const done=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);w.classList.add('out');setTimeout(()=>w.remove(),800)};w.onclick=done;
+ const q=s=>w.querySelector(s),ns='http://www.w3.org/2000/svg',EX='cubic-bezier(.16,1,.3,1)',BK='cubic-bezier(.34,1.56,.64,1)';
  const A=(el,kf,d,dur,ease)=>el.animate(kf,{delay:d,duration:dur,easing:ease||EX,fill:'both'});
+ const N=[['Tabuk',420,150],['Madinah',360,420],['Jeddah',250,610],['Makkah',300,690],['Al Baha',430,790],['Riyadh',860,500],['Qassim',760,320],['Dammam',1280,430],['Abha',560,840]],
+  E=[[0,1],[1,2],[2,3],[3,4],[1,6],[6,5],[5,7],[5,8],[3,5],[4,8]];
+ function build(){const g=$('wgr'),rt=$('wrt'),nd=$('wnd'),P=[],D=[];let h='';
+  for(let x=0;x<=1600;x+=80)h+='<line class="gr" x1="'+x+'" y1="0" x2="'+x+'" y2="900"/>';for(let y=0;y<=900;y+=80)h+='<line class="gr" x1="0" y1="'+y+'" x2="1600" y2="'+y+'"/>';g.innerHTML=h;
+  E.forEach(([a,b])=>{const A_=N[a],B=N[b],mx=(A_[1]+B[1])/2+(B[2]-A_[2])*.18,my=(A_[2]+B[2])/2-(B[1]-A_[1])*.18,d='M'+A_[1]+','+A_[2]+' Q'+mx+','+my+' '+B[1]+','+B[2];
+   const b0=document.createElementNS(ns,'path');b0.setAttribute('d',d);b0.setAttribute('class','rt2');rt.appendChild(b0);
+   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class','rt');p.setAttribute('pathLength','1');p.style.strokeDasharray='1';p.style.strokeDashoffset='1';rt.appendChild(p);P.push(p)});
+  N.forEach(([n,x,y])=>{const gg=document.createElementNS(ns,'g');gg.setAttribute('class','ng');gg.innerHTML='<circle class="pl" cx="'+x+'" cy="'+y+'" r="10"/><circle class="nd" cx="'+x+'" cy="'+y+'" r="9"/><text class="lb" x="'+(x+16)+'" y="'+(y+5)+'">'+n+'</text>';nd.appendChild(gg);D.push(gg)});
+  return{P,D}}
  function play(){
-  if(lite){L.forEach(s=>{s.style.opacity=1;s.style.transform='none'});['.gw','.gtg','.glg'].forEach(x=>q(x).style.opacity=1);setTimeout(done,1500);return}
-  A(q('.gfr rect'),[{strokeDashoffset:1},{strokeDashoffset:0}],0,2400,IO);
-  A(q('.glg'),[{opacity:0,transform:'scale(.7) translateY(14px)'},{opacity:1,transform:'none'}],300,1300);
-  A(q('.gw'),[{opacity:0,letterSpacing:'1.2em'},{opacity:1,letterSpacing:'.7em'}],700,1600);
-  L.forEach((s,i)=>{A(s,[{opacity:0,transform:'translateY(110%)'},{opacity:1,transform:'none'}],1000+i*60,1400);A(s,[{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0'}],1900+i*50,2200,IO)});
-  A(q('.gdv'),[{opacity:0},{opacity:1}],2300,600);qa('.gdv i').forEach(i=>A(i,[{width:'0px'},{width:'min(120px,18vw)'}],2300,1200,IO3));
-  A(q('.gtg'),[{opacity:0},{opacity:1}],2700,1000);
-  const sp=$('gsp');for(let i=0;i<14;i++){const d=document.createElement('div');d.style.left=(20+Math.random()*60)+'vw';d.style.top=(30+Math.random()*34)+'vh';sp.appendChild(d);A(d,[{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(0)'}],2400+Math.random()*1400,900,'ease-out')}
-  setTimeout(done,5600)}
+  if(lite){['.rlg','.rw','.rt'].forEach(x=>q(x).style.opacity=1);setTimeout(done,1500);return}
+  const{P,D}=build();
+  D.forEach((d,i)=>A(d,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)'}],150+i*120,700,BK));
+  P.forEach((p,i)=>A(p,[{strokeDashoffset:1,opacity:0},{strokeDashoffset:0,opacity:1}],600+i*140,1000,'cubic-bezier(.22,.61,.36,1)'));
+  D.forEach((d,i)=>{const pl=d.querySelector('.pl');pl.animate([{r:'10px',opacity:.9},{r:'42px',opacity:0}],{delay:1200+i*100,duration:1600,iterations:3,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'})});
+  A(q('.rlg'),[{opacity:0,transform:'translateY(14px) scale(.85)'},{opacity:1,transform:'none'}],2200,1000);
+  A(q('.rw'),[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],2500,1000);
+  A(q('.rt'),[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],2700,1300);
+  // delivery dot follows Tabuk > Madinah > Jeddah > Makkah > Riyadh > Dammam
+  const chain=[0,1,2,8,6].map(i=>P[i]),seg=750,t0=performance.now()+1400,tr=$('wtr'),ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  (function f(now){if(fin)return;const t=now-t0;if(t>=0){tr.style.opacity=1;const k=Math.min(chain.length-1,Math.floor(t/seg)),p=chain[k],u=ease(Math.min(1,(t-k*seg)/seg)),pt=p.getPointAtLength(p.getTotalLength()*u);tr.setAttribute('cx',pt.x);tr.setAttribute('cy',pt.y)}
+   if(t<seg*chain.length+200)raf=requestAnimationFrame(f)})(performance.now());
+  setTimeout(done,6400)}
  const start=()=>{(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,500))]):Promise.resolve()).then(()=>!fin&&play())};
  if(R.classList.contains('locked'))addEventListener('jt-unlocked',start,{once:true});else start()})();
 // ---- palette ----
