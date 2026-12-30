@@ -279,45 +279,39 @@ html.tr .bgl:before{animation-play-state:paused}
 #wl .wbk{position:absolute;right:5%;bottom:14%;border:5px solid #12b886;color:#12b886;font-weight:900;letter-spacing:.2em;padding:6px 16px;border-radius:8px;font-size:clamp(14px,2vw,26px);opacity:0;z-index:6}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== THEME: Paper Map (light) ===== */
-:root{--paper:#f1e9d6;--ink:#2a2418;--ink2:#6e6550;--ink3:#9a8f76;--jred:#e4001b}
-html,body{background:var(--paper)}body{color:var(--ink)}
-.bgl,html.lite .bgl{background:var(--paper)!important}.bgl:before,.bgl:after,html.lite .bgl:before{display:none!important}
-#pmap{position:absolute;inset:0;width:100%;height:100%}#ptr{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pk{position:absolute;left:0;top:0;width:18px;height:10px;margin:0;border-radius:2px;background:linear-gradient(90deg,#e4001b 0 72%,#2a2418 72%);offset-rotate:auto;offset-anchor:50% 50%;will-change:offset-distance}html.lite #ptr{display:none}
-.hd b{color:var(--ink)}.hd small{color:var(--ink2)}
-.hd .sr,.hd .sr:hover{background:rgba(255,255,255,.55);border:1px solid rgba(60,45,15,.2);color:var(--ink2);box-shadow:none}.sr kbd{color:var(--ink3);border-color:rgba(60,45,15,.25)}
-.hd .pill{background:rgba(255,255,255,.55);border:1px solid rgba(26,143,92,.45);color:#13794d}.hd .pill.bad{border-color:rgba(196,0,26,.45);color:#c4001a}
-.hd .ib{background:rgba(255,255,255,.55);border:1px solid rgba(60,45,15,.2);color:var(--ink);border-radius:50%}
-.hh,.hp,.eb{text-shadow:0 0 14px var(--paper),0 0 5px var(--paper)}.eb{color:#c4001a}.hh{color:var(--ink)}.hh b{color:var(--jred)}.hp,.cdsc{color:var(--ink2)}
-.cats{border-bottom-color:rgba(60,45,15,.2)}
-.cat,.cat:hover,.cat:active{color:var(--ink3)}.cat:hover{color:var(--ink)}.cat.on{color:var(--ink);border-bottom-color:var(--jred)}.cat.on em{color:var(--jred)}
-#sesHold .ses,html.lite .ses.g,.ses.g{background:#fff!important;border:1px solid rgba(60,45,15,.12);box-shadow:0 14px 28px rgba(60,40,10,.16);color:var(--ink);border-radius:8px}
-.ses small{color:var(--ink3)}.ses h3{color:var(--ink)}.kv{border-top-color:rgba(60,45,15,.12);color:var(--ink2)}.kv b{color:var(--ink)}#upd{color:var(--ink3)}
-.disc{box-shadow:0 6px 14px rgba(60,40,10,.25)}
-/* tiles = shipping labels */
-.it,html.lite .it{position:relative;background:#fff!important;border:0;border-radius:6px;color:var(--ink);box-shadow:0 14px 26px rgba(60,40,10,.18),0 2px 0 rgba(0,0,0,.04);padding-bottom:40px;height:clamp(212px,25vh,240px);contain:layout style;transform:rotate(var(--r,0deg));transition:transform .2s ease}
-.ls .it:nth-child(3n+1){--r:-1deg}.ls .it:nth-child(3n+2){--r:.8deg}.ls .it:nth-child(3n){--r:-.4deg}
-.it:hover,html.lite .it:hover{transform:rotate(0) translateY(-5px);box-shadow:0 20px 34px rgba(60,40,10,.24),0 2px 0 rgba(0,0,0,.04);border:0}
-.it:active{transform:scale(.99)}
-.it:before{content:"";position:absolute;left:0;right:0;top:66px;border-top:2px dashed #d8cfba;pointer-events:none}
-.it:after{content:"";position:absolute;left:15px;right:15px;bottom:12px;height:18px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
-.it .ic{background:var(--ink)!important;border-radius:9px}.it .ic svg{stroke:#fff}
-.it .ic:after{content:"PRIORITY";position:absolute;right:14px;top:17px;background:var(--jred);color:#fff;font:700 8.5px var(--font);letter-spacing:.14em;padding:3px 6px;border-radius:3px}
-.it b{color:var(--ink)}.it .d,.it .v{color:var(--ink2)}
-.it .go,.it:hover .go{background:var(--jred);color:#fff}.it:hover .go{background:#c4001a}
-.it.opening{box-shadow:0 0 0 2px var(--jred),0 18px 34px rgba(228,0,27,.28)!important;background:#fff!important}
-/* tool pages: paper header, dark work panel */
-h1{-webkit-text-fill-color:var(--ink);color:var(--ink)}.lead{color:var(--ink2)}.ver{border-color:rgba(60,45,15,.3);-webkit-text-fill-color:var(--ink2)}
-.bk{background:rgba(255,255,255,.6);border-color:rgba(60,45,15,.2);color:var(--ink)}
-#stage>div:not(.raw),#stage>div:not(.raw)[data-own]{background:#1d1712!important;border:1px solid rgba(60,45,15,.35)!important;box-shadow:0 18px 40px rgba(60,40,10,.25)!important}
-.ph small,.ph p,.cnt small{color:var(--ink2)}.ph h2,.cnt{color:var(--ink)}
-.pill i,.pill.bad i,.kv i,.kv i.w,.kv i.x{background:#e4001b!important;box-shadow:0 0 8px rgba(228,0,27,.55)!important;width:8px;height:8px}
-/* PIN gate on paper */
-#gate{background:var(--paper)}#gate:before{display:none}
-#gate .gb{background:#fff;border:1px solid rgba(60,45,15,.12);box-shadow:0 30px 70px rgba(60,40,10,.22);border-radius:10px;backdrop-filter:none;-webkit-backdrop-filter:none}
-#gate h2{color:var(--ink)}#gate p{color:var(--ink2)}#gate input{background:#f6f0e1;border-color:rgba(60,45,15,.25);color:var(--ink)}#gate input::placeholder{color:var(--ink3)}#gate input:focus{border-color:var(--jred);box-shadow:0 0 0 3px rgba(228,0,27,.18)}
-#gate button.pb{background:var(--jred);box-shadow:0 10px 22px rgba(228,0,27,.3)}#gate .lk{color:var(--ink2)}#gate .lk:hover{color:var(--ink)}#gate .er{color:#c4001a}
+/* ===== THEME: Retro ===== */
+:root{--b1:#ece3ca;--b2:#e4d8b4;--b3:#DBCA9A;--bc:#282425;--mu:color-mix(in srgb,#282425 62%,transparent);--p:#ef9995;--pf:#282425;--a:#DC8850;--r:6px;--font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html,body{background:var(--b1)!important;color:var(--bc)!important;font-family:var(--font)!important}body *{font-family:inherit}
+.bgl{background:var(--b1)!important}.bgl:before{background:radial-gradient(rgba(40,36,37,.09) 1.2px,transparent 1.2px) 0 0/18px 18px!important;opacity:1!important;animation:none!important}.bgl:after{display:none!important}
+.hd b{color:var(--bc)}.hd small{color:var(--mu)}
+.hd .sr,.hd .pill,.hd .ib{background:var(--b2);border:1px solid var(--b3);color:var(--bc);box-shadow:none;border-radius:var(--r)}.hd .pill{color:var(--bc)}.sr kbd{color:var(--mu);border-color:var(--b3)}
+.eb{color:var(--p)}.hh{color:var(--bc)}.hh b{color:var(--p)}.hp,.cdsc{color:var(--mu)}
+.cats{border-bottom-color:var(--b3)}.cat,.cat:hover,.cat:active{color:var(--mu)}.cat:hover{color:var(--bc)}.cat.on{color:var(--bc);border-bottom-color:var(--p)}.cat.on em{color:var(--p)}
+.ses.g,#sesHold .ses,html.lite .ses.g{background:var(--b2)!important;border:1px solid var(--b3);color:var(--bc);border-radius:var(--r);box-shadow:none}.ses small,.kv{color:var(--mu)}.ses h3,.kv b{color:var(--bc)}.kv{border-top-color:var(--b3)}#upd{color:var(--mu)}
+.it,html.lite .it{background:#f5edd6!important;color:var(--bc);border:1px solid var(--b3);border-radius:var(--r);box-shadow:none}
+.it .ic{background:var(--p)!important;border-radius:calc(var(--r)*.7)}.it .ic svg{stroke:var(--pf)}
+.it b{color:var(--bc)}.it .d,.it .v{color:var(--mu)}
+.it .go,.it:hover .go{background:var(--p);color:var(--pf)}.it .go:after{color:var(--pf)}
+.pill i,.pill.bad i,.kv i,.kv i.w,.kv i.x{background:#e4001b!important;box-shadow:0 0 8px rgba(228,0,27,.5)!important;width:8px;height:8px}
+h1{-webkit-text-fill-color:var(--bc);color:var(--bc)}.lead{color:var(--mu)}.bk{background:var(--b2);border-color:var(--b3);color:var(--bc)}
+#stage>div:not(.raw),#stage>div:not(.raw)[data-own]{background:#1c1b24!important}
+.it{border:3px solid var(--bc)!important;box-shadow:6px 6px 0 var(--bc)!important;border-radius:var(--r)!important}.it:hover{transform:translate(-3px,-3px)!important;box-shadow:9px 9px 0 var(--bc)!important}.it .go{border:2px solid var(--bc)!important}.hd .sr,.hd .pill,.hd .ib,.ses.g,#sesHold .ses{border:2px solid var(--bc)!important;box-shadow:4px 4px 0 var(--bc)!important}
+.hh{font-weight:700}.it:nth-child(3n+2) .ic{background:#a4cbb4!important}.it:nth-child(3n) .ic{background:#DC8850!important}
+.hd .pill,.hd .pill.bad{color:var(--bc)!important;border-color:var(--p)!important}
+.hd .pill,.hd .pill.bad{color:var(--bc)!important;border-color:var(--bc)!important}
+#stage>div:not(.raw),#stage>div:not(.raw)[data-own]{background:#2e282a!important;border:3px solid #282425!important;box-shadow:6px 6px 0 #282425!important;border-radius:6px!important}
+.it .ic svg{stroke:#282425}
+/* PIN gate retro */
+#gate{background:#ece3ca radial-gradient(rgba(40,36,37,.09) 1.2px,transparent 1.2px) 0 0/18px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}#gate:before{display:none}
+#gate .gb{background:#f5edd6;border:3px solid #282425;box-shadow:8px 8px 0 #282425;border-radius:6px;backdrop-filter:none;-webkit-backdrop-filter:none}
+#gate h2{color:#282425}#gate p{color:rgba(40,36,37,.65)}#gate img{border-radius:6px;box-shadow:3px 3px 0 #282425}
+#gate input{background:#fff;border:2px solid #282425;border-radius:6px;color:#282425;font-family:inherit}#gate input:focus{border-color:#ef9995;box-shadow:3px 3px 0 #282425}#gate input::placeholder{color:rgba(40,36,37,.45)}
+#gate button.pb{background:#ef9995;color:#282425;border:2px solid #282425;border-radius:6px;box-shadow:3px 3px 0 #282425;font-family:inherit}#gate button.pb:hover{background:#f3aca8}#gate .lk{color:rgba(40,36,37,.65);font-family:inherit}#gate .lk:hover{color:#282425}#gate .er{color:#c4001a}
+/* welcome (waybill) in retro */
+#wl{background:#ece3ca radial-gradient(rgba(40,36,37,.09) 1.2px,transparent 1.2px) 0 0/18px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#wl .wbl{background:#f5edd6;border:3px solid #282425;border-radius:6px;box-shadow:8px 8px 0 #282425}
+#wl .wbl:before,#wl .wbl:after{background:#ece3ca;border:3px solid #282425}
+#wl .wbv{background:#f5edd6}#wl .wbs img{border-radius:6px}
 </style></head><body><div id="gate"><div class="gb" id="gb"><img src="assets/jt-logo.jpg" alt="J&amp;T"><h2>JT Portal</h2><p id="gp">Enter your PIN to continue</p>
 <form id="gf" autocomplete="off"><div class="un"><input id="g1" type="password" placeholder="PIN" autocomplete="current-password" autofocus></div>
 <div class="ch"><input id="g2" type="password" placeholder="GitHub owner token" autocomplete="off"><input id="g3" type="password" placeholder="New PIN (min 4)" autocomplete="new-password"><input id="g4" type="password" placeholder="Repeat new PIN" autocomplete="new-password"></div>
@@ -379,7 +373,7 @@ setTimeout(()=>{var g=$('g1');g&&g.focus()},50);
   <div style="flex:1"></div><div class="pill" id="pill"><i></i><span id="pillt">Connecting…</span></div>
   <button class="ib press" id="bJms" title="Open JMS window"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
   <button class="ib press" id="bRef" title="Refresh connection"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></button></div>
- <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v11.5</div></div><div class="cats" id="cats"></div></div>
+ <div class="lf"><div class="ses g" id="sesCard"><div id="sesIn"></div><div id="upd">Auto-update on · build v11.6</div></div><div class="cats" id="cats"></div></div>
  <div class="pn g" id="scroll"><div id="head"></div><div id="home" class="view"></div><div id="stage" class="view" style="display:none"></div></div>
 </div></div>
 <div id="cm"><div class="box glass"><h2>Use my Chrome login</h2>
@@ -502,7 +496,7 @@ function fixOwn(){stage.querySelectorAll('[data-own]').forEach(p=>{p.style.cssTe
 
 // ---- performance: auto lite mode ----
 (function(){const R=document.documentElement;const pref=localStorage.getItem('jt_lite');
- const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v11.5'+(v?' · lite':'')};
+ const set=v=>{R.classList.toggle('lite',v);const u=document.getElementById('upd');if(u)u.textContent='build v11.6'+(v?' · lite':'')};
  if(pref==='1'){set(true)}else if(pref==null){const ts=[];let last=performance.now(),n=0;(function f(t){ts.push(t-last);last=t;if(++n<45)requestAnimationFrame(f);else{ts.shift();ts.sort((x,y)=>x-y);if(ts[Math.floor(ts.length/2)]>26){localStorage.setItem('jt_lite','auto');set(true)}}})(performance.now())}
  else if(pref==='auto')set(true);
  window.addEventListener('DOMContentLoaded',()=>{const u=document.getElementById('upd');if(u){u.style.cursor='pointer';u.title='Click to switch lite mode';u.onclick=()=>{const on=!R.classList.contains('lite');localStorage.setItem('jt_lite',on?'1':'0');set(on)};set(R.classList.contains('lite'))}})})();
@@ -562,23 +556,5 @@ $('pill').onclick=()=>{if($('pill').classList.contains('bad')&&JT){JT.openJms()}
  try{const r=await (await fetch('registry.json?t='+Date.now())).json();TOOLS=r.tools}catch(e){$('upd').textContent='Registry unavailable'}
  go(null)})();
 
-/* ===== Paper Map background (static map + GPU-friendly trucks) ===== */
-(function(){const bg=document.querySelector('.bgl');if(!bg)return;const cv=document.createElement('canvas');cv.id='pmap';bg.appendChild(cv);const tl=document.createElement('div');tl.id='ptr';bg.appendChild(tl);const x=cv.getContext('2d'),R=document.documentElement;
- const C=[[.06,.3],[.13,.62],[.24,.82],[.3,.45],[.45,.2],[.5,.62],[.62,.38],[.7,.8],[.82,.3],[.92,.62],[.38,.9]],E=[[0,1],[1,2],[1,3],[3,4],[3,5],[4,6],[5,6],[5,7],[6,8],[8,9],[7,9],[2,10],[10,5]];
- let anims=[],tm=0;
- function build(){const w=innerWidth,h=innerHeight,D=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(w*D);cv.height=Math.round(h*D);const W=cv.width,H=cv.height;
-  x.clearRect(0,0,W,H);x.lineWidth=D;
-  for(let k=0;k<26;k++){x.strokeStyle='rgba(140,110,50,'+(k%5==0?.3:.15)+')';x.beginPath();for(let a=0;a<=6.3;a+=.06){const rr=(60+k*38)*D*(1+.14*Math.sin(a*3+k*.7)+.08*Math.sin(a*5-k)),X=W*.55+Math.cos(a)*rr*1.5,Y=H*.55+Math.sin(a)*rr*.95;a?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
-  const P=E.map(([a,b])=>{const A=C[a],B=C[b],ax=A[0]*w,ay=A[1]*h,bx=B[0]*w,by=B[1]*h;return{ax,ay,bx,by,mx:(ax+bx)/2+(by-ay)*.12,my:(ay+by)/2-(bx-ax)*.12}});
-  x.strokeStyle='rgba(228,0,27,.5)';x.lineWidth=2*D;x.setLineDash([2*D,8*D]);x.lineCap='round';
-  for(const p of P){x.beginPath();x.moveTo(p.ax*D,p.ay*D);x.quadraticCurveTo(p.mx*D,p.my*D,p.bx*D,p.by*D);x.stroke()}x.setLineDash([]);
-  for(const [cx,cy] of C){const X=cx*W,Y=cy*H;x.fillStyle='rgba(228,0,27,.18)';x.beginPath();x.arc(X,Y,11*D,0,6.3);x.fill();x.fillStyle='#e4001b';x.beginPath();x.arc(X,Y,6*D,0,6.3);x.fill();x.fillStyle='#f1e9d6';x.beginPath();x.arc(X,Y,2.5*D,0,6.3);x.fill()}
-  anims.forEach(a=>a.cancel());anims=[];tl.innerHTML='';
-  if(R.classList.contains('lite')||!tl.animate)return;
-  P.forEach((p,i)=>{const d=document.createElement('i');d.className='pk';d.style.offsetPath='path("M'+p.ax.toFixed(1)+','+p.ay.toFixed(1)+' Q'+p.mx.toFixed(1)+','+p.my.toFixed(1)+' '+p.bx.toFixed(1)+','+p.by.toFixed(1)+'")';tl.appendChild(d);
-   const dur=14000+((i*2654435761)%9000),an=d.animate([{offsetDistance:'0%'},{offsetDistance:'100%'}],{duration:dur,iterations:Infinity,delay:-((i*5381)%dur)});anims.push(an)})}
- function sync(){const lite=R.classList.contains('lite');if(lite){anims.forEach(a=>a.cancel());anims=[];tl.innerHTML=''}else if(!anims.length)build()}
- build();addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(build,150)});
- document.addEventListener('visibilitychange',()=>anims.forEach(a=>document.hidden?a.pause():a.play()));
- new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']})})();
+
 </script></body></html>
